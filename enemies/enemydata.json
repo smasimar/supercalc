@@ -525,6 +525,34 @@
       ],
       "health": 125
     },
+    "Automaton Fabricator": {
+      "damageable_zones": [
+        {
+          "AV": 5,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 1500,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 400,
+          "zone_name": "insides"
+        }
+      ],
+      "health": 1500
+    },
     "Automaton Mortar Emplacement": {
       "damageable_zones": [
         {
@@ -1278,6 +1306,78 @@
       ],
       "health": 125
     },
+    "Bulk Fabricator": {
+      "damageable_zones": [
+        {
+          "AV": 5,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 4000,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 400,
+          "zone_name": "insides"
+        }
+      ],
+      "health": 4000
+    },
+    "Bunker Turret": {
+      "damageable_zones": [
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 250,
+          "zone_name": "Main"
+        }
+      ],
+      "health": 250
+    },
+    "Bunker Turret (Small Autocannon)": {
+      "damageable_zones": [
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 400,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 400,
+          "zone_name": "back"
+        }
+      ],
+      "health": 400
+    },
     "Cannon Turret": {
       "damageable_zones": [
         {
@@ -1294,7 +1394,7 @@
       ],
       "health": 2100
     },
-    "Cannon Turret (2)": {
+    "Cannon Turret (Big Walker Turret Cannon)": {
       "damageable_zones": [
         {
           "AV": 5,
@@ -1322,7 +1422,7 @@
       ],
       "health": 900
     },
-    "Cannon Turret (3)": {
+    "Cannon Turret (Heavycannon)": {
       "damageable_zones": [
         {
           "AV": 5,
@@ -1361,6 +1461,22 @@
         }
       ],
       "health": 2100
+    },
+    "Command Bunker": {
+      "damageable_zones": [
+        {
+          "AV": 6,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 2500,
+          "zone_name": "Main"
+        }
+      ],
+      "health": 2500
     },
     "Commissar": {
       "damageable_zones": [
@@ -1448,7 +1564,7 @@
       ],
       "health": 125
     },
-    "Commissar (2)": {
+    "Commissar (Ivory Legion Commander)": {
       "damageable_zones": [
         {
           "AV": 1,
@@ -2822,7 +2938,7 @@
       ],
       "health": 3500
     },
-    "Dropship (2)": {
+    "Dropship (Harvester Transport)": {
       "damageable_zones": [
         {
           "AV": 5,
@@ -3824,7 +3940,7 @@
       ],
       "health": 500
     },
-    "Fusion Repeater (2)": {
+    "Fusion Repeater (Coaxial Mg)": {
       "damageable_zones": [
         {
           "AV": 3,
@@ -3840,7 +3956,7 @@
       ],
       "health": 300
     },
-    "Fusion Repeater (3)": {
+    "Fusion Repeater (Machinegun)": {
       "damageable_zones": [
         {
           "AV": 3,
@@ -4320,7 +4436,7 @@
       ],
       "health": 300
     },
-    "Heavy Fusion Repeater (2)": {
+    "Heavy Fusion Repeater (Assault Walker Cannon Left)": {
       "damageable_zones": [
         {
           "AV": 4,
@@ -4347,7 +4463,7 @@
       ],
       "health": 500
     },
-    "Heavy Fusion Repeater (3)": {
+    "Heavy Fusion Repeater (Assault Walker Cannon Right)": {
       "damageable_zones": [
         {
           "AV": 4,
@@ -5573,6 +5689,22 @@
         }
       ],
       "health": 125
+    },
+    "Parked Dropship": {
+      "damageable_zones": [
+        {
+          "AV": 5,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "Main"
+        }
+      ],
+      "health": 1000
     },
     "Pyro Trooper (Flamer)": {
       "damageable_zones": [
@@ -8028,13 +8160,13 @@
       "damageable_zones": [
         {
           "AV": 5,
-          "Con": 0,
+          "Con": 50000,
           "Dur%": 1,
           "ExMult": 1,
           "ExTarget": "Main",
           "MainCap": 1,
           "ToMain%": 1,
-          "health": 11000,
+          "health": 9000,
           "zone_name": "Main"
         },
         {
@@ -8045,7 +8177,7 @@
           "ExTarget": "Part",
           "MainCap": 0,
           "ToMain%": 1,
-          "health": 11000,
+          "health": 9000,
           "zone_name": "torso"
         },
         {
@@ -8310,7 +8442,7 @@
           "ExTarget": "Part",
           "MainCap": 1,
           "ToMain%": 1,
-          "health": 21000,
+          "health": 9000,
           "zone_name": "head"
         },
         {
@@ -8325,35 +8457,7 @@
           "zone_name": "tracks"
         }
       ],
-      "health": 11000
-    },
-    "Vox Engine (2)": {
-      "damageable_zones": [
-        {
-          "AV": 5,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.4,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 8000,
-          "zone_name": "Main"
-        },
-        {
-          "AV": 5,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.4,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": -1,
-          "zone_name": "Gun"
-        }
-      ],
-      "health": 8000
+      "health": 9000
     },
     "Vox Engine (Front Left)": {
       "damageable_zones": [
@@ -8386,6 +8490,34 @@
         }
       ],
       "health": 300
+    },
+    "Vox Engine (Turret)": {
+      "damageable_zones": [
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.4,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 3500,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.4,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": -1,
+          "zone_name": "Gun"
+        }
+      ],
+      "health": 3500
     },
     "War Strider": {
       "damageable_zones": [
@@ -8573,7 +8705,7 @@
       ],
       "health": 800
     },
-    "Cannon Turret (2)": {
+    "Cannon Turret (Turret Base)": {
       "damageable_zones": [
         {
           "AV": 0,
@@ -8890,9 +9022,128 @@
           "ToMain%": 0.2,
           "health": 200,
           "zone_name": "hips_armor_damaged"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.5,
+          "health": 300,
+          "zone_name": "backpack"
         }
       ],
       "health": 600
+    },
+    "Crusher": {
+      "damageable_zones": [
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 6000,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 0.7,
+          "ExTarget": "Part",
+          "MainCap": 1,
+          "ToMain%": 0,
+          "health": 300,
+          "zone_name": "helmet"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 300,
+          "zone_name": "head"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 6000,
+          "zone_name": "torso"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.8,
+          "ExTarget": "Part",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 2000,
+          "zone_name": "left_arm"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.8,
+          "ExTarget": "Part",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 2000,
+          "zone_name": "right_arm"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.6,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 4000,
+          "zone_name": "pelvis"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.6,
+          "ExMult": 0.3,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 4000,
+          "zone_name": "left_leg"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.6,
+          "ExMult": 0.3,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 4000,
+          "zone_name": "right_leg"
+        }
+      ],
+      "health": 6000
     },
     "Elevated Overseer": {
       "damageable_zones": [
@@ -9773,6 +10024,90 @@
       ],
       "health": 2500
     },
+    "Gazer": {
+      "damageable_zones": [
+        {
+          "AV": 5,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 900,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 700,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 5,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 900,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 5,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 900,
+          "zone_name": "[unknown]"
+        }
+      ],
+      "health": 900
+    },
+    "Gazer Spire": {
+      "damageable_zones": [
+        {
+          "AV": 9,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 900,
+          "zone_name": "Main"
+        }
+      ],
+      "health": 900
+    },
+    "Grounded Warp Ship": {
+      "damageable_zones": [
+        {
+          "AV": 5,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 2.5,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 5000,
+          "zone_name": "Main"
+        }
+      ],
+      "health": 5000
+    },
     "Harvester": {
       "damageable_zones": [
         {
@@ -10579,6 +10914,56 @@
       ],
       "health": 3000
     },
+    "Illuminate Overship": {
+      "damageable_zones": [
+        {
+          "AV": 10,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 18001,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 10,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 18001,
+          "zone_name": "body_default"
+        },
+        {
+          "AV": 10,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 1500,
+          "zone_name": "body_default"
+        },
+        {
+          "AV": 10,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 18001,
+          "zone_name": "head"
+        }
+      ],
+      "health": 18001
+    },
     "Leviathan": {
       "damageable_zones": [
         {
@@ -10764,6 +11149,89 @@
         }
       ],
       "health": 500
+    },
+    "Obtruder": {
+      "damageable_zones": [
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 400,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 400,
+          "zone_name": "body"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 100,
+          "zone_name": "right_wing"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 100,
+          "zone_name": "left_wing"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 100,
+          "zone_name": "bottom_wing"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 100,
+          "zone_name": "top_wing"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 300,
+          "zone_name": "eye"
+        }
+      ],
+      "health": 400
     },
     "Overseer": {
       "damageable_zones": [
@@ -11777,7 +12245,7 @@
       "damageable_zones": [
         {
           "AV": 0,
-          "Con": 0,
+          "Con": 100,
           "Dur%": 0,
           "ExMult": 1,
           "ExTarget": "Main",
@@ -11873,7 +12341,7 @@
       "damageable_zones": [
         {
           "AV": 0,
-          "Con": 0,
+          "Con": 100,
           "Dur%": 0,
           "ExMult": 1,
           "ExTarget": "Main",
@@ -11969,7 +12437,7 @@
       "damageable_zones": [
         {
           "AV": 0,
-          "Con": 0,
+          "Con": 100,
           "Dur%": 0,
           "ExMult": 1,
           "ExTarget": "Main",
@@ -12060,6 +12528,34 @@
         }
       ],
       "health": 160
+    },
+    "Warp Gateway": {
+      "damageable_zones": [
+        {
+          "AV": 5,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 1500,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 400,
+          "zone_name": "weakspot"
+        }
+      ],
+      "health": 1500
     },
     "Warp Ship": {
       "damageable_zones": [
@@ -12248,6 +12744,132 @@
         }
       ],
       "health": 600
+    },
+    "Wretch": {
+      "damageable_zones": [
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 450,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 200,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 50,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 200,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 50,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 0.5,
+          "health": 50,
+          "zone_name": "left_arm"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 0.5,
+          "health": 50,
+          "zone_name": "right_arm"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 450,
+          "zone_name": "left_leg"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 450,
+          "zone_name": "right_leg"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 100,
+          "zone_name": "head"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 600,
+          "zone_name": "[unknown]"
+        }
+      ],
+      "health": 450
     },
     "Xenobite Ardent (Tier 2)": {
       "damageable_zones": [
@@ -12650,322 +13272,6 @@
       ],
       "health": 1000
     },
-    "Bile Spewer": {
-      "damageable_zones": [
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.5,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 750,
-          "zone_name": "Main"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 300,
-          "zone_name": "hitzone_head"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 250,
-          "zone_name": "hitzone_mouth"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 1,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.6,
-          "health": 750,
-          "zone_name": "hitzone_butt"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.8,
-          "ExMult": 1,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.2,
-          "health": 500,
-          "zone_name": "hitzone_butt_plates"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 200,
-          "zone_name": "hitzone_frontleg_right"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 200,
-          "zone_name": "hitzone_frontleg_left"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.3,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 250,
-          "zone_name": "hitzone_backleg_right"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.3,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 250,
-          "zone_name": "hitzone_backleg_left"
-        }
-      ],
-      "health": 750
-    },
-    "Bile Spewer (Tier 2)": {
-      "damageable_zones": [
-        {
-          "AV": 3,
-          "Con": 0,
-          "Dur%": 0.5,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 750,
-          "zone_name": "Main"
-        },
-        {
-          "AV": 3,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 300,
-          "zone_name": "hitzone_head"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 250,
-          "zone_name": "hitzone_mouth"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 1,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.6,
-          "health": 750,
-          "zone_name": "hitzone_butt"
-        },
-        {
-          "AV": 3,
-          "Con": 0,
-          "Dur%": 0.8,
-          "ExMult": 1,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.2,
-          "health": 500,
-          "zone_name": "hitzone_butt_plates"
-        },
-        {
-          "AV": 3,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 200,
-          "zone_name": "hitzone_frontleg_right"
-        },
-        {
-          "AV": 3,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 200,
-          "zone_name": "hitzone_frontleg_left"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.3,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 250,
-          "zone_name": "hitzone_backleg_right"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.3,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 250,
-          "zone_name": "hitzone_backleg_left"
-        }
-      ],
-      "health": 750
-    },
-    "Bile Spitter": {
-      "damageable_zones": [
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 60,
-          "zone_name": "Main"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.3,
-          "health": 30,
-          "zone_name": "hitzone_limbs_right"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.3,
-          "health": 30,
-          "zone_name": "hitzone_limbs_left"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.3,
-          "health": 30,
-          "zone_name": "hitzone_limbs_right"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.3,
-          "health": 30,
-          "zone_name": "[unknown]"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 20,
-          "zone_name": "face"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.3,
-          "health": 30,
-          "zone_name": "[unknown]"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 0.3,
-          "health": 30,
-          "zone_name": "[unknown]"
-        }
-      ],
-      "health": 60
-    },
     "Bile Titan": {
       "damageable_zones": [
         {
@@ -13275,409 +13581,6 @@
       ],
       "health": 6500
     },
-    "Bile Titan (Gloom)": {
-      "damageable_zones": [
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 7000,
-          "zone_name": "Main"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "left_front_leg_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "left_front_leg_end_top_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "left_front_leg_end_bottom_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 1500,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 2000,
-          "zone_name": "left_front_leg_flesh"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "right_front_leg_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "right_front_leg_end_top_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "right_front_leg_end_bottom_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 2000,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 2000,
-          "zone_name": "right_front_leg_flesh"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "left_back_leg_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "left_back_leg_end_top_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "left_back_leg_end_bottom_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 2000,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 2000,
-          "zone_name": "left_back_leg_flesh"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "right_back_leg_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "right_back_leg_end_top_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "right_back_leg_end_bottom_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 2000,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 2000,
-          "zone_name": "right_back_leg_flesh"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.95,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 2500,
-          "zone_name": "head"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1500,
-          "zone_name": "torso_left"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1500,
-          "zone_name": "torso_right"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 3500,
-          "zone_name": "butt_lower"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "left_arm"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "right_arm"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.8,
-          "ExMult": 1,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 0.6,
-          "health": 4000,
-          "zone_name": "inner_body"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": -1,
-          "zone_name": "inner_torso"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "abdomen_outer_flesh"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.5,
-          "ExTarget": "Part",
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 1000,
-          "zone_name": "tail_outer_flesh"
-        }
-      ],
-      "health": 7000
-    },
-    "Bile Warrior": {
-      "damageable_zones": [
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 0.2,
-          "ExMult": 1,
-          "ExTarget": "Part",
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": 325,
-          "zone_name": "Main"
-        },
-        {
-          "AV": 1,
-          "Con": 200,
-          "Dur%": 0.2,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 150,
-          "zone_name": "face"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.4,
-          "health": 100,
-          "zone_name": "hitzone_l_rear_leg"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.4,
-          "health": 100,
-          "zone_name": "hitzone_r_rear_leg"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.4,
-          "health": 100,
-          "zone_name": "hitzone_r_front_leg"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.4,
-          "health": 100,
-          "zone_name": "hitzone_l_front_leg"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.4,
-          "health": 100,
-          "zone_name": "r_claw"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 0,
-          "ExMult": 1,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.4,
-          "health": 100,
-          "zone_name": "l_claw"
-        }
-      ],
-      "health": 325
-    },
     "Brood Commander": {
       "damageable_zones": [
         {
@@ -13772,11 +13675,710 @@
       ],
       "health": 800
     },
+    "Caustic Charger": {
+      "damageable_zones": [
+        {
+          "AV": 4,
+          "Con": 750,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 2400,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.75,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.7,
+          "health": 1200,
+          "zone_name": "head"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 1.5,
+          "health": 950,
+          "zone_name": "body_rear"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.75,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.75,
+          "health": 2200,
+          "zone_name": "rear_armor_plates"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": -1,
+          "zone_name": "torso_underside"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 3,
+          "health": -1,
+          "zone_name": "torso_inside"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.85,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 800,
+          "zone_name": "left_side_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.85,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 800,
+          "zone_name": "right_side_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "l_back_leg"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "r_back_leg"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 0.6,
+          "health": 800,
+          "zone_name": "l_middle_leg"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 0.6,
+          "health": 800,
+          "zone_name": "r_middle_leg"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "l_back_leg_flesh"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "r_back_leg_flesh"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "l_middle_leg_flesh"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "r_middle_leg_flesh"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.7,
+          "health": 500,
+          "zone_name": "l_front_leg"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.7,
+          "health": 500,
+          "zone_name": "r_front_leg"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 0.2,
+          "health": 500,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 0.2,
+          "health": 500,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 0.2,
+          "health": 500,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 0.2,
+          "health": 500,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 0.2,
+          "health": 500,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 0.2,
+          "health": 500,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.85,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 0.75,
+          "health": -1,
+          "zone_name": "neck"
+        }
+      ],
+      "health": 2400
+    },
+    "Caustic Spewer": {
+      "damageable_zones": [
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.5,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 750,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 300,
+          "zone_name": "hitzone_head"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 250,
+          "zone_name": "hitzone_mouth"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.6,
+          "health": 750,
+          "zone_name": "hitzone_butt"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.8,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.2,
+          "health": 500,
+          "zone_name": "hitzone_butt_plates"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 200,
+          "zone_name": "hitzone_frontleg_right"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 200,
+          "zone_name": "hitzone_frontleg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 250,
+          "zone_name": "hitzone_backleg_right"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 250,
+          "zone_name": "hitzone_backleg_left"
+        }
+      ],
+      "health": 750
+    },
+    "Caustic Spewer (Tier 2)": {
+      "damageable_zones": [
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0.5,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 750,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 300,
+          "zone_name": "hitzone_head"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 250,
+          "zone_name": "hitzone_mouth"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.6,
+          "health": 750,
+          "zone_name": "hitzone_butt"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0.8,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.2,
+          "health": 500,
+          "zone_name": "hitzone_butt_plates"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 200,
+          "zone_name": "hitzone_frontleg_right"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 200,
+          "zone_name": "hitzone_frontleg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 250,
+          "zone_name": "hitzone_backleg_right"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 250,
+          "zone_name": "hitzone_backleg_left"
+        }
+      ],
+      "health": 750
+    },
+    "Caustic Spitter": {
+      "damageable_zones": [
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 60,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "hitzone_limbs_right"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "hitzone_limbs_left"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "hitzone_limbs_right"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 20,
+          "zone_name": "face"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "[unknown]"
+        }
+      ],
+      "health": 60
+    },
+    "Caustic Warrior": {
+      "damageable_zones": [
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.2,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 325,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 1,
+          "Con": 200,
+          "Dur%": 0.2,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 150,
+          "zone_name": "face"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.4,
+          "health": 100,
+          "zone_name": "hitzone_l_rear_leg"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.4,
+          "health": 100,
+          "zone_name": "hitzone_r_rear_leg"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.4,
+          "health": 100,
+          "zone_name": "hitzone_r_front_leg"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.4,
+          "health": 100,
+          "zone_name": "hitzone_l_front_leg"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.4,
+          "health": 100,
+          "zone_name": "r_claw"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.4,
+          "health": 100,
+          "zone_name": "l_claw"
+        }
+      ],
+      "health": 325
+    },
     "Charger": {
       "damageable_zones": [
         {
           "AV": 4,
-          "Con": 0,
+          "Con": 750,
           "Dur%": 1,
           "ExMult": 0.75,
           "ExTarget": "Main",
@@ -13988,7 +14590,7 @@
       "damageable_zones": [
         {
           "AV": 4,
-          "Con": 0,
+          "Con": 1000,
           "Dur%": 1,
           "ExMult": 0.75,
           "ExTarget": "Main",
@@ -14200,7 +14802,7 @@
       "damageable_zones": [
         {
           "AV": 4,
-          "Con": 0,
+          "Con": 1000,
           "Dur%": 1,
           "ExMult": 0.75,
           "ExTarget": "Main",
@@ -15847,7 +16449,7 @@
           "zone_name": "right_armor_plates"
         },
         {
-          "AV": 3,
+          "AV": 1,
           "Con": 0,
           "Dur%": 0.85,
           "ExMult": 1,
@@ -15952,6 +16554,241 @@
         }
       ],
       "health": 5000
+    },
+    "Infested Tower": {
+      "damageable_zones": [
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 15000,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": -1,
+          "zone_name": "all"
+        }
+      ],
+      "health": 15000
+    },
+    "Noxious Scavenger": {
+      "damageable_zones": [
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 60,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "hitzone_limbs_right"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "hitzone_limbs_left"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "hitzone_limbs_right"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 20,
+          "zone_name": "face"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.3,
+          "health": 30,
+          "zone_name": "[unknown]"
+        }
+      ],
+      "health": 60
+    },
+    "Noxious Spewer": {
+      "damageable_zones": [
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.5,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 750,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 300,
+          "zone_name": "hitzone_head"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 250,
+          "zone_name": "hitzone_mouth"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.6,
+          "health": 750,
+          "zone_name": "hitzone_butt"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.8,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.2,
+          "health": 500,
+          "zone_name": "hitzone_butt_plates"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 200,
+          "zone_name": "hitzone_frontleg_right"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 200,
+          "zone_name": "hitzone_frontleg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 250,
+          "zone_name": "hitzone_backleg_right"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 250,
+          "zone_name": "hitzone_backleg_left"
+        }
+      ],
+      "health": 750
     },
     "Nursing Spewer": {
       "damageable_zones": [
@@ -16516,7 +17353,7 @@
       "damageable_zones": [
         {
           "AV": 4,
-          "Con": 0,
+          "Con": 750,
           "Dur%": 1,
           "ExMult": 0.75,
           "ExTarget": "Main",
@@ -17474,7 +18311,343 @@
       ],
       "health": 80
     },
-    "Spore Burst Hunter (Gloom)": {
+    "Shrieker Nest": {
+      "damageable_zones": [
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 2500,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": -1,
+          "zone_name": "all"
+        }
+      ],
+      "health": 2500
+    },
+    "Spore Burst Bile Titan": {
+      "damageable_zones": [
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 7000,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "left_front_leg_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "left_front_leg_end_top_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "left_front_leg_end_bottom_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 1500,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 2000,
+          "zone_name": "left_front_leg_flesh"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "right_front_leg_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "right_front_leg_end_top_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "right_front_leg_end_bottom_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 2000,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 2000,
+          "zone_name": "right_front_leg_flesh"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "left_back_leg_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "left_back_leg_end_top_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "left_back_leg_end_bottom_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 2000,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 2000,
+          "zone_name": "left_back_leg_flesh"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "right_back_leg_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "right_back_leg_end_top_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "right_back_leg_end_bottom_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 2000,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 2000,
+          "zone_name": "right_back_leg_flesh"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.95,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 2500,
+          "zone_name": "head"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1500,
+          "zone_name": "torso_left"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1500,
+          "zone_name": "torso_right"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 3500,
+          "zone_name": "butt_lower"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "left_arm"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "right_arm"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.8,
+          "ExMult": 1,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.6,
+          "health": 4000,
+          "zone_name": "inner_body"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": -1,
+          "zone_name": "inner_torso"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "abdomen_outer_flesh"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.5,
+          "ExTarget": "Part",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "tail_outer_flesh"
+        }
+      ],
+      "health": 7000
+    },
+    "Spore Burst Hunter": {
       "damageable_zones": [
         {
           "AV": 0,
@@ -17590,7 +18763,7 @@
       ],
       "health": 160
     },
-    "Spore Burst Scavenger (Gloom)": {
+    "Spore Burst Scavenger": {
       "damageable_zones": [
         {
           "AV": 0,
@@ -17690,7 +18863,7 @@
       ],
       "health": 60
     },
-    "Spore Burst Warrior (Gloom)": {
+    "Spore Burst Warrior": {
       "damageable_zones": [
         {
           "AV": 1,
@@ -17784,294 +18957,37 @@
       ],
       "health": 325
     },
-    "Spore Charger": {
+    "Spore Lung": {
       "damageable_zones": [
         {
-          "AV": 4,
+          "AV": 2,
           "Con": 0,
           "Dur%": 1,
-          "ExMult": 0.75,
+          "ExMult": 1,
           "ExTarget": "Main",
           "MainCap": 1,
           "ToMain%": 1,
-          "health": 2400,
+          "health": 5000,
           "zone_name": "Main"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.75,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 0.7,
-          "health": 1200,
-          "zone_name": "head"
-        },
-        {
-          "AV": 0,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 1.5,
-          "health": 950,
-          "zone_name": "body_rear"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.75,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 0.75,
-          "health": 2200,
-          "zone_name": "rear_armor_plates"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 1,
-          "health": -1,
-          "zone_name": "torso_underside"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "IsFatal": true,
-          "MainCap": 1,
-          "ToMain%": 3,
-          "health": -1,
-          "zone_name": "torso_inside"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.85,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 800,
-          "zone_name": "left_side_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.85,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 1,
-          "health": 800,
-          "zone_name": "right_side_armor"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 800,
-          "zone_name": "l_back_leg"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 800,
-          "zone_name": "r_back_leg"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 0.6,
-          "health": 800,
-          "zone_name": "l_middle_leg"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "MainCap": 0,
-          "ToMain%": 0.6,
-          "health": 800,
-          "zone_name": "r_middle_leg"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 800,
-          "zone_name": "l_back_leg_flesh"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 800,
-          "zone_name": "r_back_leg_flesh"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 800,
-          "zone_name": "l_middle_leg_flesh"
-        },
-        {
-          "AV": 2,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Part",
-          "IsFatal": true,
-          "MainCap": 0,
-          "ToMain%": 0.5,
-          "health": 800,
-          "zone_name": "r_middle_leg_flesh"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.7,
-          "health": 500,
-          "zone_name": "l_front_leg"
-        },
-        {
-          "AV": 4,
-          "Con": 0,
-          "Dur%": 0.7,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "MainCap": 0,
-          "ToMain%": 0.7,
-          "health": 500,
-          "zone_name": "r_front_leg"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 0.2,
-          "health": 500,
-          "zone_name": "[unknown]"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 0.2,
-          "health": 500,
-          "zone_name": "[unknown]"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 0.2,
-          "health": 500,
-          "zone_name": "[unknown]"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 0.2,
-          "health": 500,
-          "zone_name": "[unknown]"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 0.2,
-          "health": 500,
-          "zone_name": "[unknown]"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 1,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 0.2,
-          "health": 500,
-          "zone_name": "[unknown]"
-        },
-        {
-          "AV": 1,
-          "Con": 0,
-          "Dur%": 0.85,
-          "ExMult": 0.75,
-          "ExTarget": "Main",
-          "MainCap": 1,
-          "ToMain%": 0.75,
-          "health": -1,
-          "zone_name": "neck"
         }
       ],
-      "health": 2400
+      "health": 5000
+    },
+    "Spore Spewer": {
+      "damageable_zones": [
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 2500,
+          "zone_name": "Main"
+        }
+      ],
+      "health": 2500
     },
     "Stalker": {
       "damageable_zones": [
@@ -18672,6 +19588,6 @@
     }
   },
   "_meta": {
-    "patch": "1.006.203"
+    "patch": "1.007.200"
   }
 }

@@ -22,6 +22,12 @@ Normalization rules:
   - Illuminate: fac_illuminate
   - Ignore    : fac_super_earth, fac_helldivers, anything unmapped
 
+Structures:
+  - Keys outside content/fac_ (env_*, objectives, bare "0x..." keys) are read only when their
+    asset slug (or bare key) is in STRUCTURES, which gives the faction and the wiki name.
+    Add an entry only after the structure is confirmed on https://helldivers.wiki.gg/.
+  - Structure entries with the same name and the same data are written once.
+
 Unit naming (duplicate loc_name):
   - Each top-level JSON key becomes its own output entry (no merging).
   - Name is loc_name when the asset slug equals the parent folder slug
@@ -29,8 +35,16 @@ Unit naming (duplicate loc_name):
   - Otherwise append (Variant) where Variant is the asset tail after parent_,
     title-cased from snake_case (e.g. .../cha_berserker/cha_berserker_iron_fleet
     with loc_name "Berserker" -> "Berserker (Iron Fleet)").
-  - If two keys still collide on that display string, a numeric suffix (2), (3), ...
-    is appended (no hex signatures).
+  - Spore Burst units ("cha_*_gloom" assets) whose loc_name already says "Spore Burst"
+    get no "(Gloom)" suffix.
+  - NAME_OVERRIDES maps an asset slug to a fixed name, for units whose loc_name is
+    generic (e.g. cha_strider_gloom -> "Spore Burst Bile Titan").
+  - If two keys still collide on that display string, the later one gets the part of its
+    asset slug that differs from the first one's (e.g. cyborg_siege_engine_turret next to
+    cyborg_siege_engine -> "Vox Engine (Turret)"). A numeric suffix (2), (3), ... is the
+    fallback (no hex signatures).
+  - Units missing from or new to the existing output file are listed before it is
+    overwritten, so renames in a new dump are visible.
 
 Zone field filtering/renames:
   - ignore: affected_by_collision_impact, armor_angle_check, bleedout_enabled, child_zones,
@@ -237,11 +251,55 @@ def humanize_variant_slug(variant_slug: str) -> str:
     return " ".join(p.title() for p in parts)
 
 
+# Asset slug -> display name, for units whose loc_name does not match the wiki name.
+NAME_OVERRIDES: Dict[str, str] = {
+    "cha_strider_gloom": "Spore Burst Bile Titan",
+}
+
+
+# Asset slug (or bare "0x..." key) -> (faction, wiki name), for structures outside content/fac_.
+# Each entry is confirmed on helldivers.wiki.gg; health matched the wiki on patch 1.007.200.
+STRUCTURES: Dict[str, tuple] = {
+    # Terminid
+    "bug_fog_generator": ("Terminid", "Spore Spewer"),
+    "bug_fog_generator_large": ("Terminid", "Spore Spewer"),
+    "bug_fog_generator_tcs": ("Terminid", "Spore Spewer"),
+    "bug_spawner_shrieker": ("Terminid", "Shrieker Nest"),
+    "bug_spawner_city_mega_shrieker": ("Terminid", "Infested Tower"),
+    "spore_lung": ("Terminid", "Spore Lung"),
+    # Automaton
+    "cyborg_spawner_factory_conscript_base": ("Automaton", "Automaton Fabricator"),
+    "cyborg_spawner_factory_conscript_airborne": ("Automaton", "Automaton Fabricator"),
+    "cyborg_spawner_factory_conscript_assault": ("Automaton", "Automaton Fabricator"),
+    "cyborg_spawner_factory_conscript_phalanx": ("Automaton", "Automaton Fabricator"),
+    "cyborg_spawner_factory_conscript_standard": ("Automaton", "Automaton Fabricator"),
+    "0x4232ee48e2cfd24e": ("Automaton", "Bulk Fabricator"),
+    "cyborg_command_bunker": ("Automaton", "Command Bunker"),
+    "cyborg_landed_dropship": ("Automaton", "Parked Dropship"),
+    # Illuminate
+    "0x7df314c744f0d935": ("Illuminate", "Warp Gateway"),
+    "illuminate_invasionship": ("Illuminate", "Grounded Warp Ship"),
+    "0xb3c9cdb79dc17937": ("Illuminate", "Grounded Warp Ship"),
+    "il_turret_01": ("Illuminate", "Gazer"),
+    "il_turret_tactical_obj": ("Illuminate", "Gazer Spire"),
+    "0x262351741c53ff0c": ("Illuminate", "Gazer Spire"),
+    "0x34dfd23365472e9e": ("Illuminate", "Obtruder"),
+    "il_mothership": ("Illuminate", "Illuminate Overship"),
+}
+
+
+def asset_slug_from_key(content_key: str) -> str:
+    """Last path segment of the content key, without the hash suffix."""
+    return content_key.split("^_^", 1)[0].strip().rstrip("/").split("/")[-1]
+
+
 def display_name_from_key(loc_name: str, content_key: str) -> str:
     """Build a unique-friendly display name from loc_name and the JSON object key path."""
     sanitized_loc = sanitize_string(str(loc_name))
     base = content_key.split("^_^", 1)[0].strip().rstrip("/")
     parts = base.split("/")
+    if parts[-1] in NAME_OVERRIDES:
+        return NAME_OVERRIDES[parts[-1]]
     if len(parts) < 2:
         return sanitized_loc
     parent_slug = parts[-2]
@@ -251,6 +309,8 @@ def display_name_from_key(loc_name: str, content_key: str) -> str:
     prefix = parent_slug + "_"
     if asset_slug.startswith(prefix):
         variant_slug = asset_slug[len(prefix) :]
+        if variant_slug.lower() == "gloom" and sanitized_loc.lower().startswith("spore burst"):
+            return sanitized_loc
         if variant_slug:
             label = humanize_variant_slug(variant_slug)
             if label:
@@ -258,10 +318,31 @@ def display_name_from_key(loc_name: str, content_key: str) -> str:
     return sanitized_loc
 
 
-def unique_display_name(desired: str, fac_dict: Dict[str, Dict[str, Any]]) -> str:
-    """Ensure desired is unique within fac_dict; append numeric suffix if needed."""
+def collision_label(asset_slug: str, other_slug: str) -> str:
+    """Words of asset_slug after the leading tokens it shares with other_slug."""
+    tokens = [t for t in asset_slug.lower().split("_") if t]
+    other = [t for t in other_slug.lower().split("_") if t]
+    i = 0
+    while i < min(len(tokens), len(other)) and tokens[i] == other[i]:
+        i += 1
+    return humanize_variant_slug("_".join(tokens[i:]))
+
+
+def unique_display_name(desired: str, fac_dict: Dict[str, Dict[str, Any]],
+                        asset_slug: str = "", slugs: Dict[str, str] = None) -> str:
+    """Ensure desired is unique within fac_dict.
+
+    On a collision, label the new unit with the part of its asset slug that differs from the
+    slug of the unit that already has the name; fall back to a numeric suffix.
+    """
     if desired not in fac_dict:
         return desired
+    other_slug = (slugs or {}).get(desired, "")
+    if asset_slug and other_slug:
+        label = collision_label(asset_slug, other_slug)
+        candidate = f"{desired} ({label})" if label else ""
+        if candidate and candidate not in fac_dict:
+            return candidate
     n = 2
     while True:
         candidate = f"{desired} ({n})"
@@ -277,29 +358,33 @@ stats: Dict[str, int] = {}
 def parse_enemy_units(src: dict) -> dict:
     """Return {Faction: {UnitName: {health, damageable_zones}}}."""
     per_faction: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(dict)
+    slugs_per_faction: Dict[str, Dict[str, str]] = defaultdict(dict)
     stats["units_with_constitution"] = 0
+    stats["structures"] = 0
 
     for key, payload in src.items():
         if not isinstance(key, str) or not isinstance(payload, dict):
             continue
-        if not key.startswith("content/fac_"):
-            continue
+        asset_slug = asset_slug_from_key(key)
+        is_structure = not key.startswith("content/fac_")
+        if is_structure:
+            if asset_slug not in STRUCTURES:
+                continue
+            faction, display_name = STRUCTURES[asset_slug]
+        else:
+            m = re.search(r"content/fac_([^/]+)/", key)
+            if not m:
+                continue
+            faction = normalize_faction(m.group(1))
+            if faction is None:
+                continue
 
-        m = re.search(r"content/fac_([^/]+)/", key)
-        if not m:
-            continue
-        faction_raw = m.group(1)
-        faction = normalize_faction(faction_raw)
-        if faction is None:
-            continue
+            loc_name = payload.get("loc_name")
+            if not loc_name or str(loc_name).strip().upper() == "N/A":
+                continue
+            display_name = display_name_from_key(str(loc_name), key)
 
-        loc_name = payload.get("loc_name")
-        if not loc_name or str(loc_name).strip().upper() == "N/A":
-            continue
-
-        display_name = display_name_from_key(str(loc_name), key)
         fac_dict = per_faction[faction]
-        display_name = unique_display_name(display_name, fac_dict)
 
         # Build zones: transform and drop empties/non-dicts
         raw_zones = payload.get("damageable_zones") or []
@@ -325,7 +410,8 @@ def parse_enemy_units(src: dict) -> dict:
                 unit_con = payload.get("constitution")
                 if unit_con is not None:
                     main_zone["Con"] = unit_con
-                    stats["units_with_constitution"] += 1
+                    if unit_con:
+                        stats["units_with_constitution"] += 1
                 zones.insert(0, main_zone)
 
         # Build a trimmed view of the payload we care about
@@ -334,12 +420,40 @@ def parse_enemy_units(src: dict) -> dict:
             "damageable_zones": zones,
         }
 
+        if is_structure and fac_dict.get(display_name) == current:
+            continue  # same structure under another asset path
+        display_name = unique_display_name(display_name, fac_dict, asset_slug, slugs_per_faction[faction])
+        slugs_per_faction[faction][display_name] = asset_slug
+        if is_structure:
+            stats["structures"] += 1
         fac_dict[display_name] = current
 
     # Stable alphabetical unit order by key when serialized (sort_keys=True on dump)
     return per_faction
 
 # --- CLI ------------------------------------------------------------------
+
+
+def report_unit_changes(output_path: str, result_out: Dict[str, Any]) -> None:
+    """Print units removed from or added to the existing output file (e.g. renamed in-game)."""
+    if not os.path.isfile(output_path):
+        return
+    try:
+        with open(output_path, "r", encoding="utf-8-sig") as f:
+            previous = json.load(f)
+    except (OSError, ValueError):
+        return
+
+    def unit_names(data: Dict[str, Any]) -> set:
+        return {f"{fac}/{unit}" for fac, units in data.items()
+                if not fac.startswith("_") and isinstance(units, dict) for unit in units}
+
+    old, new = unit_names(previous), unit_names(result_out)
+    for label, names in (("Removed", old - new), ("Added", new - old)):
+        if names:
+            print(f"{label} units ({len(names)}):")
+            for name in sorted(names):
+                print(f"  {name}")
 
 
 def main():
@@ -374,7 +488,7 @@ def main():
         except OSError as e:
             ap.error(f"Cannot create output directory '{output_dir}': {e}")
 
-    with open(input_path, "r", encoding="utf-8") as f:
+    with open(input_path, "r", encoding="utf-8-sig") as f:
         data = json.load(f)
 
     result = parse_enemy_units(data)
@@ -386,16 +500,18 @@ def main():
     else:
         print("Warning: no --patch given; the site will not show an enemy data patch.")
 
+    report_unit_changes(output_path, result_out)
+
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(result_out, f, ensure_ascii=False, indent=2, sort_keys=True)
 
     if stats.get("units_with_constitution", 0) == 0:
-        print("Warning: no unit has a top-level \"constitution\" field; every Main zone keeps the "
-              "zone-info constitution (usually 0). Check that the dump keeps the health component's "
-              "top-level fields.")
+        print("Warning: no unit has a nonzero top-level \"constitution\"; every Main zone has Con 0. "
+              "Check that the dump keeps the health component's top-level fields.")
     else:
-        print(f"Main constitution read for {stats['units_with_constitution']} units.")
+        print(f"Main constitution above 0 for {stats['units_with_constitution']} units.")
 
+    print(f"Structures read: {stats['structures']}.")
     factions = {fac: units for fac, units in result_out.items() if not fac.startswith("_")}
     total_units = sum(len(units) for units in factions.values())
     print(f"Wrote {output_path} with {total_units} units across {len(factions)} factions.")
