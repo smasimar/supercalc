@@ -50,6 +50,12 @@ Zone field filtering/renames:
                set IsFatal: true (and drop the individual flags)
   - keep as‑is (plus redaction for strings): zone_name, health
 
+Main zone:
+  - Built from default_damageable_zone_info and named "Main".
+  - health and Con come from the unit (the health component's top-level "health" and
+    "constitution"), not from the zone info, which has constitution 0 for every unit.
+    Units with main constitution include the Charger (750) and Behemoth (1000).
+
 Run:
   python parser_faction_units.py -i dump.json -o enemydata.json --patch 1.006.203
 """
@@ -264,9 +270,14 @@ def unique_display_name(desired: str, fac_dict: Dict[str, Dict[str, Any]]) -> st
         n += 1
 
 
+# Counters from the last parse_enemy_units call, for the CLI summary.
+stats: Dict[str, int] = {}
+
+
 def parse_enemy_units(src: dict) -> dict:
     """Return {Faction: {UnitName: {health, damageable_zones}}}."""
     per_faction: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(dict)
+    stats["units_with_constitution"] = 0
 
     for key, payload in src.items():
         if not isinstance(key, str) or not isinstance(payload, dict):
@@ -310,6 +321,11 @@ def parse_enemy_units(src: dict) -> dict:
                 unit_health = payload.get("health")
                 if unit_health is not None:
                     main_zone["health"] = unit_health
+                # Main constitution is stored next to the unit health, not in the zone info
+                unit_con = payload.get("constitution")
+                if unit_con is not None:
+                    main_zone["Con"] = unit_con
+                    stats["units_with_constitution"] += 1
                 zones.insert(0, main_zone)
 
         # Build a trimmed view of the payload we care about
@@ -372,6 +388,13 @@ def main():
 
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(result_out, f, ensure_ascii=False, indent=2, sort_keys=True)
+
+    if stats.get("units_with_constitution", 0) == 0:
+        print("Warning: no unit has a top-level \"constitution\" field; every Main zone keeps the "
+              "zone-info constitution (usually 0). Check that the dump keeps the health component's "
+              "top-level fields.")
+    else:
+        print(f"Main constitution read for {stats['units_with_constitution']} units.")
 
     factions = {fac: units for fac, units in result_out.items() if not fac.startswith("_")}
     total_units = sum(len(units) for units in factions.values())
