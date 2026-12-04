@@ -1,5 +1,7 @@
 // data.js — loading, parsing, and state
-export const PUBLISHED_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTeLqZ5-maEmzrM6SUDMRXpHEhV0tQImiBdgMCil9lSA11IiY_nGdamE54W7DAiSXn1XuJljdF4P537/pub?gid=0&single=true&output=csv';
+// Weapon data lives in the repo. tools/weapons_from_wiki.py updates both files from the wiki.
+export const WEAPON_CSV_URL = './weapons/weapondata.csv';
+export const WEAPON_META_URL = './weapons/weapondata.meta.json';
 
 export const state = {
   headers: [],
@@ -112,11 +114,6 @@ export function ingestMatrix(matrix) {
   ingestHeadersAndRows(hdrs, bodyRows);
 }
 
-function buildCsvRequestUrl(sourceUrl) {
-  const separator = sourceUrl.includes('?') ? '&' : '?';
-  return `${sourceUrl}${separator}t=${Date.now()}`;
-}
-
 function buildIndexes() {
   // Clear existing indexes
   state.typeIndex.clear();
@@ -185,17 +182,27 @@ export function ingestHeadersAndRows(newHeaders, newRows) {
   buildIndexes();
 }
 
-export async function loadCSV(sourceUrl = PUBLISHED_CSV_URL){
-  const res = await fetch(buildCsvRequestUrl(sourceUrl), { cache: 'no-store' });
+async function loadPatchVersion(metaUrl) {
+  try {
+    const res = await fetch(metaUrl, { cache: 'no-cache' });
+    if (!res.ok) return null;
+    const meta = await res.json();
+    return typeof meta?.patch === 'string' && meta.patch.trim() ? meta.patch.trim() : null;
+  } catch (e) {
+    console.warn('Failed to load weapon data meta:', e);
+    return null;
+  }
+}
+
+export async function loadCSV(sourceUrl = WEAPON_CSV_URL, metaUrl = WEAPON_META_URL) {
+  const [res, metaPatch] = await Promise.all([
+    fetch(sourceUrl, { cache: 'no-cache' }),
+    loadPatchVersion(metaUrl)
+  ]);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-  try {
-    const disposition = res.headers.get('Content-Disposition') || res.headers.get('content-disposition');
-    state.patchVersion = inferPatchVersion(disposition, sourceUrl);
-  } catch (e) {
-    state.patchVersion = null;
-    console.warn('Failed to infer patch version from weapon data source:', e);
-  }
+  state.patchVersion = metaPatch
+    ?? inferPatchVersion(res.headers.get('Content-Disposition'), sourceUrl);
 
   const text = await res.text();
   const firstLine = text.split(/\r?\n/)[0] || '';
