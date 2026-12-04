@@ -1,0 +1,22 @@
+Super Calc
+
+The MIT License in LICENSE covers the source code of this project. It does not cover
+the third-party material listed below, which keeps its own terms.
+
+Weapon data
+  weapons/weapondata.csv, weapons/weapondata.meta.json
+  Values from the Helldivers Wiki (https://helldivers.wiki.gg/), modules
+  Module:Decodedata-Attacks/weapons data.json and stratagems data.json.
+  Wiki content is licensed under CC BY-NC-SA 4.0
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Enemy data
+  enemies/enemydata.json
+  Derived from Helldivers 2 game data. Unit names come from the game.
+  Helldivers 2 and its game data are the property of Arrowhead Game Studios and
+  Sony Interactive Entertainment. This project is not affiliated with or endorsed by them.
+
+Fonts
+  FSSinclair-Normal.woff, FSSinclair-Medium.woff, FSSinclair-Bold.woff
+  FS Sinclair, Copyright (c) 2009 Fontsmith Ltd. All rights reserved.
+  FS Sinclair is a trademark of Fontsmith Ltd.
