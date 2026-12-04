@@ -598,7 +598,7 @@ export function getZoneSortValue(row, sortKey, diffDisplayMode = 'absolute') {
     case 'AV':
       return toFiniteNumber(row.zone?.AV);
     case 'IsFatal':
-      return row.zone?.IsFatal ? 1 : 0;
+      return row.zone?.IsFatal ? 1 : (row.zone?.FatalPair ? 0.5 : 0);
     case 'ExTarget':
       return normalizeText(row.zone?.ExTarget);
     case 'ExMult':

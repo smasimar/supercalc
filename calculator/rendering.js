@@ -520,6 +520,12 @@ function renderEnemyControls(enemy) {
   controlsContainer.appendChild(toolbar);
 }
 
+// "Pair": the zone is fatal only together with its paired zone (e.g. Hulk legs).
+export function fatalLabel(zone) {
+  if (zone?.IsFatal) return 'Yes';
+  return zone?.FatalPair ? 'Pair' : 'No';
+}
+
 function formatEnemyBaseCell(td, zone, header) {
   const value = zone?.[header];
 
@@ -559,9 +565,12 @@ function formatEnemyBaseCell(td, zone, header) {
   }
 
   if (header === 'IsFatal') {
-    td.textContent = value ? 'Yes' : 'No';
+    td.textContent = fatalLabel(zone);
     if (value) {
       td.style.color = 'var(--red)';
+    }
+    if (zone?.FatalPair) {
+      td.title = 'Downs or kills only when its paired zone is also destroyed';
     }
     return;
   }

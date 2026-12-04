@@ -124,8 +124,10 @@ export function renderEnemyTable() {
       
       // IsFatal
       const fatalTd = document.createElement('td');
-      fatalTd.textContent = zone.IsFatal ? 'Yes' : 'No';
+      // "Pair": fatal only together with its paired zone (e.g. Hulk legs).
+      fatalTd.textContent = zone.IsFatal ? 'Yes' : (zone.FatalPair ? 'Pair' : 'No');
       if (zone.IsFatal) fatalTd.style.color = 'var(--red)';
+      if (zone.FatalPair) fatalTd.title = 'Downs or kills only when its paired zone is also destroyed';
       tr.appendChild(fatalTd);
       
       // ExTarget

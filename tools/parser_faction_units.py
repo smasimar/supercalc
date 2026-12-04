@@ -61,7 +61,11 @@ Zone field filtering/renames:
                null omits it). The calculator treats "-", 0 and a missing ExMult as immune to explosions.
   - aggregate: if any of [causes_death_on_death, causes_death_on_downed,
                           causes_downed_on_death, causes_downed_on_downed] == 1,
-               set IsFatal: true (and drop the individual flags)
+               set IsFatal: true (and drop the individual flags).
+               A zone with parallel_zone_death set gets FatalPair: true instead: it downs or kills
+               the unit only when its paired zone is also destroyed (e.g. Hulk legs).
+  - FATAL_ZONE_OVERRIDES sets IsFatal on zones that kill the unit through game logic, not through
+    the flags (e.g. a Gunship crashes when it loses one thruster; the thrusters have no flags).
   - keep as‑is (plus redaction for strings): zone_name, health
 
 Main zone:
@@ -168,6 +172,11 @@ FATAL_KEYS = [
     "causes_downed_on_downed",
 ]
 
+# Asset slug -> zone names that are fatal by game behaviour, not by the zone flags.
+FATAL_ZONE_OVERRIDES = {
+    "cyborg_gunship": {"front_left_thruster", "front_right_thruster", "back_left_thruster", "back_right_thruster"},
+}
+
 def is_flag_set(v: Any) -> bool:
     """True when a dump flag equals 1; non-numeric values count as unset."""
     try:
@@ -238,7 +247,10 @@ def transform_zone(zone: Dict[str, Any]) -> Dict[str, Any]:
 
     # Aggregate fatal flags
     if any(is_flag_set(src.get(k)) for k in FATAL_KEYS):
-        out["IsFatal"] = True
+        if is_flag_set(src.get("parallel_zone_death")):
+            out["FatalPair"] = True
+        else:
+            out["IsFatal"] = True
 
     return out
 
@@ -420,6 +432,12 @@ def parse_enemy_units(src: dict) -> dict:
                     if unit_con:
                         stats["units_with_constitution"] += 1
                 zones.insert(0, main_zone)
+
+        fatal_overrides = FATAL_ZONE_OVERRIDES.get(asset_slug, set())
+        for z in zones:
+            if z.get("zone_name") in fatal_overrides:
+                z.pop("FatalPair", None)
+                z["IsFatal"] = True
 
         # Build a trimmed view of the payload we care about
         current = {
