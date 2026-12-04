@@ -6,6 +6,9 @@ export const enemyState = {
   filterActive: false,
   sortKey: null,
   sortDir: 'asc',
+  searchQuery: '',
+  // Game patch the data was extracted from (from the JSON "_meta" entry)
+  patchVersion: null,
   // Pre-indexed data for faster filtering
   factionIndex: new Map(),
   searchIndex: new Map(),
@@ -13,8 +16,8 @@ export const enemyState = {
 
 export async function loadEnemyData() {
   try {
-    // Add cache-busting timestamp to ensure fresh data
-    const response = await fetch(`./enemies/enemydata.json?t=${Date.now()}`);
+    // Revalidate with the server (ETag) so unchanged data comes from the browser cache
+    const response = await fetch('./enemies/enemydata.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     processEnemyData(data);
@@ -29,9 +32,12 @@ export function processEnemyData(data) {
   enemyState.units = [];
   enemyState.factionIndex.clear();
   enemyState.searchIndex.clear();
+  enemyState.patchVersion = data?._meta?.patch ?? null;
 
-  // Process each faction
+  // Process each faction; keys that start with "_" hold metadata, not factions
   for (const [factionName, factionUnits] of Object.entries(data)) {
+    if (factionName.startsWith('_')) continue;
+
     enemyState.factions.push(factionName);
     
     // Process each unit in the faction

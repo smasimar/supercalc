@@ -1,0 +1,13 @@
+{
+  "name": "supercalc",
+  "private": true,
+  "type": "module",
+  "description": "Helldivers 2 weapon, enemy and damage calculator (static site)",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -27,23 +27,48 @@ export function calculateShotsToKill(totalHealth, damagePerCycle) {
   return Math.ceil(health / damage);
 }
 
-export function calculateTtkSeconds(shotsToKill, rpm) {
-  const shots = toFiniteNumber(shotsToKill);
-  const fireRate = toPositiveNumber(rpm);
+const EPSILON = 1e-9;
 
-  if (shots === null || shots < 0 || fireRate === null) {
-    return null;
-  }
-
-  return Math.max(0, shots - 1) * 60 / fireRate;
+function transferUp(value) {
+  return value > 0 ? Math.ceil(value - EPSILON) : 0;
 }
 
-export function formatTtkSeconds(ttkSeconds) {
-  const seconds = toFiniteNumber(ttkSeconds);
-  if (seconds === null || seconds < 0) {
-    return null;
+function sumCycle(cycleHits, pick) {
+  return cycleHits.reduce((total, hit) => total + pick(hit) * (hit.count ?? 1), 0);
+}
+
+// Shots (firing cycles) to deplete main health when the zone has MainCap.
+// Each hit can pass at most the zone's remaining HP to main: ceil(min(part damage, remaining) × ToMain%).
+// Once the zone is destroyed it passes nothing; explosions redirected to main (bypassesPart) still count.
+function calculateCappedMainShots(mainHealth, zoneHealth, cycleHits) {
+  const bypassPerCycle = sumCycle(cycleHits, (hit) => (hit.bypassesPart ? hit.mainDamage : 0));
+  const partDamagePerCycle = sumCycle(cycleHits, (hit) => (hit.bypassesPart ? 0 : hit.partDamage));
+
+  let remainingMain = mainHealth;
+  let remainingZone = zoneHealth;
+  let shots = 0;
+
+  if (partDamagePerCycle > 0) {
+    while (remainingZone > 0) {
+      shots += 1;
+      for (const hit of cycleHits) {
+        for (let i = 0; i < (hit.count ?? 1); i += 1) {
+          if (hit.bypassesPart) {
+            remainingMain -= hit.mainDamage;
+          } else if (remainingZone > 0) {
+            remainingMain -= transferUp(Math.min(hit.partDamage, remainingZone) * hit.toMainPercent);
+            remainingZone -= hit.partDamage;
+          }
+
+          if (remainingMain <= 0) {
+            return shots;
+          }
+        }
+      }
+    }
   }
-  return `${seconds.toFixed(2)}s`;
+
+  return bypassPerCycle > 0 ? shots + Math.ceil(remainingMain / bypassPerCycle) : null;
 }
 
 export function buildKillSummary({
@@ -52,27 +77,37 @@ export function buildKillSummary({
   enemyMainHealth,
   totalDamagePerCycle,
   totalDamageToMainPerCycle,
-  rpm
+  mainCap = false,
+  cycleHits = null
 }) {
   const normalizedZoneHealth = toFiniteNumber(zoneHealth);
   const normalizedZoneCon = toFiniteNumber(zoneCon) ?? 0;
   const normalizedEnemyMainHealth = toFiniteNumber(enemyMainHealth);
-  const normalizedRpm = toPositiveNumber(rpm);
 
   const zoneShotsToKill = calculateShotsToKill(normalizedZoneHealth, totalDamagePerCycle);
-  const zoneShotsToKillWithCon = normalizedZoneCon > 0
-    ? calculateShotsToKill((normalizedZoneHealth ?? 0) + normalizedZoneCon, totalDamagePerCycle)
+  const zoneShotsToKillWithCon = normalizedZoneCon > 0 && normalizedZoneHealth !== null && normalizedZoneHealth >= 0
+    ? calculateShotsToKill(normalizedZoneHealth + normalizedZoneCon, totalDamagePerCycle)
     : null;
-  const mainShotsToKill = calculateShotsToKill(normalizedEnemyMainHealth, totalDamageToMainPerCycle);
+  const uncappedMainShotsToKill = calculateShotsToKill(normalizedEnemyMainHealth, totalDamageToMainPerCycle);
+
+  const capApplies = Boolean(mainCap)
+    && Array.isArray(cycleHits)
+    && normalizedZoneHealth !== null
+    && normalizedZoneHealth > 0
+    && normalizedEnemyMainHealth !== null
+    && normalizedEnemyMainHealth > 0
+    && uncappedMainShotsToKill !== null;
+
+  const mainShotsToKill = capApplies
+    ? calculateCappedMainShots(normalizedEnemyMainHealth, normalizedZoneHealth, cycleHits)
+    : uncappedMainShotsToKill;
 
   return {
-    hasRpm: normalizedRpm !== null,
-    rpm: normalizedRpm,
     zoneShotsToKill,
-    zoneTtkSeconds: calculateTtkSeconds(zoneShotsToKill, normalizedRpm),
     zoneShotsToKillWithCon,
-    zoneTtkSecondsWithCon: calculateTtkSeconds(zoneShotsToKillWithCon, normalizedRpm),
     mainShotsToKill,
-    mainTtkSeconds: calculateTtkSeconds(mainShotsToKill, normalizedRpm),
+    uncappedMainShotsToKill,
+    // True when MainCap is the reason main health cannot be depleted through this zone.
+    mainCapped: capApplies && mainShotsToKill === null
   };
 }

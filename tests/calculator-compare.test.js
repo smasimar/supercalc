@@ -49,12 +49,9 @@ function makeSortRow(zoneIndex, zoneName, {
   faction = 'Terminids',
   enemyName = 'Sample Enemy',
   outcomeKindA = null,
-  ttkA = null,
   shotsA = null,
   outcomeKindB = null,
-  ttkB = null,
   shotsB = null,
-  diffTtk = null,
   diffShots = null
 } = {}) {
   return {
@@ -68,16 +65,13 @@ function makeSortRow(zoneIndex, zoneName, {
       bySlot: {
         A: {
           outcomeKind: outcomeKindA,
-          ttkSeconds: ttkA,
           shotsToKill: shotsA
         },
         B: {
           outcomeKind: outcomeKindB,
-          ttkSeconds: ttkB,
           shotsToKill: shotsB
-      }
+        }
       },
-      diffTtkSeconds: makeDiffMetric(diffTtk),
       diffShots: makeDiffMetric(diffShots)
     }
   };
@@ -188,8 +182,8 @@ test('buildZoneComparisonMetrics computes A, B, and Diff as B minus A', () => {
       IsFatal: false
     },
     enemyMainHealth: 1000,
-    weaponA: { rpm: 60 },
-    weaponB: { rpm: 60 },
+    weaponA: { name: 'A' },
+    weaponB: { name: 'B' },
     selectedAttacksA: [makeAttackRow('A', 100)],
     selectedAttacksB: [makeAttackRow('B', 150)]
   });
@@ -199,12 +193,6 @@ test('buildZoneComparisonMetrics computes A, B, and Diff as B minus A', () => {
   assert.equal(metrics.diffShots.kind, 'numeric');
   assert.equal(metrics.diffShots.sortValue, -1);
   assert.equal(metrics.diffShots.percentValue, (-1 / 3) * 100);
-
-  assert.equal(metrics.bySlot.A.ttkSeconds, 2);
-  assert.equal(metrics.bySlot.B.ttkSeconds, 1);
-  assert.equal(metrics.diffTtkSeconds.kind, 'numeric');
-  assert.equal(metrics.diffTtkSeconds.sortValue, -1);
-  assert.equal(metrics.diffTtkSeconds.percentValue, -50);
 });
 
 test('buildZoneComparisonMetrics honors hit counts for each slot', () => {
@@ -220,8 +208,8 @@ test('buildZoneComparisonMetrics honors hit counts for each slot', () => {
       IsFatal: false
     },
     enemyMainHealth: 1000,
-    weaponA: { rpm: 60 },
-    weaponB: { rpm: 60 },
+    weaponA: { name: 'A' },
+    weaponB: { name: 'B' },
     selectedAttacksA: [makeAttackRow('A', 100)],
     selectedAttacksB: [makeAttackRow('B', 100)],
     hitCountsA: [2],
@@ -248,8 +236,8 @@ test('buildZoneComparisonMetrics marks one-sided damage wins as infinite diff se
       IsFatal: false
     },
     enemyMainHealth: 1000,
-    weaponA: { rpm: 60 },
-    weaponB: { rpm: 60 },
+    weaponA: { name: 'A' },
+    weaponB: { name: 'B' },
     selectedAttacksA: [makeAttackRow('A', 100, 2)],
     selectedAttacksB: [makeAttackRow('B', 100, 4)]
   });
@@ -259,26 +247,24 @@ test('buildZoneComparisonMetrics marks one-sided damage wins as infinite diff se
   assert.equal(metrics.diffShots.kind, 'one-sided');
   assert.equal(metrics.diffShots.winner, 'B');
   assert.equal(metrics.diffShots.sortValue, Number.NEGATIVE_INFINITY);
-  assert.equal(metrics.diffTtkSeconds.kind, 'one-sided');
-  assert.equal(metrics.diffTtkSeconds.winner, 'B');
-  assert.equal(metrics.diffTtkSeconds.displayValue, 2);
-  assert.equal(metrics.diffTtkSeconds.percentSortValue, Number.NEGATIVE_INFINITY);
+  assert.equal(metrics.diffShots.displayValue, 3);
+  assert.equal(metrics.diffShots.percentSortValue, Number.NEGATIVE_INFINITY);
 });
 
 test('getDiffDisplayMetric returns percent values when available', () => {
   const metrics = buildZoneComparisonMetrics({
     zone: makeZone('head', { health: 300, isFatal: true }),
     enemyMainHealth: 1000,
-    weaponA: { rpm: 60 },
-    weaponB: { rpm: 120 },
+    weaponA: { name: 'A' },
+    weaponB: { name: 'B' },
     selectedAttacksA: [makeAttackRow('A', 100)],
-    selectedAttacksB: [makeAttackRow('B', 100)]
+    selectedAttacksB: [makeAttackRow('B', 200)]
   });
 
-  const displayMetric = getDiffDisplayMetric(metrics.diffTtkSeconds, 'percent');
+  const displayMetric = getDiffDisplayMetric(metrics.diffShots, 'percent');
   assert.equal(displayMetric.kind, 'numeric');
   assert.equal(displayMetric.winner, 'B');
-  assert.equal(displayMetric.value, -50);
+  assert.equal(displayMetric.value, (-1 / 3) * 100);
 });
 
 test('buildOverviewRows flattens units and filters by faction scope', () => {
@@ -300,8 +286,8 @@ test('buildOverviewRows flattens units and filters by faction scope', () => {
   const allRows = buildOverviewRows({
     units,
     scope: 'All',
-    weaponA: { rpm: 60 },
-    weaponB: { rpm: 60 },
+    weaponA: { name: 'A' },
+    weaponB: { name: 'B' },
     selectedAttacksA: [makeAttackRow('A', 100)],
     selectedAttacksB: [makeAttackRow('B', 100)]
   });
@@ -312,8 +298,8 @@ test('buildOverviewRows flattens units and filters by faction scope', () => {
   const automatonRows = buildOverviewRows({
     units,
     scope: 'Automatons',
-    weaponA: { rpm: 60 },
-    weaponB: { rpm: 60 },
+    weaponA: { name: 'A' },
+    weaponB: { name: 'B' },
     selectedAttacksA: [makeAttackRow('A', 100)],
     selectedAttacksB: [makeAttackRow('B', 100)]
   });
@@ -325,14 +311,14 @@ test('buildOverviewRows flattens units and filters by faction scope', () => {
 
 test('sortEnemyZoneRows sorts diff columns numerically and keeps unavailable rows last', () => {
   const rows = [
-    makeSortRow(0, 'slower', { diffTtk: 1.25 }),
-    makeSortRow(1, 'faster', { diffTtk: -0.5 }),
-    makeSortRow(2, 'unavailable', { diffTtk: null })
+    makeSortRow(0, 'slower', { diffShots: 1.25 }),
+    makeSortRow(1, 'faster', { diffShots: -0.5 }),
+    makeSortRow(2, 'unavailable', { diffShots: null })
   ];
 
   const ascending = sortEnemyZoneRows(rows, {
     mode: 'compare',
-    sortKey: 'ttkDiff',
+    sortKey: 'shotsDiff',
     sortDir: 'asc',
     groupMode: 'outcome'
   });
@@ -343,7 +329,7 @@ test('sortEnemyZoneRows sorts diff columns numerically and keeps unavailable row
 
   const descending = sortEnemyZoneRows(rows, {
     mode: 'compare',
-    sortKey: 'ttkDiff',
+    sortKey: 'shotsDiff',
     sortDir: 'desc',
     groupMode: 'outcome'
   });
@@ -355,18 +341,18 @@ test('sortEnemyZoneRows sorts diff columns numerically and keeps unavailable row
 
 test('sortEnemyZoneRows ranks one-sided diff wins beyond finite numeric deltas', () => {
   const rows = [
-    makeSortRow(0, 'numeric-better', { diffTtk: -0.78 }),
+    makeSortRow(0, 'numeric-better', { diffShots: -0.78 }),
     makeSortRow(1, 'b-only', {
-      diffTtk: {
+      diffShots: {
         kind: 'one-sided',
         sortValue: Number.NEGATIVE_INFINITY,
         winner: 'B',
         displayValue: 0
       }
     }),
-    makeSortRow(2, 'numeric-worse', { diffTtk: 0.5 }),
+    makeSortRow(2, 'numeric-worse', { diffShots: 0.5 }),
     makeSortRow(3, 'a-only', {
-      diffTtk: {
+      diffShots: {
         kind: 'one-sided',
         sortValue: Number.POSITIVE_INFINITY,
         winner: 'A',
@@ -377,7 +363,7 @@ test('sortEnemyZoneRows ranks one-sided diff wins beyond finite numeric deltas',
 
   const ascending = sortEnemyZoneRows(rows, {
     mode: 'compare',
-    sortKey: 'ttkDiff',
+    sortKey: 'shotsDiff',
     sortDir: 'asc',
     groupMode: 'none'
   });
@@ -388,7 +374,7 @@ test('sortEnemyZoneRows ranks one-sided diff wins beyond finite numeric deltas',
 
   const descending = sortEnemyZoneRows(rows, {
     mode: 'compare',
-    sortKey: 'ttkDiff',
+    sortKey: 'shotsDiff',
     sortDir: 'desc',
     groupMode: 'none'
   });
@@ -398,17 +384,17 @@ test('sortEnemyZoneRows ranks one-sided diff wins beyond finite numeric deltas',
   );
 });
 
-test('sortEnemyZoneRows can group by outcome before sorting a side-specific ttk column', () => {
+test('sortEnemyZoneRows can group by outcome before sorting a side-specific shots column', () => {
   const rows = [
-    makeSortRow(0, 'utility', { outcomeKindA: 'utility', ttkA: 0.5 }),
-    makeSortRow(1, 'fatal-slow', { outcomeKindA: 'fatal', ttkA: 2 }),
-    makeSortRow(2, 'main', { outcomeKindA: 'main', ttkA: 0.25 }),
-    makeSortRow(3, 'fatal-fast', { outcomeKindA: 'fatal', ttkA: 1 })
+    makeSortRow(0, 'utility', { outcomeKindA: 'utility', shotsA: 0.5 }),
+    makeSortRow(1, 'fatal-slow', { outcomeKindA: 'fatal', shotsA: 2 }),
+    makeSortRow(2, 'main', { outcomeKindA: 'main', shotsA: 0.25 }),
+    makeSortRow(3, 'fatal-fast', { outcomeKindA: 'fatal', shotsA: 1 })
   ];
 
   const sorted = sortEnemyZoneRows(rows, {
     mode: 'single',
-    sortKey: 'ttk',
+    sortKey: 'shots',
     sortDir: 'asc',
     groupMode: 'outcome'
   });
@@ -467,12 +453,12 @@ test('sortEnemyZoneRows groups compare rows by A outcome when no B column is act
 
 test('sortEnemyZoneRows places one-sided compare rows below main outcomes and above kill and limb groups', () => {
   const rows = [
-    makeSortRow(0, 'limb', { outcomeKindA: 'limb', diffTtk: 0.2 }),
-    makeSortRow(1, 'kill', { outcomeKindA: 'fatal', diffTtk: -0.2 }),
-    makeSortRow(2, 'main-transfer', { outcomeKindA: 'main', diffTtk: 0 }),
+    makeSortRow(0, 'limb', { outcomeKindA: 'limb', diffShots: 0.2 }),
+    makeSortRow(1, 'kill', { outcomeKindA: 'fatal', diffShots: -0.2 }),
+    makeSortRow(2, 'main-transfer', { outcomeKindA: 'main', diffShots: 0 }),
     makeSortRow(3, 'b-only', {
       outcomeKindA: null,
-      diffTtk: {
+      diffShots: {
         kind: 'one-sided',
         sortValue: Number.NEGATIVE_INFINITY,
         winner: 'B',
@@ -483,7 +469,7 @@ test('sortEnemyZoneRows places one-sided compare rows below main outcomes and ab
 
   const sorted = sortEnemyZoneRows(rows, {
     mode: 'compare',
-    sortKey: 'ttkDiff',
+    sortKey: 'shotsDiff',
     sortDir: 'asc',
     groupMode: 'outcome'
   });
@@ -497,13 +483,13 @@ test('sortEnemyZoneRows places one-sided compare rows below main outcomes and ab
   assert.equal(sorted[3].groupStart, true);
 });
 
-test('sortEnemyZoneRows subgroups one-sided diff rows by winning outcome and real ttk', () => {
+test('sortEnemyZoneRows subgroups one-sided diff rows by winning outcome and real shots', () => {
   const rows = [
-    makeSortRow(0, 'main-transfer', { outcomeKindA: 'main', diffTtk: 0 }),
+    makeSortRow(0, 'main-transfer', { outcomeKindA: 'main', diffShots: 0 }),
     makeSortRow(1, 'one-sided-main-fast', {
       outcomeKindB: 'main',
-      ttkB: 0.6,
-      diffTtk: {
+      shotsB: 0.6,
+      diffShots: {
         kind: 'one-sided',
         sortValue: Number.NEGATIVE_INFINITY,
         winner: 'B',
@@ -512,8 +498,8 @@ test('sortEnemyZoneRows subgroups one-sided diff rows by winning outcome and rea
     }),
     makeSortRow(2, 'one-sided-main-slow', {
       outcomeKindA: 'main',
-      ttkA: 1.4,
-      diffTtk: {
+      shotsA: 1.4,
+      diffShots: {
         kind: 'one-sided',
         sortValue: Number.POSITIVE_INFINITY,
         winner: 'A',
@@ -522,8 +508,8 @@ test('sortEnemyZoneRows subgroups one-sided diff rows by winning outcome and rea
     }),
     makeSortRow(3, 'one-sided-kill', {
       outcomeKindB: 'fatal',
-      ttkB: 0.8,
-      diffTtk: {
+      shotsB: 0.8,
+      diffShots: {
         kind: 'one-sided',
         sortValue: Number.NEGATIVE_INFINITY,
         winner: 'B',
@@ -532,8 +518,8 @@ test('sortEnemyZoneRows subgroups one-sided diff rows by winning outcome and rea
     }),
     makeSortRow(4, 'one-sided-limb', {
       outcomeKindA: 'limb',
-      ttkA: 0.25,
-      diffTtk: {
+      shotsA: 0.25,
+      diffShots: {
         kind: 'one-sided',
         sortValue: Number.POSITIVE_INFINITY,
         winner: 'A',
@@ -542,20 +528,20 @@ test('sortEnemyZoneRows subgroups one-sided diff rows by winning outcome and rea
     }),
     makeSortRow(5, 'one-sided-part', {
       outcomeKindB: 'utility',
-      ttkB: 0.15,
-      diffTtk: {
+      shotsB: 0.15,
+      diffShots: {
         kind: 'one-sided',
         sortValue: Number.NEGATIVE_INFINITY,
         winner: 'B',
         displayValue: 0.15
       }
     }),
-    makeSortRow(6, 'kill', { outcomeKindA: 'fatal', diffTtk: -0.2 })
+    makeSortRow(6, 'kill', { outcomeKindA: 'fatal', diffShots: -0.2 })
   ];
 
   const sorted = sortEnemyZoneRows(rows, {
     mode: 'compare',
-    sortKey: 'ttkDiff',
+    sortKey: 'shotsDiff',
     sortDir: 'asc',
     groupMode: 'outcome'
   });
@@ -582,14 +568,14 @@ test('sortEnemyZoneRows subgroups one-sided diff rows by winning outcome and rea
 
 test('sortEnemyZoneRows does not pin Main in overview-style sorting when disabled', () => {
   const rows = [
-    makeSortRow(0, 'arm', { enemyName: 'A', ttkA: 1 }),
-    makeSortRow(1, 'Main', { enemyName: 'B', ttkA: 5 }),
-    makeSortRow(2, 'head', { enemyName: 'C', ttkA: 3 })
+    makeSortRow(0, 'arm', { enemyName: 'A', shotsA: 1 }),
+    makeSortRow(1, 'Main', { enemyName: 'B', shotsA: 5 }),
+    makeSortRow(2, 'head', { enemyName: 'C', shotsA: 3 })
   ];
 
   const sorted = sortEnemyZoneRows(rows, {
     mode: 'compare',
-    sortKey: 'ttkA',
+    sortKey: 'shotsA',
     sortDir: 'desc',
     groupMode: 'none',
     pinMain: false
@@ -617,7 +603,7 @@ test('sortEnemyZoneRows does not pin Main in overview-style sorting when disable
 test('sortEnemyZoneRows uses percent diff values in overview mode when requested', () => {
   const rows = [
     makeSortRow(0, 'modest-win', {
-      diffTtk: makeDiffMetric({
+      diffShots: makeDiffMetric({
         kind: 'numeric',
         winner: 'B',
         sortValue: -1,
@@ -629,7 +615,7 @@ test('sortEnemyZoneRows uses percent diff values in overview mode when requested
       })
     }),
     makeSortRow(1, 'major-win', {
-      diffTtk: makeDiffMetric({
+      diffShots: makeDiffMetric({
         kind: 'numeric',
         winner: 'B',
         sortValue: -0.5,
@@ -644,7 +630,7 @@ test('sortEnemyZoneRows uses percent diff values in overview mode when requested
 
   const sorted = sortEnemyZoneRows(rows, {
     mode: 'compare',
-    sortKey: 'ttkDiff',
+    sortKey: 'shotsDiff',
     sortDir: 'asc',
     groupMode: 'none',
     diffDisplayMode: 'percent',
@@ -663,7 +649,7 @@ test('buildHallOfFameEntries prefers lethal rows before non-lethal rows', () => 
       enemyName: 'Arm Target',
       outcomeKindA: 'limb',
       outcomeKindB: 'limb',
-      diffTtk: makeDiffMetric({
+      diffShots: makeDiffMetric({
         kind: 'numeric',
         winner: 'B',
         sortValue: -0.5,
@@ -678,7 +664,7 @@ test('buildHallOfFameEntries prefers lethal rows before non-lethal rows', () => 
       enemyName: 'Fatal Target',
       outcomeKindA: 'fatal',
       outcomeKindB: 'fatal',
-      diffTtk: makeDiffMetric({
+      diffShots: makeDiffMetric({
         kind: 'numeric',
         winner: 'B',
         sortValue: -0.25,
@@ -707,7 +693,7 @@ test('buildHallOfFameEntries filters duplicate same-outcome entries from one ene
     makeSortRow(0, 'Left Hip', {
       enemyName: 'Gatekeeper',
       outcomeKindB: 'limb',
-      diffTtk: makeDiffMetric({
+      diffShots: makeDiffMetric({
         kind: 'numeric',
         winner: 'B',
         sortValue: -1.2,
@@ -721,7 +707,7 @@ test('buildHallOfFameEntries filters duplicate same-outcome entries from one ene
     makeSortRow(1, 'Right Leg', {
       enemyName: 'Gatekeeper',
       outcomeKindB: 'limb',
-      diffTtk: makeDiffMetric({
+      diffShots: makeDiffMetric({
         kind: 'numeric',
         winner: 'B',
         sortValue: -0.9,
@@ -735,7 +721,7 @@ test('buildHallOfFameEntries filters duplicate same-outcome entries from one ene
     makeSortRow(2, 'Main', {
       enemyName: 'Gatekeeper',
       outcomeKindB: 'main',
-      diffTtk: makeDiffMetric({
+      diffShots: makeDiffMetric({
         kind: 'numeric',
         winner: 'B',
         sortValue: -0.4,
@@ -749,7 +735,7 @@ test('buildHallOfFameEntries filters duplicate same-outcome entries from one ene
     makeSortRow(3, 'Arm', {
       enemyName: 'Raider',
       outcomeKindB: 'limb',
-      diffTtk: makeDiffMetric({
+      diffShots: makeDiffMetric({
         kind: 'numeric',
         winner: 'B',
         sortValue: -0.3,

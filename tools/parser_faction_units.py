@@ -4,6 +4,7 @@ Enemy unit extractor for Helldivers 2 data dumps
 - Input : dump.json (master object keyed by content paths)
 - Output: enemydata.json
     {
+      "_meta": { "patch": "1.006.203" },     (only with --patch)
       "Terminid": {
         "Charger": {
           "health": 2400,
@@ -42,23 +43,23 @@ Zone field filtering/renames:
             projectile_durable_resistance → Dur%,
             armor → AV,
             constitution → Con
-  - transform: explosion_damage_multiplier → ExMult (if -1.0 then "-"; if non‑zero keep value; if 0 or null omit)
+  - transform: explosion_damage_multiplier → ExMult (if -1.0 then "-"; otherwise keep the value, 0 included;
+               null omits it). The calculator treats "-", 0 and a missing ExMult as immune to explosions.
   - aggregate: if any of [causes_death_on_death, causes_death_on_downed,
                           causes_downed_on_death, causes_downed_on_downed] == 1,
                set IsFatal: true (and drop the individual flags)
   - keep as‑is (plus redaction for strings): zone_name, health
 
 Run:
-  python parser_faction_units.py -i dump.json -o enemydata.json
+  python parser_faction_units.py -i dump.json -o enemydata.json --patch 1.006.203
 """
 
 import json
 import os
 import re
 import argparse
-from typing import Union
 from collections import defaultdict
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Union
 
 # --- Mapping helpers -------------------------------------------------------
 
@@ -147,6 +148,14 @@ FATAL_KEYS = [
     "causes_downed_on_downed",
 ]
 
+def is_flag_set(v: Any) -> bool:
+    """True when a dump flag equals 1; non-numeric values count as unset."""
+    try:
+        return int(float(v)) == 1
+    except (TypeError, ValueError):
+        return False
+
+
 def normalize_ex_target(v: Any):
     try:
         return "Main" if int(v) == 0 else "Part"
@@ -194,22 +203,21 @@ def transform_zone(zone: Dict[str, Any]) -> Dict[str, Any]:
     if "projectile_durable_resistance" in src:
         out["Dur%"] = round_float(src["projectile_durable_resistance"])
 
-    if "explosion_damage_multiplier" in src:
+    if src.get("explosion_damage_multiplier") is not None:
         edm = src["explosion_damage_multiplier"]
         try:
             edm_val = float(edm)
             if edm_val == -1.0:
                 out["ExMult"] = "-"
-            elif edm_val != 0.0:
+            else:
                 out["ExMult"] = round_float(edm_val)
-            # 0.0 → omit
-        except Exception:
+        except (TypeError, ValueError):
             s = sanitize_string(str(edm))
             if s:
                 out["ExMult"] = s
 
     # Aggregate fatal flags
-    if any(int(src.get(k, 0) or 0) == 1 for k in FATAL_KEYS):
+    if any(is_flag_set(src.get(k)) for k in FATAL_KEYS):
         out["IsFatal"] = True
 
     return out
@@ -244,18 +252,7 @@ def display_name_from_key(loc_name: str, content_key: str) -> str:
     return sanitized_loc
 
 
-def extract_disambiguator_from_key(content_key: str) -> Optional[str]:
-    """Return short 0x<id> token from keys like '... ^_^ 0x54e107dacf6929cb' for collision suffix."""
-    m = re.search(r"\^_\^\s*0x([0-9a-fA-F]+)", content_key)
-    if not m:
-        return None
-    hx = m.group(1)
-    return f"0x{hx[:8]}"
-
-
-def unique_display_name(
-    desired: str, fac_dict: Dict[str, Dict[str, Any]], content_key: str
-) -> str:
+def unique_display_name(desired: str, fac_dict: Dict[str, Dict[str, Any]]) -> str:
     """Ensure desired is unique within fac_dict; append numeric suffix if needed."""
     if desired not in fac_dict:
         return desired
@@ -291,7 +288,7 @@ def parse_enemy_units(src: dict) -> dict:
 
         display_name = display_name_from_key(str(loc_name), key)
         fac_dict = per_faction[faction]
-        display_name = unique_display_name(display_name, fac_dict, key)
+        display_name = unique_display_name(display_name, fac_dict)
 
         # Build zones: transform and drop empties/non-dicts
         raw_zones = payload.get("damageable_zones") or []
@@ -333,6 +330,7 @@ def main():
     ap = argparse.ArgumentParser(description="Extract enemy units grouped by faction with health and damageable_zones.")
     ap.add_argument("-i", "--input", default="Filtered_Health.json", help="Path to master JSON")
     ap.add_argument("-o", "--output", default="enemydata.json", help="Path to write grouped JSON")
+    ap.add_argument("--patch", help="Game patch of the dump (e.g. 1.006.203); shown as the enemy data patch on the site")
     args = ap.parse_args()
 
     # Validate input file path
@@ -366,15 +364,20 @@ def main():
     result = parse_enemy_units(data)
 
     # Convert defaultdicts to plain dicts for serialization
-    result_out = {fac: dict(units) for fac, units in result.items()}
+    result_out: Dict[str, Any] = {fac: dict(units) for fac, units in result.items()}
+    if args.patch and args.patch.strip():
+        result_out["_meta"] = {"patch": args.patch.strip()}
+    else:
+        print("Warning: no --patch given; the site will not show an enemy data patch.")
 
     with open(output_path, "w", encoding="utf-8") as f:
         json.dump(result_out, f, ensure_ascii=False, indent=2, sort_keys=True)
 
-    total_units = sum(len(units) for units in result_out.values())
-    print(f"Wrote {output_path} with {total_units} units across {len(result_out)} factions.")
-    for fac in sorted(result_out.keys()):
-        print(f"- {fac}: {len(result_out[fac])}")
+    factions = {fac: units for fac, units in result_out.items() if not fac.startswith("_")}
+    total_units = sum(len(units) for units in factions.values())
+    print(f"Wrote {output_path} with {total_units} units across {len(factions)} factions.")
+    for fac in sorted(factions.keys()):
+        print(f"- {fac}: {len(factions[fac])}")
 
 if __name__ == "__main__":
     main()

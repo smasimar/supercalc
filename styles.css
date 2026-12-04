@@ -619,18 +619,6 @@ tbody tr:hover {
   color: var(--muted);
 }
 
-.calc-ttk-line {
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--text);
-  font-weight: 600;
-}
-
-.calc-ttk-line.muted {
-  color: var(--muted);
-  font-weight: normal;
-}
-
 .calculator-table tbody td.calc-derived-cell {
   vertical-align: middle;
   white-space: nowrap;
@@ -644,25 +632,7 @@ tbody tr:hover {
 
 .calc-derived-value {
   font-weight: 600;
-}
-
-.calc-ttk-value {
   font-variant-numeric: tabular-nums;
-}
-
-.calc-ttk-token-muted,
-.calc-ttk-token-separator,
-.calc-ttk-token-suffix {
-  color: var(--muted);
-}
-
-.calc-ttk-token-significant {
-  color: var(--text);
-  font-weight: 700;
-}
-
-.calc-ttk-token-default {
-  color: var(--text);
 }
 
 .calc-derived-value.muted,
@@ -833,4 +803,9 @@ tbody tr:hover {
   margin-top:6px;
   font-variant-numeric:tabular-nums;
   font-size:13px;
+}
+
+.dropdown-item-hint {
+  color: var(--muted);
+  font-size: 11px;
 }

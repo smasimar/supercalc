@@ -225,7 +225,7 @@ export function applyFilters(){
 
   const typeFilterActive = !!(typeContainer && activeTypes.length);
   const subFilterActive  = !!(subContainer  && activeSubs.length);
-  const hasSearch = (window._searchQuery || '').length > 0;
+  const hasSearch = state.searchQuery.length > 0;
 
   // Get pinned weapons (always included regardless of filters)
   const pinnedGroups = state.groups.filter(g => state.pinnedWeapons.has(g.name));
@@ -237,7 +237,7 @@ export function applyFilters(){
     return;
   }
 
-  const q = window._searchQuery || '';
+  const q = state.searchQuery;
   
   // Use pre-indexed data for much faster filtering
   let filteredGroups = state.groups;

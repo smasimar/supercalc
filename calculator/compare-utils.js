@@ -1,4 +1,4 @@
-import { getZoneDisplayedTtkSeconds, getZoneOutcomeKind, summarizeZoneDamage } from './zone-damage.js';
+import { getMainZone, getZoneDisplayedShots, getZoneOutcomeKind, summarizeZoneDamage } from './zone-damage.js';
 
 const ATTACK_KEY_FIELDS = ['Atk Type', 'Atk Name', 'DMG', 'DUR', 'AP', 'DF', 'ST', 'PF'];
 const SINGLE_OUTCOME_GROUP_ORDER = {
@@ -89,17 +89,17 @@ function buildDiffMetric({ slotA, slotB, valueA, valueB }) {
     };
   }
 
-    return {
-      kind: 'unavailable',
-      winner: null,
-      valueA,
-      valueB,
-      displayValue: null,
-      sortValue: null,
-      absoluteValue: null,
-      absoluteSortValue: null,
-      percentValue: null,
-      percentSortValue: null
+  return {
+    kind: 'unavailable',
+    winner: null,
+    valueA,
+    valueB,
+    displayValue: null,
+    sortValue: null,
+    absoluteValue: null,
+    absoluteSortValue: null,
+    percentValue: null,
+    percentSortValue: null
   };
 }
 
@@ -195,13 +195,13 @@ function compareNullableValues(a, b, direction = 'asc') {
   return direction === 'desc' ? -comparison : comparison;
 }
 
-function summarizeZoneForSlot({ zone, enemyMainHealth, weapon, selectedAttacks = [], hitCounts = [] }) {
+function summarizeZoneForSlot({ zone, mainZone, enemyMainHealth, weapon, selectedAttacks = [], hitCounts = [] }) {
   const zoneSummary = summarizeZoneDamage({
     zone,
+    mainZone,
     enemyMainHealth,
     selectedAttacks,
-    hitCounts,
-    rpm: weapon?.rpm
+    hitCounts
   });
   const outcomeKind = getZoneOutcomeKind({
     zone,
@@ -215,37 +215,23 @@ function summarizeZoneForSlot({ zone, enemyMainHealth, weapon, selectedAttacks =
     selectedAttackCount: selectedAttacks.length,
     zoneSummary,
     outcomeKind,
-    damagesZone: (zoneSummary?.totalDamagePerCycle || 0) > 0,
-    shotsToKill: zoneSummary?.killSummary?.zoneShotsToKill ?? null,
-    ttkSeconds: getZoneDisplayedTtkSeconds(outcomeKind, zoneSummary?.killSummary),
-    hasRpm: zoneSummary?.killSummary?.hasRpm ?? false
+    // The selection hurts this zone or, through it, main health (e.g. explosions redirected to main).
+    damagesZone: (zoneSummary?.totalDamagePerCycle || 0) > 0 || (zoneSummary?.totalDamageToMainPerCycle || 0) > 0,
+    shotsToKill: getZoneDisplayedShots(outcomeKind, zoneSummary?.killSummary),
+    mainCapped: zoneSummary?.killSummary?.mainCapped ?? false
   };
 }
 
 function hasOneSidedDiff(metrics) {
-  return metrics?.diffShots?.kind === 'one-sided' || metrics?.diffTtkSeconds?.kind === 'one-sided';
+  return metrics?.diffShots?.kind === 'one-sided';
 }
 
 function isDiffSortKey(sortKey) {
-  return sortKey === 'shotsDiff' || sortKey === 'ttkDiff';
+  return sortKey === 'shotsDiff';
 }
 
-function getOneSidedDiffMetric(row, sortKey) {
-  if (sortKey === 'shotsDiff') {
-    return row?.metrics?.diffShots;
-  }
-
-  if (sortKey === 'ttkDiff') {
-    return row?.metrics?.diffTtkSeconds;
-  }
-
-  return row?.metrics?.diffTtkSeconds?.kind === 'one-sided'
-    ? row?.metrics?.diffTtkSeconds
-    : row?.metrics?.diffShots;
-}
-
-function getOneSidedWinningSlot(row, sortKey) {
-  const winner = getOneSidedDiffMetric(row, sortKey)?.winner;
+function getOneSidedWinningSlot(row) {
+  const winner = row?.metrics?.diffShots?.winner;
   if (winner === 'A' || winner === 'B') {
     return winner;
   }
@@ -253,8 +239,8 @@ function getOneSidedWinningSlot(row, sortKey) {
   return null;
 }
 
-function getOneSidedOutcomeGroupValue(row, sortKey) {
-  const winningSlot = getOneSidedWinningSlot(row, sortKey);
+function getOneSidedOutcomeGroupValue(row) {
+  const winningSlot = getOneSidedWinningSlot(row);
   const outcomeKind = winningSlot
     ? row?.metrics?.bySlot?.[winningSlot]?.outcomeKind || 'none'
     : 'none';
@@ -262,21 +248,13 @@ function getOneSidedOutcomeGroupValue(row, sortKey) {
   return ONE_SIDED_OUTCOME_GROUP_ORDER[outcomeKind] ?? ONE_SIDED_OUTCOME_GROUP_ORDER.none;
 }
 
-function getOneSidedMetricSortValue(row, sortKey) {
-  const winningSlot = getOneSidedWinningSlot(row, sortKey);
+function getOneSidedMetricSortValue(row) {
+  const winningSlot = getOneSidedWinningSlot(row);
   if (!winningSlot) {
     return null;
   }
 
-  if (sortKey === 'ttkDiff') {
-    return row?.metrics?.bySlot?.[winningSlot]?.ttkSeconds ?? null;
-  }
-
-  if (sortKey === 'shotsDiff') {
-    return row?.metrics?.bySlot?.[winningSlot]?.shotsToKill ?? null;
-  }
-
-  return null;
+  return row?.metrics?.bySlot?.[winningSlot]?.shotsToKill ?? null;
 }
 
 function shouldUseOneSidedOutcomeSubgroups(mode, groupMode, sortKey) {
@@ -378,6 +356,7 @@ export function calculateDiffValue(aValue, bValue) {
 
 export function buildZoneComparisonMetrics({
   zone,
+  mainZone = null,
   enemyMainHealth,
   weaponA,
   weaponB,
@@ -388,6 +367,7 @@ export function buildZoneComparisonMetrics({
 }) {
   const slotA = summarizeZoneForSlot({
     zone,
+    mainZone,
     enemyMainHealth,
     weapon: weaponA,
     selectedAttacks: selectedAttacksA,
@@ -395,6 +375,7 @@ export function buildZoneComparisonMetrics({
   });
   const slotB = summarizeZoneForSlot({
     zone,
+    mainZone,
     enemyMainHealth,
     weapon: weaponB,
     selectedAttacks: selectedAttacksB,
@@ -411,12 +392,6 @@ export function buildZoneComparisonMetrics({
       slotB,
       valueA: slotA.shotsToKill,
       valueB: slotB.shotsToKill
-    }),
-    diffTtkSeconds: buildDiffMetric({
-      slotA,
-      slotB,
-      valueA: slotA.ttkSeconds,
-      valueB: slotB.ttkSeconds
     })
   };
 }
@@ -435,6 +410,7 @@ export function buildOverviewRows({
     .filter((unit) => scope === 'All' || unit?.faction === scope)
     .flatMap((unit) => {
       const enemyMainHealth = toFiniteNumber(unit?.health) ?? 0;
+      const mainZone = getMainZone(unit?.zones);
       return (unit?.zones || []).map((zone, zoneIndex) => ({
         id: `${unit.faction}::${unit.name}::${zone?.zone_name || ''}::${zoneIndex}`,
         faction: unit.faction,
@@ -443,6 +419,7 @@ export function buildOverviewRows({
         zoneIndex,
         metrics: buildZoneComparisonMetrics({
           zone,
+          mainZone,
           enemyMainHealth,
           weaponA,
           weaponB,
@@ -501,11 +478,9 @@ function buildHallOfFameMetricCandidate(metricKey, diffMetric, diffDisplayMode) 
 }
 
 function getPreferredHallOfFameMetric(row, diffDisplayMode) {
-  return buildHallOfFameMetricCandidate('ttk', row?.metrics?.diffTtkSeconds, diffDisplayMode)
-    || buildHallOfFameMetricCandidate('shots', row?.metrics?.diffShots, diffDisplayMode)
+  return buildHallOfFameMetricCandidate('shots', row?.metrics?.diffShots, diffDisplayMode)
     || (diffDisplayMode === 'percent'
-      ? buildHallOfFameMetricCandidate('ttk', row?.metrics?.diffTtkSeconds, 'absolute')
-        || buildHallOfFameMetricCandidate('shots', row?.metrics?.diffShots, 'absolute')
+      ? buildHallOfFameMetricCandidate('shots', row?.metrics?.diffShots, 'absolute')
       : null);
 }
 
@@ -539,10 +514,6 @@ export function buildHallOfFameEntries(rows, {
 
         if (left.metric.severity !== right.metric.severity) {
           return right.metric.severity - left.metric.severity;
-        }
-
-        if (left.metric.metricKey !== right.metric.metricKey) {
-          return left.metric.metricKey === 'ttk' ? -1 : 1;
         }
 
         return left.row.enemyName.localeCompare(right.row.enemyName)
@@ -586,11 +557,11 @@ export function getOutcomeGroupingSlot(mode, sortKey) {
     return 'A';
   }
 
-  if (sortKey === 'shotsA' || sortKey === 'ttkA') {
+  if (sortKey === 'shotsA') {
     return 'A';
   }
 
-  if (sortKey === 'shotsB' || sortKey === 'ttkB') {
+  if (sortKey === 'shotsB') {
     return 'B';
   }
 
@@ -604,7 +575,7 @@ function getOutcomeGroupKey(row, groupingSlot, mode, sortKey, groupMode) {
     && primaryGroup === COMPARE_OUTCOME_GROUP_ORDER.oneSided
     && hasOneSidedDiff(row?.metrics)
   ) {
-    return `${primaryGroup}:${getOneSidedOutcomeGroupValue(row, sortKey)}`;
+    return `${primaryGroup}:${getOneSidedOutcomeGroupValue(row)}`;
   }
 
   return String(primaryGroup);
@@ -638,20 +609,12 @@ export function getZoneSortValue(row, sortKey, diffDisplayMode = 'absolute') {
       return row.zone?.MainCap ? 1 : 0;
     case 'shots':
       return row.metrics?.bySlot?.A?.shotsToKill ?? null;
-    case 'ttk':
-      return row.metrics?.bySlot?.A?.ttkSeconds ?? null;
     case 'shotsA':
       return row.metrics?.bySlot?.A?.shotsToKill ?? null;
     case 'shotsB':
       return row.metrics?.bySlot?.B?.shotsToKill ?? null;
     case 'shotsDiff':
       return getDiffSortValue(row.metrics?.diffShots, diffDisplayMode);
-    case 'ttkA':
-      return row.metrics?.bySlot?.A?.ttkSeconds ?? null;
-    case 'ttkB':
-      return row.metrics?.bySlot?.B?.ttkSeconds ?? null;
-    case 'ttkDiff':
-      return getDiffSortValue(row.metrics?.diffTtkSeconds, diffDisplayMode);
     default:
       return normalizeText(row.zone?.[sortKey]);
   }
@@ -694,8 +657,8 @@ export function sortEnemyZoneRows(rows, {
 
       if (comparingOneSidedDiffRows) {
         const oneSidedOutcomeComparison = compareNullableValues(
-          getOneSidedOutcomeGroupValue(left, sortKey),
-          getOneSidedOutcomeGroupValue(right, sortKey),
+          getOneSidedOutcomeGroupValue(left),
+          getOneSidedOutcomeGroupValue(right),
           'asc'
         );
         if (oneSidedOutcomeComparison !== 0) {
@@ -703,8 +666,8 @@ export function sortEnemyZoneRows(rows, {
         }
 
         const oneSidedMetricComparison = compareNullableValues(
-          getOneSidedMetricSortValue(left, sortKey),
-          getOneSidedMetricSortValue(right, sortKey),
+          getOneSidedMetricSortValue(left),
+          getOneSidedMetricSortValue(right),
           sortDir
         );
         if (oneSidedMetricComparison !== 0) {

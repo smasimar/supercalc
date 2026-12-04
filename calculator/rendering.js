@@ -32,9 +32,8 @@ import {
   sortEnemyZoneRows
 } from './compare-utils.js';
 import { renderCalculation } from './calculation.js';
-import { formatTtkSeconds } from './summary.js';
-import { tokenizeFormattedTtk } from './ttk-formatting.js';
-import { getZoneOutcomeDescription, getZoneOutcomeLabel } from './zone-damage.js';
+import { state as weaponsState } from '../weapons/data.js';
+import { getMainZone, getZoneOutcomeDescription, getZoneOutcomeLabel } from './zone-damage.js';
 
 const DEFAULT_WEAPON_HEADERS = ['Name', 'DMG', 'DUR', 'AP', 'DF', 'ST', 'PF'];
 const ENEMY_BASE_COLUMNS = [
@@ -71,36 +70,12 @@ function appendOutcomeBadge(cell, outcomeKind) {
   cell.appendChild(badge);
 }
 
-function createTtkValueNode(ttkSeconds) {
-  const ttkValue = document.createElement('span');
-  ttkValue.className = 'calc-derived-value';
-
-  if (ttkSeconds === null) {
-    ttkValue.textContent = '-';
-    ttkValue.classList.add('muted');
-    return ttkValue;
-  }
-
-  ttkValue.classList.add('calc-ttk-value');
-  const formattedTtk = formatTtkSeconds(ttkSeconds);
-  const tokens = tokenizeFormattedTtk(formattedTtk);
-
-  tokens.forEach(({ text, kind }) => {
-    const token = document.createElement('span');
-    token.className = `calc-ttk-token calc-ttk-token-${kind}`;
-    token.textContent = text;
-    ttkValue.appendChild(token);
-  });
-
-  return ttkValue;
-}
-
 function formatPercentDiff(value) {
   const prefix = value > 0 ? '+' : '';
   return `${prefix}${value.toFixed(1).replace(/\.0$/, '')}%`;
 }
 
-function createDiffValueNode(diffMetric, valueType, diffDisplayMode = 'absolute') {
+function createDiffValueNode(diffMetric, diffDisplayMode = 'absolute') {
   const diffValue = document.createElement('span');
   diffValue.className = 'calc-derived-value calc-diff-value';
   const displayMetric = getDiffDisplayMetric(diffMetric, diffDisplayMode);
@@ -132,31 +107,11 @@ function createDiffValueNode(diffMetric, valueType, diffDisplayMode = 'absolute'
     return diffValue;
   }
 
-  if (valueType === 'ttk') {
-    const prefix = value > 0 ? '+' : value < 0 ? '-' : '';
-    if (prefix) {
-      const sign = document.createElement('span');
-      sign.className = 'calc-diff-sign';
-      sign.textContent = prefix;
-      diffValue.appendChild(sign);
-    }
-
-    const tokens = tokenizeFormattedTtk(formatTtkSeconds(Math.abs(value)));
-    tokens.forEach(({ text, kind }) => {
-      const token = document.createElement('span');
-      token.className = `calc-ttk-token calc-ttk-token-${kind}`;
-      token.textContent = text;
-      diffValue.appendChild(token);
-    });
-
-    return diffValue;
-  }
-
   diffValue.textContent = value > 0 ? `+${value}` : String(value);
   return diffValue;
 }
 
-function getDiffMetricTitle(diffMetric, valueType, diffDisplayMode = 'absolute') {
+function getDiffMetricTitle(diffMetric, diffDisplayMode = 'absolute') {
   const displayMetric = getDiffDisplayMetric(diffMetric, diffDisplayMode);
   if (displayMetric.kind === 'unavailable') {
     if (diffDisplayMode === 'percent') {
@@ -166,11 +121,7 @@ function getDiffMetricTitle(diffMetric, valueType, diffDisplayMode = 'absolute')
   }
 
   if (displayMetric.kind === 'one-sided') {
-    const metricLabel = valueType === 'ttk' ? 'TTK' : 'shots';
-    const displayValue = valueType === 'ttk'
-      ? formatTtkSeconds(displayMetric.displayValue)
-      : String(displayMetric.displayValue);
-    return `Only weapon ${displayMetric.winner} can damage this part with the current selection (${displayMetric.winner} ${metricLabel}: ${displayValue})`;
+    return `Only weapon ${displayMetric.winner} can damage this part with the current selection (${displayMetric.winner} shots: ${displayMetric.displayValue})`;
   }
 
   return diffDisplayMode === 'percent'
@@ -178,7 +129,7 @@ function getDiffMetricTitle(diffMetric, valueType, diffDisplayMode = 'absolute')
     : 'Diff = B - A';
 }
 
-function getMetricTitle(slot, slotMetrics, valueType) {
+function getMetricTitle(slot, slotMetrics) {
   if (!slotMetrics?.weapon) {
     return calculatorState.mode === 'compare'
       ? `Select weapon ${slot}`
@@ -193,22 +144,12 @@ function getMetricTitle(slot, slotMetrics, valueType) {
 
   if (!slotMetrics.damagesZone) {
     return calculatorState.mode === 'compare'
-      ? `Weapon ${slot}'s selected attacks do not damage this part`
-      : 'Selected attacks do not damage this part';
+      ? `Weapon ${slot}'s selected attacks do not damage this part or main health through it`
+      : 'Selected attacks do not damage this part or main health through it';
   }
 
-  if (valueType === 'ttk' && !slotMetrics.hasRpm) {
-    return calculatorState.mode === 'compare'
-      ? `Weapon ${slot} TTK is unavailable without RPM`
-      : 'TTK unavailable without RPM';
-  }
-
-  if (valueType === 'ttk' && slotMetrics.outcomeKind === 'limb') {
-    return 'This part can be removed, but it breaks before it can kill main';
-  }
-
-  if (valueType === 'ttk' && slotMetrics.outcomeKind === 'utility') {
-    return 'This part can be removed, but destroying it does not kill the enemy';
+  if (slotMetrics.outcomeKind === 'utility' && slotMetrics.mainCapped) {
+    return 'This part breaks before main would die, and its damage to main is capped by its health (MainCap)';
   }
 
   const outcomeDescription = getZoneOutcomeDescription(slotMetrics.outcomeKind);
@@ -216,7 +157,6 @@ function getMetricTitle(slot, slotMetrics, valueType) {
 }
 
 function formatWeaponCellValue(header, row, td, atkClass) {
-  const weaponsState = window._weaponsState;
   const headerValue = row?.[header];
   let value = headerValue ?? '';
   const lowerHeader = header.toLowerCase();
@@ -360,8 +300,7 @@ export function renderWeaponDetails() {
     headerRow.appendChild(th);
   });
 
-  const weaponsState = window._weaponsState;
-  const headers = weaponsState?.headers || DEFAULT_WEAPON_HEADERS;
+  const headers = weaponsState.headers?.length ? weaponsState.headers : DEFAULT_WEAPON_HEADERS;
 
   headers.forEach((header) => {
     const th = document.createElement('th');
@@ -452,17 +391,13 @@ function getEnemyColumns() {
       ...ENEMY_BASE_COLUMNS,
       { key: 'shotsA', label: 'A Shots' },
       { key: 'shotsB', label: 'B Shots' },
-      { key: 'shotsDiff', label: 'Diff Shots' },
-      { key: 'ttkA', label: 'A TTK' },
-      { key: 'ttkB', label: 'B TTK' },
-      { key: 'ttkDiff', label: 'Diff TTK' }
+      { key: 'shotsDiff', label: 'Diff Shots' }
     ];
   }
 
   return [
     ...ENEMY_BASE_COLUMNS,
-    { key: 'shots', label: 'Shots' },
-    { key: 'ttk', label: 'TTK' }
+    { key: 'shots', label: 'Shots' }
   ];
 }
 
@@ -479,10 +414,7 @@ function getOverviewColumns() {
     ...baseColumns,
     { key: 'shotsA', label: 'A Shots' },
     { key: 'shotsB', label: 'B Shots' },
-    { key: 'shotsDiff', label: 'Diff Shots' },
-    { key: 'ttkA', label: 'A TTK' },
-    { key: 'ttkB', label: 'B TTK' },
-    { key: 'ttkDiff', label: 'Diff TTK' }
+    { key: 'shotsDiff', label: 'Diff Shots' }
   ];
 }
 
@@ -742,32 +674,17 @@ function renderOverviewDetails(container) {
 
     columns.forEach((column) => {
       if (column.key === 'shotsA') {
-        tr.appendChild(buildSingleMetricCell('A', row.metrics.bySlot.A, 'shots'));
+        tr.appendChild(buildSingleMetricCell('A', row.metrics.bySlot.A));
         return;
       }
 
       if (column.key === 'shotsB') {
-        tr.appendChild(buildSingleMetricCell('B', row.metrics.bySlot.B, 'shots'));
+        tr.appendChild(buildSingleMetricCell('B', row.metrics.bySlot.B));
         return;
       }
 
       if (column.key === 'shotsDiff') {
-        tr.appendChild(buildDiffMetricCell(row.metrics.diffShots, 'shots', calculatorState.diffDisplayMode));
-        return;
-      }
-
-      if (column.key === 'ttkA') {
-        tr.appendChild(buildSingleMetricCell('A', row.metrics.bySlot.A, 'ttk'));
-        return;
-      }
-
-      if (column.key === 'ttkB') {
-        tr.appendChild(buildSingleMetricCell('B', row.metrics.bySlot.B, 'ttk'));
-        return;
-      }
-
-      if (column.key === 'ttkDiff') {
-        tr.appendChild(buildDiffMetricCell(row.metrics.diffTtkSeconds, 'ttk', calculatorState.diffDisplayMode));
+        tr.appendChild(buildDiffMetricCell(row.metrics.diffShots, calculatorState.diffDisplayMode));
         return;
       }
 
@@ -783,33 +700,34 @@ function renderOverviewDetails(container) {
   container.appendChild(table);
 }
 
-function buildSingleMetricCell(slot, slotMetrics, type) {
+function buildSingleMetricCell(slot, slotMetrics) {
   const td = document.createElement('td');
   td.classList.add('calc-derived-cell');
 
-  if (type === 'shots') {
-    td.textContent = slotMetrics.shotsToKill === null ? '-' : String(slotMetrics.shotsToKill);
-    if (slotMetrics.shotsToKill === null) {
-      td.classList.add('muted');
-    }
-    td.title = getMetricTitle(slot, slotMetrics, 'shots') || '';
-    return td;
-  }
+  const content = document.createElement('div');
+  content.className = 'calc-derived-inline';
 
-  const ttkContent = document.createElement('div');
-  ttkContent.className = 'calc-derived-inline';
-  ttkContent.appendChild(createTtkValueNode(slotMetrics.ttkSeconds));
-  appendOutcomeBadge(ttkContent, slotMetrics.outcomeKind);
-  td.appendChild(ttkContent);
-  td.title = getMetricTitle(slot, slotMetrics, 'ttk') || '';
+  const value = document.createElement('span');
+  value.className = 'calc-derived-value';
+  if (slotMetrics.shotsToKill === null) {
+    value.textContent = '-';
+    value.classList.add('muted');
+  } else {
+    value.textContent = String(slotMetrics.shotsToKill);
+  }
+  content.appendChild(value);
+  appendOutcomeBadge(content, slotMetrics.outcomeKind);
+
+  td.appendChild(content);
+  td.title = getMetricTitle(slot, slotMetrics) || '';
   return td;
 }
 
-function buildDiffMetricCell(value, valueType, diffDisplayMode = 'absolute') {
+function buildDiffMetricCell(value, diffDisplayMode = 'absolute') {
   const td = document.createElement('td');
   td.classList.add('calc-derived-cell', 'calc-diff-cell');
-  td.appendChild(createDiffValueNode(value, valueType, diffDisplayMode));
-  td.title = getDiffMetricTitle(value, valueType, diffDisplayMode);
+  td.appendChild(createDiffValueNode(value, diffDisplayMode));
+  td.title = getDiffMetricTitle(value, diffDisplayMode);
   return td;
 }
 
@@ -905,12 +823,14 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
   const hitCountsA = getAttackHitCounts('A', selectedAttacksA);
   const hitCountsB = getAttackHitCounts('B', selectedAttacksB);
   const enemyMainHealth = parseInt(enemy.health, 10) || 0;
+  const mainZone = getMainZone(enemy.zones);
 
   const zoneRows = enemy.zones.map((zone, zoneIndex) => ({
     zone,
     zoneIndex,
     metrics: buildZoneComparisonMetrics({
       zone,
+      mainZone,
       enemyMainHealth,
       weaponA,
       weaponB,
@@ -941,43 +861,18 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
     appendEnemyRadioCell(tr, enemy.name, zoneIndex);
 
     columns.forEach((column) => {
-      if (column.key === 'shots') {
-        tr.appendChild(buildSingleMetricCell('A', metrics.bySlot.A, 'shots'));
-        return;
-      }
-
-      if (column.key === 'ttk') {
-        tr.appendChild(buildSingleMetricCell('A', metrics.bySlot.A, 'ttk'));
-        return;
-      }
-
-      if (column.key === 'shotsA') {
-        tr.appendChild(buildSingleMetricCell('A', metrics.bySlot.A, 'shots'));
+      if (column.key === 'shots' || column.key === 'shotsA') {
+        tr.appendChild(buildSingleMetricCell('A', metrics.bySlot.A));
         return;
       }
 
       if (column.key === 'shotsB') {
-        tr.appendChild(buildSingleMetricCell('B', metrics.bySlot.B, 'shots'));
+        tr.appendChild(buildSingleMetricCell('B', metrics.bySlot.B));
         return;
       }
 
       if (column.key === 'shotsDiff') {
-        tr.appendChild(buildDiffMetricCell(metrics.diffShots, 'shots', 'absolute'));
-        return;
-      }
-
-      if (column.key === 'ttkA') {
-        tr.appendChild(buildSingleMetricCell('A', metrics.bySlot.A, 'ttk'));
-        return;
-      }
-
-      if (column.key === 'ttkB') {
-        tr.appendChild(buildSingleMetricCell('B', metrics.bySlot.B, 'ttk'));
-        return;
-      }
-
-      if (column.key === 'ttkDiff') {
-        tr.appendChild(buildDiffMetricCell(metrics.diffTtkSeconds, 'ttk', 'absolute'));
+        tr.appendChild(buildDiffMetricCell(metrics.diffShots, 'absolute'));
         return;
       }
 

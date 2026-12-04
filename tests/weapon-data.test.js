@@ -16,10 +16,9 @@ test('ingestMatrix strips a UTF-8 BOM from the first header cell', () => {
 
   assert.equal(state.keys.typeKey, 'Type');
   assert.equal(state.keys.nameKey, 'Name');
-  assert.equal(state.keys.rpmKey, 'RPM');
 });
 
-test('ingestMatrix keeps grouped weapon code and rpm metadata', () => {
+test('ingestMatrix keeps grouped weapon code metadata', () => {
   ingestMatrix([
     ['Type', 'Sub', 'Code', 'Name', 'RPM', 'Atk Type', 'DMG', 'DUR', 'AP'],
     ['Primary', 'AR', 'AR-23A', 'Liberator Carbine', '920', 'projectile', '90', '22', '2']
@@ -27,7 +26,6 @@ test('ingestMatrix keeps grouped weapon code and rpm metadata', () => {
 
   assert.equal(state.groups.length, 1);
   assert.equal(state.groups[0].code, 'AR-23A');
-  assert.equal(state.groups[0].rpm, 920);
 });
 
 test('inferPatchVersion extracts a version token from a local filename', () => {

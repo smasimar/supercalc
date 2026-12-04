@@ -1,5 +1,8 @@
 import { buildKillSummary } from './summary.js';
 
+// Small tolerance so float noise (e.g. 0.29 * 100 = 28.999999999999996) does not cost a point.
+const ROUNDING_EPSILON = 1e-9;
+
 function toNumber(value, fallback = 0) {
   const numeric = Number(value);
   return Number.isFinite(numeric) ? numeric : fallback;
@@ -10,45 +13,79 @@ function toPositiveInteger(value, fallback = 1) {
   return Number.isFinite(numeric) && numeric > 0 ? Math.floor(numeric) : fallback;
 }
 
-export function calculateAttackAgainstZone(attack, zone, hits = 1) {
-  const ap = toNumber(attack?.AP);
-  const av = toNumber(zone?.AV);
+export function roundDamageDown(value) {
+  return value > 0 ? Math.floor(value + ROUNDING_EPSILON) : 0;
+}
 
-  let damageMultiplier = 0;
+export function roundTransferUp(value) {
+  return value > 0 ? Math.ceil(value - ROUNDING_EPSILON) : 0;
+}
+
+export function getArmorMultiplier(ap, av) {
   if (ap < av) {
-    damageMultiplier = 0;
-  } else if (ap === av) {
-    damageMultiplier = 0.65;
-  } else {
-    damageMultiplier = 1.0;
+    return 0;
   }
 
+  return ap === av ? 0.65 : 1.0;
+}
+
+export function isMainZone(zone) {
+  return String(zone?.zone_name ?? '').trim().toLowerCase() === 'main';
+}
+
+export function getMainZone(zones) {
+  return Array.isArray(zones) ? zones.find(isMainZone) || null : null;
+}
+
+function getExplosionModifier(zone) {
+  // "-" (dump value -1), 0 and a missing ExMult all mean the zone takes no explosion damage.
+  if (zone?.ExMult === '-' || zone?.ExMult === null || zone?.ExMult === undefined) {
+    return 0;
+  }
+
+  return toNumber(zone.ExMult, 1.0);
+}
+
+// Damage for one hit of one attack against a zone.
+//  - Part damage is the blended normal/durable damage × armor factor × explosion factor, rounded down.
+//  - Damage passed to main is ceil(part damage × ToMain%) (MainCap is applied per hit in summary.js).
+//  - Explosions do not hit parts with ExTarget "Main" (the part is not affected by explosions).
+//    The game resolves them through the default zone instead, so they are calculated against the
+//    Main zone's armor, durability and ExMult and go straight to main health.
+export function calculateAttackAgainstZone(attack, zone, hits = 1, mainZone = null) {
   const attackType = String(attack?.['Atk Type'] || '');
   const isExplosion = attackType.toLowerCase().includes('explosion');
+  const fallbackToMain = isExplosion
+    && zone?.ExTarget === 'Main'
+    && Boolean(mainZone)
+    && mainZone !== zone
+    && !isMainZone(zone);
+  const resolvingZone = fallbackToMain ? mainZone : zone;
 
-  let explosionModifier = 1.0;
-  if (isExplosion) {
-    if (zone?.ExMult === '-' || zone?.ExMult === null || zone?.ExMult === undefined) {
-      explosionModifier = 0;
-    } else {
-      explosionModifier = toNumber(zone.ExMult, 1.0);
-    }
-  }
+  const ap = toNumber(attack?.AP);
+  const av = toNumber(resolvingZone?.AV);
+  const damageMultiplier = getArmorMultiplier(ap, av);
+  const explosionModifier = isExplosion ? getExplosionModifier(resolvingZone) : 1.0;
 
   const dmg = toNumber(attack?.DMG);
   const dur = toNumber(attack?.DUR);
-  const durPercent = toNumber(zone?.['Dur%']);
+  const durPercent = toNumber(resolvingZone?.['Dur%']);
   const rawBaseDamage = (dmg * (1 - durPercent)) + (dur * durPercent);
-  const damagePerAttack = rawBaseDamage * damageMultiplier * explosionModifier;
+  const unroundedDamage = rawBaseDamage * damageMultiplier * explosionModifier;
+  const resolvedDamage = roundDamageDown(unroundedDamage);
 
-  // Current calculator logic applies ToMain% transfer for both projectile and explosion damage.
-  const toMainPercent = toNumber(zone?.['ToMain%']);
-  const damageToMain = damagePerAttack * toMainPercent;
+  const toMainPercent = fallbackToMain ? 1 : toNumber(zone?.['ToMain%']);
+  const damage = fallbackToMain ? 0 : resolvedDamage;
+  const damageToMain = fallbackToMain
+    ? resolvedDamage
+    : roundTransferUp(resolvedDamage * toMainPercent);
 
   return {
     name: attack?.['Atk Name'] || attack?.Name || 'Unknown',
-    damage: damagePerAttack,
+    damage,
     damageToMain,
+    resolvedDamage,
+    unroundedDamage,
     dmg,
     dur,
     durPercent,
@@ -57,6 +94,7 @@ export function calculateAttackAgainstZone(attack, zone, hits = 1) {
     damageMultiplier,
     explosionModifier,
     isExplosion,
+    fallbackToMain,
     rawBaseDamage,
     toMainPercent,
     exTarget: zone?.ExTarget || '',
@@ -64,13 +102,13 @@ export function calculateAttackAgainstZone(attack, zone, hits = 1) {
   };
 }
 
-export function buildZoneAttackDetails(zone, selectedAttacks = [], hitCounts = []) {
+export function buildZoneAttackDetails(zone, selectedAttacks = [], hitCounts = [], mainZone = null) {
   if (!zone || !Array.isArray(selectedAttacks) || selectedAttacks.length === 0) {
     return [];
   }
 
   return selectedAttacks.map((attack, index) =>
-    calculateAttackAgainstZone(attack, zone, hitCounts[index])
+    calculateAttackAgainstZone(attack, zone, hitCounts[index], mainZone)
   );
 }
 
@@ -79,13 +117,13 @@ export function summarizeZoneDamage({
   enemyMainHealth,
   selectedAttacks = [],
   hitCounts = [],
-  rpm
+  mainZone = null
 }) {
   if (!zone) {
     return null;
   }
 
-  const attackDetails = buildZoneAttackDetails(zone, selectedAttacks, hitCounts);
+  const attackDetails = buildZoneAttackDetails(zone, selectedAttacks, hitCounts, mainZone);
   let totalDamagePerCycle = 0;
   let totalDamageToMainPerCycle = 0;
 
@@ -112,14 +150,22 @@ export function summarizeZoneDamage({
       enemyMainHealth: normalizedEnemyMainHealth,
       totalDamagePerCycle,
       totalDamageToMainPerCycle,
-      rpm
+      mainCap: Boolean(zone.MainCap),
+      cycleHits: attackDetails.map((attack) => ({
+        partDamage: attack.damage,
+        mainDamage: attack.damageToMain,
+        toMainPercent: attack.toMainPercent,
+        bypassesPart: attack.fallbackToMain,
+        count: attack.hits
+      }))
     })
   };
 }
 
 export function getZoneOutcomeKind({ zone, totalDamagePerCycle, totalDamageToMainPerCycle, killSummary }) {
   if (!(totalDamagePerCycle > 0)) {
-    return null;
+    // Explosions redirected to main can still kill through main health without hurting the part.
+    return totalDamageToMainPerCycle > 0 && killSummary?.mainShotsToKill != null ? 'main' : null;
   }
 
   if (zone?.IsFatal) {
@@ -180,21 +226,29 @@ export function getZoneOutcomeDescription(kind) {
   return null;
 }
 
-export function getZoneDisplayedTtkSeconds(kind, killSummary) {
+function minShots(...values) {
+  const finite = values.filter((value) => Number.isFinite(value));
+  return finite.length > 0 ? Math.min(...finite) : null;
+}
+
+// Shots for the outcome this zone gives: the fastest kill for fatal zones
+// (zone destroyed or main health depleted), main shots for main kills,
+// and zone shots for parts that only break.
+export function getZoneDisplayedShots(kind, killSummary) {
   if (!killSummary) {
     return null;
   }
 
   if (kind === 'fatal') {
-    return killSummary.zoneTtkSeconds;
+    return minShots(killSummary.zoneShotsToKill, killSummary.mainShotsToKill);
   }
 
   if (kind === 'main') {
-    return killSummary.mainTtkSeconds;
+    return killSummary.mainShotsToKill;
   }
 
   if (kind === 'limb' || kind === 'utility') {
-    return killSummary.zoneTtkSeconds;
+    return killSummary.zoneShotsToKill;
   }
 
   return null;

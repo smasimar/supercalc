@@ -9,23 +9,8 @@ import {
   getWeaponForSlot
 } from './data.js';
 import { buildHallOfFameEntries, buildOverviewRows, getAttackRowKey } from './compare-utils.js';
-import { formatTtkSeconds } from './summary.js';
-import { summarizeZoneDamage } from './zone-damage.js';
+import { getMainZone, getZoneDisplayedShots, getZoneOutcomeKind, summarizeZoneDamage } from './zone-damage.js';
 import { renderEnemyDetails } from './rendering.js';
-
-function appendTtkLine(resultWrapper, ttkSeconds, hasRpm) {
-  const ttkLine = document.createElement('div');
-  ttkLine.className = 'calc-ttk-line';
-
-  if (ttkSeconds === null) {
-    ttkLine.textContent = hasRpm ? 'TTK unavailable' : 'TTK unavailable (no RPM)';
-    ttkLine.classList.add('muted');
-  } else {
-    ttkLine.textContent = `TTK: ${formatTtkSeconds(ttkSeconds)}`;
-  }
-
-  resultWrapper.appendChild(ttkLine);
-}
 
 function getEmptyCalculationMessage(slot) {
   const weapon = getWeaponForSlot(slot);
@@ -79,15 +64,15 @@ export function calculateDamage(slot = 'A') {
     attackKeys: selectedAttacks.map((attack) => getAttackRowKey(attack)),
     ...summarizeZoneDamage({
       zone,
+      mainZone: getMainZone(enemy.zones),
       enemyMainHealth: parseInt(enemy.health, 10) || 0,
       selectedAttacks,
-      hitCounts: getAttackHitCounts(slot, selectedAttacks),
-      rpm: weapon?.rpm
+      hitCounts: getAttackHitCounts(slot, selectedAttacks)
     })
   };
 }
 
-function appendAttackCard(container, slot, attack, attackKey, index) {
+function appendAttackCard(container, slot, attack, attackKey, index, zone) {
   const attackCard = document.createElement('div');
   attackCard.className = 'calc-attack-card';
   attackCard.dataset.attackIndex = index;
@@ -103,27 +88,25 @@ function appendAttackCard(container, slot, attack, attackKey, index) {
   const apMultiText = attack.ap < attack.av ? '0 (AP < AV)' :
     attack.ap === attack.av ? '0.65 (AP = AV)' :
       '1.0 (AP > AV)';
+  const exMultText = attack.isExplosion
+    ? (attack.explosionModifier === 0 ? '0 (immune)' : `${attack.explosionModifier} (ExMult)`)
+    : '1.0';
+  const resolvedAgainst = attack.fallbackToMain ? 'Main zone: ' : '';
+  const formulaText = `= floor(${resolvedAgainst}((${attack.dmg} × (1 - ${attack.durPercent})) + (${attack.dur} × ${attack.durPercent})) × ${apMultiText} × ${exMultText}) = floor(${attack.unroundedDamage.toFixed(2)}) = ${attack.resolvedDamage}`;
 
   const damageResult = document.createElement('div');
   damageResult.className = 'calc-damage-line';
 
   const damageValue = document.createElement('span');
   damageValue.className = attack.damage > 0 ? 'calc-damage-value' : 'calc-damage-value muted';
-  damageValue.textContent = `Zone damage: ${attack.damage.toFixed(2)}`;
+  damageValue.textContent = `Zone damage: ${attack.damage}`;
   damageResult.appendChild(damageValue);
 
   const damageCalc = document.createElement('span');
   damageCalc.className = 'calc-formula';
-
-  const dmgMultiplied = attack.dmg * (1 - attack.durPercent);
-  const durMultiplied = attack.dur * attack.durPercent;
-  const apMultiplier = attack.ap < attack.av ? 0 : attack.ap === attack.av ? 0.65 : 1.0;
-  const exMultValue = attack.isExplosion ? (attack.explosionModifier === 0 ? 0 : attack.explosionModifier) : 1.0;
-  const exMultTextExpanded = attack.isExplosion
-    ? (attack.explosionModifier === 0 ? '0 (immune)' : `${attack.explosionModifier} (ExMult)`)
-    : '1.0';
-
-  damageCalc.textContent = `= (${dmgMultiplied.toFixed(2)} + ${durMultiplied.toFixed(2)}) × ${apMultiplier} × ${exMultValue} = ((${attack.dmg} × (1 - ${attack.durPercent})) + (${attack.dur} × ${attack.durPercent})) × ${apMultiText} × ${exMultTextExpanded}`;
+  damageCalc.textContent = attack.fallbackToMain
+    ? '(this part is not affected by explosions; the Main zone takes the explosion)'
+    : formulaText;
   damageResult.appendChild(damageCalc);
   leftContent.appendChild(damageResult);
 
@@ -132,21 +115,15 @@ function appendAttackCard(container, slot, attack, attackKey, index) {
 
   const mainDamageValue = document.createElement('span');
   mainDamageValue.className = attack.damageToMain > 0 ? 'calc-main-damage-value' : 'calc-main-damage-value muted';
-  mainDamageValue.textContent = `Main health damage: ${(attack.damageToMain || 0).toFixed(2)}`;
+  mainDamageValue.textContent = `Main health damage: ${attack.damageToMain || 0}`;
   mainDamageResult.appendChild(mainDamageValue);
 
-  if (attack.damageToMain > 0) {
+  if (attack.damageToMain > 0 || attack.fallbackToMain) {
     const mainDamageCalc = document.createElement('span');
     mainDamageCalc.className = 'calc-formula';
-
-    let mainCalcText = '';
-    if (attack.isExplosion && attack.exTarget === 'Main') {
-      mainCalcText = `= ${attack.damage.toFixed(2)} × ${attack.toMainPercent.toFixed(2)}`;
-    } else if (!attack.isExplosion) {
-      mainCalcText = `= ${attack.damage.toFixed(2)} × ${attack.toMainPercent.toFixed(2)}`;
-    }
-
-    mainDamageCalc.textContent = mainCalcText;
+    mainDamageCalc.textContent = attack.fallbackToMain
+      ? formulaText
+      : `= ceil(${attack.damage} × ${attack.toMainPercent})${zone?.MainCap ? ', capped at the part\'s remaining HP (MainCap)' : ''}`;
     mainDamageResult.appendChild(mainDamageCalc);
   }
 
@@ -199,7 +176,7 @@ function appendAttackCard(container, slot, attack, attackKey, index) {
   if (attack.hits !== 1) {
     const totalDamageForAttack = document.createElement('div');
     totalDamageForAttack.className = 'calc-main-damage-line';
-    totalDamageForAttack.textContent = `Total: ${(attack.damage * attack.hits).toFixed(2)} damage`;
+    totalDamageForAttack.textContent = `Total: ${attack.damage * attack.hits} zone damage, ${attack.damageToMain * attack.hits} main damage`;
     totalDamageForAttack.classList.add('calc-damage-value', 'muted');
     leftContent.appendChild(totalDamageForAttack);
   }
@@ -249,7 +226,7 @@ function appendTotalCard(container, results) {
 
     const denominator = document.createElement('div');
     denominator.className = 'calc-fraction-denominator';
-    denominator.textContent = `${totalDamagePerCycle.toFixed(2)}`;
+    denominator.textContent = `${totalDamagePerCycle}`;
 
     fraction.appendChild(numerator);
     fraction.appendChild(denominator);
@@ -267,7 +244,6 @@ function appendTotalCard(container, results) {
 
     result.appendChild(resultLine);
     result.appendChild(shotsText);
-    appendTtkLine(result, killSummary.zoneTtkSeconds, killSummary.hasRpm);
 
     zoneDamageDisplay.appendChild(fraction);
     zoneDamageDisplay.appendChild(result);
@@ -282,7 +258,7 @@ function appendTotalCard(container, results) {
 
       const conDenominator = document.createElement('div');
       conDenominator.className = 'calc-fraction-denominator';
-      conDenominator.textContent = `${totalDamagePerCycle.toFixed(2)}`;
+      conDenominator.textContent = `${totalDamagePerCycle}`;
 
       conFraction.appendChild(conNumerator);
       conFraction.appendChild(conDenominator);
@@ -300,7 +276,6 @@ function appendTotalCard(container, results) {
 
       conResult.appendChild(conResultLine);
       conResult.appendChild(conShotsText);
-      appendTtkLine(conResult, killSummary.zoneTtkSecondsWithCon, killSummary.hasRpm);
 
       zoneDamageDisplay.appendChild(conFraction);
       zoneDamageDisplay.appendChild(conResult);
@@ -308,7 +283,7 @@ function appendTotalCard(container, results) {
 
     zoneDamageDisplay.classList.add('calc-damage-value');
   } else {
-    zoneDamageDisplay.textContent = `${totalDamagePerCycle.toFixed(2)}`;
+    zoneDamageDisplay.textContent = `${totalDamagePerCycle}`;
     zoneDamageDisplay.classList.add('calc-damage-value', 'muted');
   }
   zoneDamageContainer.appendChild(zoneDamageDisplay);
@@ -335,7 +310,7 @@ function appendTotalCard(container, results) {
 
     const denominator = document.createElement('div');
     denominator.className = 'calc-fraction-denominator';
-    denominator.textContent = `${totalDamageToMainPerCycle.toFixed(2)}`;
+    denominator.textContent = `${totalDamageToMainPerCycle}`;
 
     fraction.appendChild(numerator);
     fraction.appendChild(denominator);
@@ -345,7 +320,9 @@ function appendTotalCard(container, results) {
 
     const resultLine = document.createElement('div');
     resultLine.className = 'calc-result-line';
-    resultLine.textContent = `= ${(enemyMainHealth / totalDamageToMainPerCycle).toFixed(2)} (${killSummary.mainShotsToKill}) shots`;
+    resultLine.textContent = killSummary.mainShotsToKill === killSummary.uncappedMainShotsToKill
+      ? `= ${(enemyMainHealth / totalDamageToMainPerCycle).toFixed(2)} (${killSummary.mainShotsToKill}) shots`
+      : `= ${killSummary.mainShotsToKill} shots (MainCap limits the hit that breaks the part)`;
 
     const shotsText = document.createElement('div');
     shotsText.className = 'calc-result-text';
@@ -353,26 +330,49 @@ function appendTotalCard(container, results) {
 
     result.appendChild(resultLine);
     result.appendChild(shotsText);
-    appendTtkLine(result, killSummary.mainTtkSeconds, killSummary.hasRpm);
 
     mainDamageDisplay.appendChild(fraction);
     mainDamageDisplay.appendChild(result);
     mainDamageDisplay.classList.add('calc-main-damage-value');
   } else {
-    mainDamageDisplay.textContent = `${totalDamageToMainPerCycle.toFixed(2)}`;
+    mainDamageDisplay.textContent = `${totalDamageToMainPerCycle}`;
     mainDamageDisplay.classList.add('calc-main-damage-value', 'muted');
+    if (killSummary.mainCapped) {
+      const capNote = document.createElement('div');
+      capNote.className = 'calc-result-text';
+      capNote.textContent = `MainCap: this part breaks after ${killSummary.zoneShotsToKill} shots, before main would die (${killSummary.uncappedMainShotsToKill} shots uncapped)`;
+      mainDamageDisplay.appendChild(capNote);
+    }
   }
   mainDamageContainer.appendChild(mainDamageDisplay);
 
   combinedDamage.appendChild(mainDamageContainer);
   totalCard.appendChild(combinedDamage);
 
+  const outcomeKind = getZoneOutcomeKind({
+    zone: results.zone,
+    totalDamagePerCycle,
+    totalDamageToMainPerCycle,
+    killSummary
+  });
+  if (outcomeKind === 'fatal') {
+    const killShots = getZoneDisplayedShots(outcomeKind, killSummary);
+    if (killShots !== null) {
+      const killLine = document.createElement('div');
+      killLine.className = 'calc-result-line';
+      const viaMain = killSummary.mainShotsToKill !== null
+        && (killSummary.zoneShotsToKill === null || killSummary.mainShotsToKill < killSummary.zoneShotsToKill);
+      killLine.textContent = `Kill in ${killShots} shot${killShots === 1 ? '' : 's'}${viaMain ? ' (main health depletes before this part breaks)' : ''}`;
+      totalCard.appendChild(killLine);
+    }
+  }
+
   container.appendChild(totalCard);
 }
 
 function renderCalculationContent(container, slot, results) {
   results.attackDetails.forEach((attack, index) => {
-    appendAttackCard(container, slot, attack, results.attackKeys[index], index);
+    appendAttackCard(container, slot, attack, results.attackKeys[index], index, results.zone);
   });
 
   appendTotalCard(container, results);
@@ -426,14 +426,8 @@ function capitalizeWord(value) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
-function formatHallOfFameValue(value, type) {
-  if (value === null || value === undefined) {
-    return '-';
-  }
-
-  return type === 'ttk'
-    ? formatTtkSeconds(value)
-    : String(value);
+function formatHallOfFameValue(value) {
+  return value === null || value === undefined ? '-' : String(value);
 }
 
 function getHallOfFameOutcomeLabel(entry) {
@@ -455,10 +449,6 @@ function buildHallOfFameDiffText(entry) {
   const magnitude = Math.abs(metric.displayMetric.value);
   if (metric.displayMode === 'percent') {
     return `${metric.winner} by ${magnitude.toFixed(1).replace(/\.0$/, '')}%`;
-  }
-
-  if (metric.metricKey === 'ttk') {
-    return `${metric.winner} faster by ${formatTtkSeconds(magnitude)}`;
   }
 
   return `${metric.winner} by ${magnitude} shot${magnitude === 1 ? '' : 's'}`;
@@ -483,9 +473,7 @@ function appendHallOfFameEntry(list, entry) {
 
   const aMetrics = entry.row.metrics?.bySlot?.A;
   const bMetrics = entry.row.metrics?.bySlot?.B;
-  const type = entry.metric.metricKey;
-  const label = type === 'ttk' ? 'TTK' : 'Shots';
-  values.textContent = `A ${label}: ${formatHallOfFameValue(type === 'ttk' ? aMetrics?.ttkSeconds : aMetrics?.shotsToKill, type)} • B ${label}: ${formatHallOfFameValue(type === 'ttk' ? bMetrics?.ttkSeconds : bMetrics?.shotsToKill, type)} • ${buildHallOfFameDiffText(entry)}`;
+  values.textContent = `A Shots: ${formatHallOfFameValue(aMetrics?.shotsToKill)} • B Shots: ${formatHallOfFameValue(bMetrics?.shotsToKill)} • ${buildHallOfFameDiffText(entry)}`;
   item.appendChild(values);
 
   list.appendChild(item);

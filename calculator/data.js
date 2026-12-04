@@ -59,7 +59,6 @@ export function getWeaponOptions() {
       type: group.type,
       sub: group.sub,
       code: group.code,
-      rpm: group.rpm,
       rows: group.rows
     }))
     .sort((a, b) => {

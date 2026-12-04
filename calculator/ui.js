@@ -9,28 +9,37 @@ import {
   setSelectedWeapon
 } from './data.js';
 import { getEnemyDropdownQueryState } from './selector-utils.js';
-import { state as weaponsState } from '../weapons/data.js';
-import { enemyState } from '../enemies/data.js';
 import { renderWeaponDetails, renderEnemyDetails } from './rendering.js';
 import { renderCalculation } from './calculation.js';
 
-let enemySelectorSetup = false;
+let calculatorSetup = false;
+// Callbacks that rebuild open dropdowns after weapon or enemy data arrives.
+const dataRefreshHandlers = [];
 
 export function setupCalculator() {
-  if (enemyState.units && enemyState.units.length > 0) {
-    window.enemyDataLoaded = true;
+  if (calculatorSetup) {
+    return;
   }
+  calculatorSetup = true;
 
   setupModeToggle();
   setupWeaponSelector('A');
   setupWeaponSelector('B');
-
-  if (!enemySelectorSetup) {
-    setupEnemySelector();
-    enemySelectorSetup = true;
-  }
+  setupEnemySelector();
 
   syncCalculatorModeUi();
+  renderWeaponDetails();
+  renderEnemyDetails();
+  renderCalculation();
+}
+
+// Call when weapon or enemy data finishes loading.
+export function refreshCalculatorData() {
+  if (!calculatorSetup) {
+    return;
+  }
+
+  dataRefreshHandlers.forEach((handler) => handler());
   renderWeaponDetails();
   renderEnemyDetails();
   renderCalculation();
@@ -222,16 +231,19 @@ function setupWeaponSelector(slot) {
 
   populateDropdown();
 
-  const checkDataAvailability = setInterval(() => {
-    if (weaponsState.groups && weaponsState.groups.length > 0) {
-      if (isOpen) {
-        populateDropdown(weaponInput.value);
-      }
-      clearInterval(checkDataAvailability);
+  dataRefreshHandlers.push(() => {
+    if (isOpen) {
+      populateDropdown(weaponInput.value);
     }
-  }, 200);
+  });
+}
 
-  setTimeout(() => clearInterval(checkDataAvailability), 5000);
+function appendDropdownLabel(item, label, hint) {
+  item.appendChild(document.createTextNode(`${label} `));
+  const hintSpan = document.createElement('span');
+  hintSpan.className = 'dropdown-item-hint';
+  hintSpan.textContent = hint;
+  item.appendChild(hintSpan);
 }
 
 function setupEnemySelector() {
@@ -290,7 +302,7 @@ function setupEnemySelector() {
     if (showOverviewOption) {
       const overviewItem = document.createElement('div');
       overviewItem.className = 'dropdown-item';
-      overviewItem.innerHTML = 'Overview <span style="color:var(--muted); font-size:11px;">(all matching enemies)</span>';
+      appendDropdownLabel(overviewItem, 'Overview', '(all matching enemies)');
       overviewItem.addEventListener('click', () => {
         setCompareView('overview');
         syncEnemyInputValue();
@@ -312,7 +324,7 @@ function setupEnemySelector() {
     filteredOptions.forEach((enemy) => {
       const item = document.createElement('div');
       item.className = 'dropdown-item';
-      item.innerHTML = `${enemy.name} <span style="color:var(--muted); font-size:11px;">(${enemy.faction})</span>`;
+      appendDropdownLabel(item, enemy.name, `(${enemy.faction})`);
       item.addEventListener('click', () => {
         setSelectedEnemy(enemy);
         syncEnemyInputValue();
@@ -357,14 +369,9 @@ function setupEnemySelector() {
 
   populateDropdown();
 
-  const checkDataAvailability = setInterval(() => {
-    if (enemyState.units && enemyState.units.length > 0) {
-      if (isOpen) {
-        populateDropdown(enemyInput.value);
-      }
-      clearInterval(checkDataAvailability);
+  dataRefreshHandlers.push(() => {
+    if (isOpen) {
+      populateDropdown(enemyInput.value);
     }
-  }, 200);
-
-  setTimeout(() => clearInterval(checkDataAvailability), 5000);
+  });
 }

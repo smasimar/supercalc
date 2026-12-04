@@ -3,8 +3,6 @@ import { state, savePinnedWeapons } from './data.js';
 import { applyFilters, sortAndRenderBody, renderTable } from './table.js';
 import { debounce } from '../utils.js';
 
-window._searchQuery = '';
-
 const searchEl = document.getElementById('search');
 if (searchEl) {
   const debouncedApplyFilters = debounce(() => {
@@ -12,7 +10,7 @@ if (searchEl) {
   }, 50); // 50ms debounce
   
   searchEl.addEventListener('input', (e) => {
-    window._searchQuery = (e.target.value || '').trim();
+    state.searchQuery = (e.target.value || '').trim();
     debouncedApplyFilters();
   });
 }
@@ -24,7 +22,7 @@ if (resetEl) {
     const searchEl = document.getElementById('search');
     if (searchEl) {
       searchEl.value = '';
-      window._searchQuery = '';
+      state.searchQuery = '';
     }
     
     // Uncheck all type filters

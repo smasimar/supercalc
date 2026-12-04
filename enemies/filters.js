@@ -3,15 +3,13 @@ import { enemyState } from './data.js';
 import { renderEnemyTable } from './table.js';
 import { debounce } from '../utils.js';
 
-window._enemySearchQuery = '';
-
 export function applyEnemyFilters() {
   const factionContainer = document.getElementById('enemyFactionFilters');
   const activeFactions = factionContainer ? 
     Array.from(factionContainer.querySelectorAll('.chip.active')).map(b => b.dataset.val) : [];
   
   const factionFilterActive = !!(factionContainer && activeFactions.length);
-  const hasSearch = (window._enemySearchQuery || '').length > 0;
+  const hasSearch = enemyState.searchQuery.length > 0;
   
   if (!factionFilterActive && !hasSearch) {
     enemyState.filterActive = false;
@@ -20,7 +18,7 @@ export function applyEnemyFilters() {
     return;
   }
   
-  const q = window._enemySearchQuery || '';
+  const q = enemyState.searchQuery;
   let filteredUnits = enemyState.units;
   
   // Apply faction filter using index
@@ -84,7 +82,7 @@ if (enemySearchEl) {
   }, 50); // 50ms debounce (same as weapons search)
   
   enemySearchEl.addEventListener('input', (e) => {
-    window._enemySearchQuery = (e.target.value || '').trim().toLowerCase();
+    enemyState.searchQuery = (e.target.value || '').trim().toLowerCase();
     debouncedApplyEnemyFilters();
   });
 }
@@ -97,7 +95,7 @@ if (enemyResetEl) {
     const searchEl = document.getElementById('enemySearch');
     if (searchEl) {
       searchEl.value = '';
-      window._enemySearchQuery = '';
+      enemyState.searchQuery = '';
     }
     
     // Uncheck all faction filters
