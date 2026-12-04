@@ -293,6 +293,11 @@ def asset_slug_from_key(content_key: str) -> str:
     return content_key.split("^_^", 1)[0].strip().rstrip("/").split("/")[-1]
 
 
+def entity_hash_from_key(content_key: str) -> str:
+    """Entity hash after the '^_^' marker, or an empty string."""
+    return content_key.split("^_^", 1)[1].strip() if "^_^" in content_key else ""
+
+
 def display_name_from_key(loc_name: str, content_key: str) -> str:
     """Build a unique-friendly display name from loc_name and the JSON object key path."""
     sanitized_loc = sanitize_string(str(loc_name))
@@ -368,9 +373,11 @@ def parse_enemy_units(src: dict) -> dict:
         asset_slug = asset_slug_from_key(key)
         is_structure = not key.startswith("content/fac_")
         if is_structure:
-            if asset_slug not in STRUCTURES:
+            # Match by asset slug; a structure listed by hash also matches once its path is known.
+            structure = STRUCTURES.get(asset_slug) or STRUCTURES.get(entity_hash_from_key(key))
+            if structure is None:
                 continue
-            faction, display_name = STRUCTURES[asset_slug]
+            faction, display_name = structure
         else:
             m = re.search(r"content/fac_([^/]+)/", key)
             if not m:
