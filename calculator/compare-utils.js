@@ -588,7 +588,8 @@ export function getZoneSortValue(row, sortKey, diffDisplayMode = 'absolute') {
     case 'enemy':
       return normalizeText(row.enemyName);
     case 'zone_name':
-      return normalizeText(row.zone?.zone_name);
+      // The wiki part name is shown first, so it sorts first
+      return normalizeText(row.zone?.wikiPart || row.zone?.zone_name);
     case 'health':
       return toFiniteNumber(row.zone?.health);
     case 'Con':

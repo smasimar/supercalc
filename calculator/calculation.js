@@ -1,6 +1,7 @@
 // calculator/calculation.js — damage calculation logic
 import {
   adjustAttackHitCount,
+  getAttackPellets,
   calculatorState,
   getAttackHitCounts,
   getEnemyOptions,
@@ -133,9 +134,12 @@ function appendAttackCard(container, slot, attack, attackKey, index, zone) {
   const inputContainer = document.createElement('div');
   inputContainer.className = 'calc-hits-control';
 
+  // Pellet attacks (shotguns): hits are the pellets of one shot that hit this zone
+  const pellets = getAttackPellets(slot, attackKey);
   const hitsLabel = document.createElement('div');
   hitsLabel.className = 'calc-hits-label';
-  hitsLabel.textContent = 'Hits';
+  hitsLabel.textContent = pellets ? 'Pellets hit' : 'Hits';
+  if (pellets) hitsLabel.title = `${pellets} pellets per shot. Shots are counted as full shots with this many pellets on the zone.`;
   inputContainer.appendChild(hitsLabel);
 
   const hitsContainer = document.createElement('div');
@@ -143,7 +147,7 @@ function appendAttackCard(container, slot, attack, attackKey, index, zone) {
 
   const hitsDisplay = document.createElement('div');
   hitsDisplay.className = 'calc-hits-display';
-  hitsDisplay.textContent = attack.hits;
+  hitsDisplay.textContent = pellets ? `${attack.hits}/${pellets}` : attack.hits;
 
   const rerenderCalculationViews = () => {
     renderEnemyDetails();

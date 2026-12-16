@@ -6,7 +6,7 @@ The site has three tabs:
 
 - **Weapon Data**: the attack table for every weapon, with filters and search (`|` for OR, `&` for AND). You can pin weapons.
 - **Enemy Data**: the damageable zones of every enemy, with armor, durability, explosion modifiers and transfer to main health.
-- **Damage Calculator**: pick a weapon and an enemy zone to see the shots needed to destroy the zone or kill the enemy. Compare mode shows two weapons side by side, and the Overview shows the results for the full enemy roster.
+- **Damage Calculator**: pick a weapon and an enemy zone to see the shots needed to destroy the zone or kill the enemy. Compare mode shows two weapons side by side, and the Overview shows the results for the full enemy roster. Its weapon and zone tables show the same cards and columns as the Weapon Data and Enemy Data tabs.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ Weapon data is in `weapons/weapondata.csv`. `weapons/weapondata.meta.json` holds
 python tools/weapons_from_wiki.py
 ```
 
-The script fetches the modules through the wiki API, fills the number columns for each CSV row, and writes the patch. `Atk Name` is the wiki attack name, and a trailing ` xN` is a hit count note. Type and Subtype come from the wiki navboxes (`Template:Nav Weapon` and `Template:Nav Stratagem`), and Traits come from the [Equipment Traits](https://helldivers.wiki.gg/wiki/Equipment_Traits) page. Support weapons have Type Stratagem and Subtype Support Weapons. The CSV keeps Code, Name and the choice of rows, so a new weapon needs new rows by hand; the script lists wiki weapons that are not in the CSV. Use `--dry-run` to see the changes without writing.
+The script fetches the modules through the wiki API, fills the number columns for each CSV row, and writes the patch. `Atk Name` is the wiki attack name, and a trailing ` xN` is a hit count note for sub-munitions and shrapnel (Eruptor, Frag, Hive). Shotgun pellet counts go to the `Pellets` column instead. Type and Subtype come from the wiki navboxes (`Template:Nav Weapon` and `Template:Nav Stratagem`), and Traits come from the [Equipment Traits](https://helldivers.wiki.gg/wiki/Equipment_Traits) page. Support weapons have Type Stratagem and Subtype Support Weapons. The CSV keeps Code, Name and the choice of rows, so a new weapon needs new rows by hand; the script lists wiki weapons that are not in the CSV. Use `--dry-run` to see the changes without writing.
 
 CSV columns:
 
@@ -47,6 +47,7 @@ CSV columns:
 | Traits | Wiki equipment traits, separated by ` • `, without the armor penetration traits (see AP) |
 | RPM | Rounds per minute (the script updates it only on rows that have a value) |
 | Atk Type, Atk Name | Attack type (projectile, explosion, beam, ...) and the wiki attack name |
+| Pellets | Pellets per shot (shotguns), from the wiki projectile data; empty for one projectile. DMG and DUR are per pellet. The Weapon Data tab shows it as "×N" next to the attack type; the calculator starts these attacks at the full volley ("Pellets hit 9/9") and does not go above it |
 | DMG, DUR | Standard damage and durable damage |
 | AP | Armor penetration |
 | DF, ST, PF | Demolition, stun and push values from the wiki |
@@ -83,7 +84,7 @@ python tools/enemy_tags_from_wiki.py
 
 It reads the pages in the wiki enemy categories and finds the page of each unit by name (jump and jetpack variants use the "Jet Brigade" page, other variants the page of the base name, and objectives such as the Spore Lung their mission page). The subfactions are those in the wiki Category:Subfactions that the page infobox or categories name. The size is the infobox `size` (Small, Medium, Large, Massive). It lists the units that have no wiki page; these have no tags.
 
-It also matches each zone to a row of the wiki anatomy table (same health and AV, as in the anatomy check) and stores the thumbnail paths of that row's pictures. The Enemy Data tab shows them when you hover over a zone name with a dotted underline. The pictures load from the wiki and are not stored in the repo. Zones show the wiki part name first (without its count), on the Enemy Data tab and in the calculator; the Enemy Data tab shows the game zone name below it, muted. Zones with no wiki part keep the game name. The Enemy Data tab merges zones with the same values into one row ("Legs ×2"): zones with the same wiki part when that part has a count ("Legs (2)"), and zones whose game names differ only by left/right. A merged Pair row (Hulk legs) downs or kills only when both zones are destroyed. When several wiki rows fit, the tool takes the row with the fewest other differences (Dur%, To Main, cap, Con, Fatal, explosion), then a row whose name shares a word with the zone name, then the row that fewer zones of the unit got. `--dry-run` writes nothing, and `--save-pages FILE` / `--pages-json FILE` save or reuse the fetched pages.
+It also matches each zone to a row of the wiki anatomy table (same health and AV, as in the anatomy check) and stores the thumbnail paths of that row's pictures. The Enemy Data tab and the calculator show them when you hover over a zone name with a dotted underline. The pictures load from the wiki and are not stored in the repo. Zones show the wiki part name first (without its count) and the game zone name below it, muted, on the Enemy Data tab and in the calculator. Zones with no wiki part keep the game name. The Enemy Data tab (not the calculator, which needs one row per zone) merges zones with the same values into one row ("Legs ×2"): zones with the same wiki part when that part has a count ("Legs (2)"), and zones whose game names differ only by left/right. A merged Pair row (Hulk legs) downs or kills only when both zones are destroyed. When several wiki rows fit, the tool takes the row with the fewest other differences (Dur%, To Main, cap, Con, Fatal, explosion), then a row whose name shares a word with the zone name, then the row that fewer zones of the unit got. `--dry-run` writes nothing, and `--save-pages FILE` / `--pages-json FILE` save or reuse the fetched pages.
 
 The faction and subfaction icons in `assets/icons/` come from the wiki Factions page; the size icons (`size-*.svg`) are made for this project. The tag colors in `enemies/tags.js` are the colors of the faction icons; a subfaction tag uses the color of its faction.
 

@@ -31,7 +31,9 @@ Row -> wiki weapon:
   3. Code equals the id of exactly one wiki weapon            -> that weapon (weapons data wins over
                                                                  stratagem weapons with the same id)
 Row -> wiki attack: "Atk Name" is the wiki attack name. A trailing " xN" is a hit count note
-(pellets, sub-munitions) and is ignored for the lookup.
+(sub-munitions, shrapnel) and is ignored for the lookup.
+Pellets: the wiki projectile "pellets" value when it is above 1 (shotguns). DMG and DUR are per
+pellet. A " xN" note that only repeats the pellet count is removed from Atk Name.
 
 Special rows:
   - CHARGED rows use the weapon's highest charge damage multiplier on projectiles (Railgun unsafe,
@@ -72,7 +74,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CSV = os.path.join(HERE, "..", "weapons", "weapondata.csv")
 DEFAULT_META = os.path.join(HERE, "..", "weapons", "weapondata.meta.json")
 
-COLUMNS = ["Type", "Subtype", "Code", "Name", "Traits", "RPM", "Atk Type", "Atk Name", "DMG", "DUR", "AP", "DF", "ST", "PF", "Status"]
+COLUMNS = ["Type", "Subtype", "Code", "Name", "Traits", "RPM", "Atk Type", "Atk Name", "Pellets", "DMG", "DUR", "AP", "DF", "ST", "PF", "Status"]
 
 # CSV Name -> wiki weapon key ("W:" weapons data, "SW:" stratagem weapon, "ST:" stratagem),
 # for rows whose Code does not identify the wiki weapon.
@@ -442,6 +444,11 @@ def update_rows(rows: List[dict], index: dict) -> Tuple[List[str], set]:
             "AP": fmt(attack["ap"] if attack["ap"] is not None else 0),
             "DF": fmt(attack["df"]), "ST": fmt(attack["st"]), "PF": fmt(attack["pf"]),
         }
+        pellets = attack.get("pellets") or 1
+        new["Pellets"] = str(int(pellets)) if attack["type"] == "projectile" and pellets > 1 else ""
+        if new["Pellets"] and count_match and int(count_match.group(1)) == int(pellets) \
+                and row.get("Name") not in MULTIPLY_BY_COUNT:
+            new["Atk Name"] = lookup
         if row.get("Name") not in KEEP_STATUS:
             new["Status"] = " • ".join(attack["statuses"])
         rpm = weapon.get("rpm")

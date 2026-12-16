@@ -114,7 +114,9 @@ function tag(text, cls, title) {
   return span;
 }
 
-function renderUnitCell(unit, rowSpan, expanded) {
+// Unit cell: name (wiki link), faction and subfaction tags, size and zone count.
+// Also used by the calculator (without the zones toggle).
+export function renderUnitCell(unit, rowSpan, expanded, { toggle = true } = {}) {
   const td = document.createElement('td');
   td.className = 'unit-cell';
   td.rowSpan = rowSpan;
@@ -146,7 +148,7 @@ function renderUnitCell(unit, rowSpan, expanded) {
   meta.textContent = [unit.size, `${unit.zoneCount} zone${unit.zoneCount === 1 ? '' : 's'}`]
     .filter(Boolean).join(' · ');
   td.appendChild(meta);
-  if (unit.zoneCount > 1) {
+  if (toggle && unit.zoneCount > 1) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'unit-toggle';
@@ -211,11 +213,43 @@ function showZonePreview(event, unit, info) {
   placeZonePreview(event);
 }
 
-function hideZonePreview() {
+export function hideZonePreview() {
   if (zonePreview) zonePreview.hidden = true;
 }
 
+// Zone columns of the enemy table; the calculator shows the same columns.
+// key: the zone field the column sorts on.
+export const ZONE_COLUMNS = [
+  { key: 'zone_name', label: 'Zone' },
+  { key: 'IsFatal', label: 'Fatal' },
+  { key: 'health', label: 'Health' },
+  { key: 'AV', label: 'AV' },
+  { key: 'Dur%', label: 'Dur%' },
+  { key: 'Con', label: 'Con' },
+  { key: 'ExMult', label: 'Explosion', title: 'Explosion damage multiplier, and where explosion damage goes' },
+  { key: 'ToMain%', label: 'To Main', title: "Share of zone damage that also goes to main health; cap: limited by the zone's health" }
+];
+
 function appendZoneCells(tr, zone, unit) {
+  ZONE_COLUMNS.forEach(column => tr.appendChild(renderZoneCell(column.key, zone, unit, tr)));
+}
+
+// One zone cell. The Fatal cell also tints its row (tr).
+export function renderZoneCell(key, zone, unit, tr) {
+  switch (key) {
+    case 'zone_name': return zoneNameCell(zone, unit);
+    case 'IsFatal': return fatalCell(zone, tr);
+    case 'health': { const td = document.createElement('td'); if (zone.health === -1) muted(td, '-'); else td.textContent = zone.health; return td; }
+    case 'AV': return armorCell(zone);
+    case 'Dur%': return durCell(zone);
+    case 'Con': { const td = document.createElement('td'); if (!zone.Con) muted(td, '-'); else td.textContent = zone.Con; return td; }
+    case 'ExMult': return explosionCell(zone);
+    case 'ToMain%': return toMainCell(zone);
+    default: { const td = document.createElement('td'); td.textContent = zone[key] ?? ''; return td; }
+  }
+}
+
+function zoneNameCell(zone, unit) {
   const zoneTd = document.createElement('td');
   zoneTd.className = 'zone-name';
   // Wiki part name first; the game zone name(s) after it, muted
@@ -250,8 +284,10 @@ function appendZoneCells(tr, zone, unit) {
     zoneTd.addEventListener('mousemove', placeZonePreview);
     zoneTd.addEventListener('mouseleave', hideZonePreview);
   }
-  tr.appendChild(zoneTd);
+  return zoneTd;
+}
 
+function fatalCell(zone, tr) {
   // Fatal: kills or downs the unit; Pair: only together with its paired zone (e.g. Hulk legs).
   // The zone cells of the row get a light tint of the tag color.
   const fatalTd = document.createElement('td');
@@ -264,29 +300,27 @@ function appendZoneCells(tr, zone, unit) {
       : 'Downs or kills only when its paired zone is also destroyed'));
     tr.classList.add('row-pair');
   }
-  tr.appendChild(fatalTd);
+  return fatalTd;
+}
 
-  const healthTd = document.createElement('td');
-  if (zone.health === -1) muted(healthTd, '-'); else healthTd.textContent = zone.health;
-  tr.appendChild(healthTd);
-
+function armorCell(zone) {
   // AV with the AP color scheme
   const armorTd = document.createElement('td');
   const av = zone.AV || 0;
   armorTd.textContent = av;
   armorTd.style.color = armorValueColor(av);
-  tr.appendChild(armorTd);
+  return armorTd;
+}
 
+function durCell(zone) {
   const durTd = document.createElement('td');
   const dur = zone['Dur%'] || 0;
   durTd.textContent = pct(dur);
   durTd.style.color = durPercentageColor(dur);
-  tr.appendChild(durTd);
+  return durTd;
+}
 
-  const conTd = document.createElement('td');
-  if (!zone.Con) muted(conTd, '-'); else conTd.textContent = zone.Con;
-  tr.appendChild(conTd);
-
+function explosionCell(zone) {
   // Explosion: multiplier, and the target of explosion damage (ExTarget)
   const exTd = document.createElement('td');
   if (zone.ExMult === '-' || zone.ExMult === 0 || zone.ExMult === undefined || zone.ExMult === null) {
@@ -304,8 +338,10 @@ function appendZoneCells(tr, zone, unit) {
     target.title = 'ExTarget: where explosion damage goes';
     exTd.appendChild(target);
   }
-  tr.appendChild(exTd);
+  return exTd;
+}
 
+function toMainCell(zone) {
   // To Main: share of damage passed to main health; "cap" when limited by the zone's health
   const toMainTd = document.createElement('td');
   // 0%: nothing reaches main health, shown muted like Con 0
@@ -317,7 +353,7 @@ function appendZoneCells(tr, zone, unit) {
     toMainTd.appendChild(value);
   }
   if (zone.MainCap) toMainTd.appendChild(tag('cap', 'tag-cap', "Main health damage is capped by the zone's health"));
-  tr.appendChild(toMainTd);
+  return toMainTd;
 }
 
 function toggleUnit(unit) {

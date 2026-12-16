@@ -8,9 +8,11 @@ function toNumber(value, fallback = 0) {
   return Number.isFinite(numeric) ? numeric : fallback;
 }
 
-function toPositiveInteger(value, fallback = 1) {
+// Hits of an attack per cycle: 0 or more (0: the attack misses, e.g. a projectile that misses
+// while its explosion still reaches the target)
+function toHitCount(value, fallback = 1) {
   const numeric = Number(value);
-  return Number.isFinite(numeric) && numeric > 0 ? Math.floor(numeric) : fallback;
+  return Number.isFinite(numeric) && numeric >= 0 ? Math.floor(numeric) : fallback;
 }
 
 export function roundDamageDown(value) {
@@ -98,7 +100,7 @@ export function calculateAttackAgainstZone(attack, zone, hits = 1, mainZone = nu
     rawBaseDamage,
     toMainPercent,
     exTarget: zone?.ExTarget || '',
-    hits: toPositiveInteger(hits)
+    hits: toHitCount(hits)
   };
 }
 

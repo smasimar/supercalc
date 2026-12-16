@@ -1,13 +1,6 @@
 // calculator/rendering.js — render selected weapon and enemy details
-import {
-  armorValueColor,
-  atkColorClass,
-  apColorClass,
-  classifyAtkType,
-  dfColorClass,
-  durPercentageColor
-} from '../colors.js';
-import { zoneDisplayName } from '../enemies/data.js';
+import { renderWeaponCell, renderWeaponValueCell, displayColumns, WEAPON_COLUMN } from '../weapons/table.js';
+import { renderUnitCell, renderZoneCell, hideZonePreview, ZONE_COLUMNS } from '../enemies/table.js';
 import {
   getOverviewScopeOptions,
   getAttackHitCounts,
@@ -36,19 +29,8 @@ import { renderCalculation } from './calculation.js';
 import { state as weaponsState } from '../weapons/data.js';
 import { getMainZone, getZoneOutcomeDescription, getZoneOutcomeLabel } from './zone-damage.js';
 
-const DEFAULT_WEAPON_HEADERS = ['Name', 'DMG', 'DUR', 'AP', 'DF', 'ST', 'PF'];
-const ENEMY_BASE_COLUMNS = [
-  { key: 'zone_name', label: 'Zone Name' },
-  { key: 'health', label: 'Health' },
-  { key: 'Con', label: 'Con' },
-  { key: 'Dur%', label: 'Dur%' },
-  { key: 'AV', label: 'AV' },
-  { key: 'IsFatal', label: 'IsFatal' },
-  { key: 'ExTarget', label: 'ExTarget' },
-  { key: 'ExMult', label: 'ExMult' },
-  { key: 'ToMain%', label: 'ToMain%' },
-  { key: 'MainCap', label: 'MainCap' }
-];
+// The zone columns are the ones of the Enemy Data tab
+const ENEMY_BASE_COLUMNS = ZONE_COLUMNS;
 
 function createPlaceholder(container, text) {
   const noData = document.createElement('div');
@@ -157,64 +139,11 @@ function getMetricTitle(slot, slotMetrics) {
   return outcomeDescription || null;
 }
 
-function formatWeaponCellValue(header, row, td, atkClass) {
-  const headerValue = row?.[header];
-  let value = headerValue ?? '';
-  const lowerHeader = header.toLowerCase();
-  const isDamage = /^(damage|dmg)$/.test(lowerHeader);
-  const isDuration = /^(dur|duration)$/.test(lowerHeader);
-
-  if ((isDamage || isDuration) && atkClass) {
-    const className = atkColorClass(atkClass);
-    if (className) {
-      td.classList.add(className);
-    }
-  }
-
-  if (weaponsState?.keys?.apKey && header === weaponsState.keys.apKey) {
-    td.classList.add(apColorClass(value));
-  } else if (!weaponsState?.keys?.apKey && (lowerHeader === 'ap' || (lowerHeader.includes('armor') && lowerHeader.includes('pen')))) {
-    td.classList.add(apColorClass(value));
-  }
-
-  if (weaponsState?.keys?.atkTypeKey && header === weaponsState.keys.atkTypeKey) {
-    const className = atkColorClass(atkClass);
-    if (className) {
-      td.classList.add(className);
-    }
-  }
-
-  if (lowerHeader === 'df') {
-    const dfClassName = dfColorClass(value);
-    if (dfClassName) {
-      td.classList.add(dfClassName);
-    }
-  }
-
-  if (weaponsState?.keys?.atkNameKey && header === weaponsState.keys.atkNameKey) {
-    const className = atkColorClass(atkClass);
-    if (className) {
-      td.classList.add(className);
-    }
-    td.classList.add('trunc');
-    if (value != null) {
-      td.title = String(value);
-    }
-  }
-
-  if (typeof value === 'number') {
-    const numeric = Number(value);
-    value = Number.isInteger(numeric) ? numeric.toString() : numeric.toFixed(3).replace(/\.0+$/, '');
-  }
-
-  td.textContent = value === null || value === undefined ? '' : value;
-}
-
 function appendWeaponSelectionCell(tr, { slot, attackRow, attackKey }) {
   const td = document.createElement('td');
   td.style.padding = '4px 10px';
   td.style.borderBottom = '1px solid var(--border)';
-  td.style.width = '30px';
+  td.style.width = '1%'; // as narrow as the control
   td.style.textAlign = 'center';
 
   const checkbox = document.createElement('input');
@@ -289,6 +218,18 @@ export function renderWeaponDetails() {
   const thead = document.createElement('thead');
   const headerRow = document.createElement('tr');
 
+  // Weapon card first, then the selection checkboxes
+  if (!compareMode) {
+    const th = document.createElement('th');
+    th.textContent = 'Weapon';
+    th.style.width = '1%'; // the card's own width; spare width goes to the attack columns
+    th.style.padding = '4px 10px';
+    th.style.textAlign = 'left';
+    th.style.borderBottom = '2px solid var(--border)';
+    th.style.color = 'var(--muted)';
+    headerRow.appendChild(th);
+  }
+
   const selectionHeaders = compareMode ? ['A', 'B'] : [''];
   selectionHeaders.forEach((label) => {
     const th = document.createElement('th');
@@ -297,15 +238,18 @@ export function renderWeaponDetails() {
     th.style.textAlign = 'center';
     th.style.borderBottom = '2px solid var(--border)';
     th.style.color = 'var(--muted)';
-    th.style.width = '30px';
+    th.style.width = '1%'; // as narrow as the control
     headerRow.appendChild(th);
   });
 
-  const headers = weaponsState.headers?.length ? weaponsState.headers : DEFAULT_WEAPON_HEADERS;
+  // Same columns as the Weapon Data tab: a Weapon card (single mode only), then the attack columns
+  const headers = displayColumns().filter((header) => header !== WEAPON_COLUMN);
+  const columnLabels = [...headers.map((header) =>
+    header === weaponsState.keys.atkTypeKey ? 'Attack' : header)];
 
-  headers.forEach((header) => {
+  columnLabels.forEach((label) => {
     const th = document.createElement('th');
-    th.textContent = header;
+    th.textContent = label;
     th.style.padding = '4px 10px';
     th.style.textAlign = 'left';
     th.style.borderBottom = '2px solid var(--border)';
@@ -317,13 +261,20 @@ export function renderWeaponDetails() {
   table.appendChild(thead);
 
   const tbody = document.createElement('tbody');
-  const atkTypeKey = weaponsState?.keys?.atkTypeKey;
 
-  rows.forEach((entry) => {
+  rows.forEach((entry, rowIndex) => {
     const tr = document.createElement('tr');
     const displayRow = entry.displayRow;
     const attackKey = entry.key;
-    const atkClass = atkTypeKey ? classifyAtkType(displayRow, atkTypeKey) : null;
+
+    if (!compareMode && rowIndex === 0) {
+      const weaponCell = renderWeaponCell(weaponA);
+      weaponCell.rowSpan = rows.length;
+      // A click on the weapon card does not toggle an attack
+      weaponCell.addEventListener('click', (event) => event.stopPropagation());
+      weaponCell.style.cursor = 'default';
+      tr.appendChild(weaponCell);
+    }
 
     const checkboxA = appendWeaponSelectionCell(tr, {
       slot: 'A',
@@ -374,9 +325,7 @@ export function renderWeaponDetails() {
     }
 
     headers.forEach((header) => {
-      const td = document.createElement('td');
-      formatWeaponCellValue(header, displayRow, td, atkClass);
-      tr.appendChild(td);
+      tr.appendChild(renderWeaponValueCell(header, displayRow));
     });
 
     tbody.appendChild(tr);
@@ -522,86 +471,7 @@ function renderEnemyControls(enemy) {
 }
 
 // "Pair": the zone is fatal only together with its paired zone (e.g. Hulk legs).
-export function fatalLabel(zone) {
-  if (zone?.IsFatal) return 'Yes';
-  return zone?.FatalPair ? 'Pair' : 'No';
-}
-
-function formatEnemyBaseCell(td, zone, header) {
-  const value = zone?.[header];
-
-  if (header === 'zone_name') {
-    td.textContent = zoneDisplayName(zone);
-    if (zoneDisplayName(zone) !== (value || '')) td.title = `Game zone name: ${value || ''}`;
-    return;
-  }
-
-  if (header === 'health') {
-    td.textContent = value === -1 ? '-' : value;
-    return;
-  }
-
-  if (header === 'Con') {
-    if (value === 0) {
-      td.textContent = '-';
-      td.style.color = 'var(--muted)';
-      td.style.opacity = '0.6';
-      return;
-    }
-
-    td.textContent = value;
-    return;
-  }
-
-  if (header === 'Dur%') {
-    const durability = value || 0;
-    td.textContent = `${(durability * 100).toFixed(0)}%`;
-    td.style.color = durPercentageColor(durability);
-    return;
-  }
-
-  if (header === 'AV') {
-    td.textContent = value || 0;
-    td.style.color = armorValueColor(value);
-    return;
-  }
-
-  if (header === 'IsFatal') {
-    td.textContent = fatalLabel(zone);
-    if (value) {
-      td.style.color = 'var(--red)';
-    }
-    if (zone?.FatalPair) {
-      td.title = 'Downs or kills only when its paired zone is also destroyed';
-    }
-    return;
-  }
-
-  if (header === 'ExMult') {
-    if (value === '-') {
-      td.textContent = '-';
-      td.style.color = 'var(--muted)';
-      td.style.opacity = '0.6';
-      return;
-    }
-
-    td.textContent = `${(value * 100).toFixed(0)}%`;
-    return;
-  }
-
-  if (header === 'ToMain%') {
-    td.textContent = `${((value || 0) * 100).toFixed(0)}%`;
-    return;
-  }
-
-  if (header === 'MainCap') {
-    td.textContent = value ? 'Yes' : 'No';
-    return;
-  }
-
-  td.textContent = value || '';
-}
-
+// Faction and Enemy cells of the overview; null for the zone columns
 function formatOverviewBaseCell(td, row, header) {
   if (header === 'faction') {
     td.textContent = row.faction || '';
@@ -613,7 +483,7 @@ function formatOverviewBaseCell(td, row, header) {
     return;
   }
 
-  formatEnemyBaseCell(td, row.zone, header);
+  return null;
 }
 
 function renderOverviewDetails(container) {
@@ -629,6 +499,7 @@ function renderOverviewDetails(container) {
   columns.forEach((column) => {
     const th = document.createElement('th');
     th.textContent = column.label;
+    if (column.title) th.title = column.title;
     th.classList.add('sortable');
     if (calculatorState.enemySort.key === column.key) {
       th.classList.add(`sort-${calculatorState.enemySort.dir}`);
@@ -700,7 +571,10 @@ function renderOverviewDetails(container) {
       }
 
       const td = document.createElement('td');
-      formatOverviewBaseCell(td, row, column.key);
+      if (formatOverviewBaseCell(td, row, column.key) === null) {
+        tr.appendChild(renderZoneCell(column.key, row.zone, { name: row.enemyName }, tr));
+        return;
+      }
       tr.appendChild(td);
     });
 
@@ -746,7 +620,7 @@ function appendEnemyRadioCell(tr, enemyName, zoneIndex) {
   const radioTd = document.createElement('td');
   radioTd.style.padding = '4px 10px';
   radioTd.style.borderBottom = '1px solid var(--border)';
-  radioTd.style.width = '30px';
+  radioTd.style.width = '1%'; // as narrow as the control
   radioTd.style.textAlign = 'center';
 
   const radio = document.createElement('input');
@@ -780,6 +654,7 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
   }
 
   container.innerHTML = '';
+  hideZonePreview();
   if (calculatorState.mode === 'compare' && calculatorState.compareView === 'overview') {
     renderEnemyControls(null);
     renderOverviewDetails(container);
@@ -801,18 +676,24 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
   const thead = document.createElement('thead');
   const headerRow = document.createElement('tr');
 
+  const unitTh = document.createElement('th');
+  unitTh.textContent = 'Unit';
+  unitTh.style.width = '1%';
+  headerRow.appendChild(unitTh);
+
   const radioTh = document.createElement('th');
   radioTh.style.padding = '4px 10px';
   radioTh.style.textAlign = 'center';
   radioTh.style.borderBottom = '2px solid var(--border)';
   radioTh.style.color = 'var(--muted)';
-  radioTh.style.width = '30px';
+  radioTh.style.width = '1%'; // as narrow as the control
   headerRow.appendChild(radioTh);
 
   const columns = getEnemyColumns();
   columns.forEach((column) => {
     const th = document.createElement('th');
     th.textContent = column.label;
+    if (column.title) th.title = column.title;
     th.classList.add('sortable');
     if (calculatorState.enemySort.key === column.key) {
       th.classList.add(`sort-${calculatorState.enemySort.dir}`);
@@ -863,13 +744,22 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
 
   const tbody = document.createElement('tbody');
 
-  sortedRows.forEach(({ zone, zoneIndex, metrics, groupStart }) => {
+  sortedRows.forEach(({ zone, zoneIndex, metrics, groupStart }, rowIndex) => {
     const tr = document.createElement('tr');
     if (groupStart) {
       tr.classList.add('group-start');
     }
 
+    if (rowIndex === 0) {
+      const unitCell = renderUnitCell(enemy, sortedRows.length, true, { toggle: false });
+      // A click on the unit card does not select a zone
+      unitCell.addEventListener('click', (event) => event.stopPropagation());
+      unitCell.style.cursor = 'default';
+      tr.appendChild(unitCell);
+    }
+
     appendEnemyRadioCell(tr, enemy.name, zoneIndex);
+
 
     columns.forEach((column) => {
       if (column.key === 'shots' || column.key === 'shotsA') {
@@ -887,9 +777,7 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
         return;
       }
 
-      const td = document.createElement('td');
-      formatEnemyBaseCell(td, zone, column.key);
-      tr.appendChild(td);
+      tr.appendChild(renderZoneCell(column.key, zone, enemy, tr));
     });
 
     tbody.appendChild(tr);

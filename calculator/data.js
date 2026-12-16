@@ -17,12 +17,31 @@ function getWeaponStateKey(slot) {
   return normalizeSlot(slot) === 'B' ? 'weaponB' : 'weaponA';
 }
 
-function buildInitialHitCounts(attackKeys = []) {
+// Pellets per shot of an attack row (shotguns), or null. DMG and DUR in the row are per pellet.
+export function attackPellets(row) {
+  const n = parseInt(row?.Pellets, 10);
+  return Number.isFinite(n) && n > 1 ? n : null;
+}
+
+function findAttackRow(weapon, attackKey) {
+  return weapon?.rows?.find((row) => getAttackRowKey(row) === attackKey) || null;
+}
+
+// Default hits: the full volley for pellet attacks, else 1
+function defaultHitCount(weapon, attackKey) {
+  return attackPellets(findAttackRow(weapon, attackKey)) || 1;
+}
+
+function buildInitialHitCounts(weapon, attackKeys = []) {
   const hitCounts = {};
   attackKeys.forEach((attackKey) => {
-    hitCounts[attackKey] = 1;
+    hitCounts[attackKey] = defaultHitCount(weapon, attackKey);
   });
   return hitCounts;
+}
+
+export function getAttackPellets(slot, attackKey) {
+  return attackPellets(findAttackRow(calculatorState[getWeaponStateKey(slot)], attackKey));
 }
 
 export const calculatorState = {
@@ -105,6 +124,7 @@ export function setSelectedWeapon(slot, weapon) {
   calculatorState[getWeaponStateKey(normalizedSlot)] = weapon || null;
   calculatorState.selectedAttackKeys[normalizedSlot] = getDefaultSelectedAttackKeys(weapon);
   calculatorState.attackHitCounts[normalizedSlot] = buildInitialHitCounts(
+    weapon,
     calculatorState.selectedAttackKeys[normalizedSlot]
   );
 }
@@ -123,8 +143,9 @@ export function setSelectedAttack(slot, attackKey, checked) {
       selectedKeys.push(attackKey);
     }
 
-    if (!calculatorState.attackHitCounts[normalizedSlot][attackKey]) {
-      calculatorState.attackHitCounts[normalizedSlot][attackKey] = 1;
+    if (calculatorState.attackHitCounts[normalizedSlot][attackKey] === undefined) {
+      calculatorState.attackHitCounts[normalizedSlot][attackKey] =
+        defaultHitCount(calculatorState[getWeaponStateKey(normalizedSlot)], attackKey);
     }
     return;
   }
@@ -156,14 +177,17 @@ export function getAttackHitCounts(slot = 'A', selectedAttacks = getSelectedAtta
   const normalizedSlot = normalizeSlot(slot);
   return selectedAttacks.map((attack) => {
     const attackKey = getAttackRowKey(attack);
-    return calculatorState.attackHitCounts[normalizedSlot][attackKey] || 1;
+    return calculatorState.attackHitCounts[normalizedSlot][attackKey] ?? 1;
   });
 }
 
 export function adjustAttackHitCount(slot, attackKey, delta) {
   const normalizedSlot = normalizeSlot(slot);
-  const currentValue = calculatorState.attackHitCounts[normalizedSlot][attackKey] || 1;
-  const nextValue = Math.max(1, currentValue + delta);
+  const currentValue = calculatorState.attackHitCounts[normalizedSlot][attackKey] ?? 1;
+  // 0 hits: the attack misses (e.g. the projectile misses, its explosion hits).
+  // Pellet attacks: at most the pellets of one shot.
+  const max = getAttackPellets(normalizedSlot, attackKey) || Infinity;
+  const nextValue = Math.min(max, Math.max(0, currentValue + delta));
   calculatorState.attackHitCounts[normalizedSlot][attackKey] = nextValue;
   return nextValue;
 }

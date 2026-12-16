@@ -19,7 +19,8 @@ export const WEAPON_COLUMN = '__weapon';
 export function displayColumns(){
   const k = state.keys;
   // Atk Name is shown under the attack type tag in the Atk Type column.
-  const merged = new Set([k.typeKey, k.subKey, k.codeKey, k.nameKey, k.traitsKey, k.atkNameKey].filter(Boolean));
+  // Pellets is shown as "×N" next to the attack type tag.
+  const merged = new Set([k.typeKey, k.subKey, k.codeKey, k.nameKey, k.traitsKey, k.atkNameKey, k.pelletsKey].filter(Boolean));
   return [WEAPON_COLUMN, ...state.headers.filter(h => !merged.has(h))];
 }
 
@@ -31,13 +32,21 @@ export function atkTypeShort(value){
   return ATK_TYPE_SHORT[v.toLowerCase()] || v.toUpperCase();
 }
 
-function renderAttack(type, name){
+function renderAttack(type, name, pellets){
   const frag = document.createDocumentFragment();
   const tag = document.createElement('span');
   tag.className = 'atk-tag';
   tag.textContent = atkTypeShort(type);
   if (type) tag.title = String(type);
   frag.appendChild(tag);
+  const n = parseInt(pellets, 10);
+  if (n > 1) {
+    const count = document.createElement('span');
+    count.className = 'atk-pellets';
+    count.textContent = `\u00d7${n}`;
+    count.title = `${n} pellets per shot; DMG and DUR are per pellet`;
+    frag.appendChild(count);
+  }
   if (name) {
     const div = document.createElement('div');
     div.className = 'atk-name';
@@ -48,7 +57,14 @@ function renderAttack(type, name){
   return frag;
 }
 
-function renderWeaponCell(group, wikiUrlForName){
+export function wikiUrlForName(name){
+  if (!name) return null;
+  const clean = String(name).replace(/\s*\(.*?\)\s*/g, ' ').trim().replace(/\s+/g,' ');
+  return `https://helldivers.wiki.gg/wiki/Special:Search/${encodeURIComponent(clean)}`;
+}
+
+// Weapon cell: name (wiki link), code · type / subtype, trait tags. Also used by the calculator.
+export function renderWeaponCell(group){
   const td = document.createElement('td');
   td.className = 'weapon-cell';
   td.rowSpan = group.rows.length;
@@ -158,12 +174,6 @@ export function sortAndRenderBody(){
 
   ordered = [...sortGroups(pinned), ...sortGroups(unpinned)];
 
-  const wikiUrlForName = (name) => {
-    if (!name) return null;
-    const clean = String(name).replace(/\s*\(.*?\)\s*/g, ' ').trim().replace(/\s+/g,' ');
-    return `https://helldivers.wiki.gg/wiki/Special:Search/${encodeURIComponent(clean)}`;
-  };
-
   ordered.forEach((g) => {
     g.rows.forEach((r, idx) => {
       const tr = document.createElement('tr');
@@ -194,12 +204,22 @@ export function sortAndRenderBody(){
         
         pinTd.appendChild(pinBtn);
         tr.appendChild(pinTd);
-        tr.appendChild(renderWeaponCell(g, wikiUrlForName));
+        tr.appendChild(renderWeaponCell(g));
       }
       
-      const atkClass = classifyAtkType(r, state.keys.atkTypeKey);
       displayColumns().forEach(h => {
         if (h === WEAPON_COLUMN) return;
+        tr.appendChild(renderWeaponValueCell(h, r));
+      });
+      tbody.appendChild(tr);
+    });
+  });
+}
+
+// One value cell of an attack row (Attack, RPM, DMG, DUR, AP, ...) with its colors.
+// Also used by the calculator.
+export function renderWeaponValueCell(h, r){
+        const atkClass = classifyAtkType(r, state.keys.atkTypeKey);
         const td = document.createElement('td');
         let v = r[h];
 
@@ -218,9 +238,9 @@ export function sortAndRenderBody(){
           const cls = atkColorClass(atkClass);
           if (cls) td.classList.add(cls);
           td.classList.add('atk-cell');
-          td.appendChild(renderAttack(v, state.keys.atkNameKey ? r[state.keys.atkNameKey] : ''));
-          tr.appendChild(td);
-          return;
+          td.appendChild(renderAttack(v, state.keys.atkNameKey ? r[state.keys.atkNameKey] : '',
+            state.keys.pelletsKey ? r[state.keys.pelletsKey] : ''));
+          return td;
         }
 
         if (hl === 'df') {
@@ -238,12 +258,7 @@ export function sortAndRenderBody(){
 
         if (isNumber(v)) { const n = Number(v); v = Number.isInteger(n) ? n.toString() : n.toFixed(3).replace(/\.0+$/, ''); }
         td.textContent = (v === null || v === undefined) ? '' : v;
-
-        tr.appendChild(td);
-      });
-      tbody.appendChild(tr);
-    });
-  });
+        return td;
 }
 
 /**

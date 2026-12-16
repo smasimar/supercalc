@@ -56,6 +56,7 @@ export const state = {
     codeKey: null,
     atkTypeKey: null,
     atkNameKey: null,
+    pelletsKey: null,
     dmgKey: null,
     durKey: null,
     apKey: null,
@@ -197,6 +198,7 @@ export function ingestHeadersAndRows(newHeaders, newRows) {
   keys.nameKey = state.headers.find(h => lower(h) === 'name') || state.headers.find(h => lower(h) === 'atkname') || state.headers[0];
   keys.atkTypeKey = state.headers.find(h => ['atktype','atk type'].includes(lower(h)) || lower(h).includes('attack type')) || (state.headers.includes('Stage') ? 'Stage' : null);
   keys.atkNameKey = state.headers.find(h => lower(h).replace(/\s+/g,'') === 'atkname') || null; // matches "Atk Name" and "AtkName"
+  keys.pelletsKey = state.headers.find(h => lower(h) === 'pellets') || null;
   keys.dmgKey = state.headers.find(h => ['damage','dmg','dmG'].includes(lower(h))) || null;
   keys.durKey = state.headers.find(h => ['dur','duration'].includes(lower(h))) || null;
   keys.apKey  = state.headers.find(h => lower(h) === 'ap' || (lower(h).includes('armor') && lower(h).includes('pen'))) || null;
