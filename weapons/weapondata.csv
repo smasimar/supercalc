@@ -71,6 +71,13 @@ Primary,AR,AR-11,Arbitrator (UBSG),80,projectile,P4 x9,50,12,3,10,20,20,
 Primary,AR,AR-23L,Liberator Legacy,660,projectile,AR-23_P,90,22,2,10,15,10,
 Primary,NRG,LAS-12,Sai,800,projectile,LAS-12_P,80,4,3,10,10,10,
 Primary,NRG,R/40-K,Hot-Shot Marksman Rifle,210,projectile,R/40-K_P,275,40,3,10,20,14,
+Primary,NRG,CE-96,Lasgun,800,beam,CE-96 LASGUN_B,40,10,4,10,10,10,
+Primary,NRG,LAS-22,Shear,,beam,LAS-5 SCYTHE_B,350,70,2,10,0,0,Fire
+Primary,NRG,LAS-22,Shear,,projectile,LAS-22 OVERHEAT_P,700,700,5,20,40,30,
+Primary,NRG,LAS-22,Shear,,explosion,LAS-22 OVERHEAT_P_E,300,300,3,20,30,20,
+Primary,NRG,LAS-22,Shear (Rapid Heatsink),,beam,LAS-22 RAPID HEATSINK_B,350,200,4,20,0,0,Fire
+Primary,NRG,LAS-22,Shear (Rapid Heatsink),,projectile,LAS-22 OVERHEAT RAPID_P,1200,1200,5,25,40,30,
+Primary,NRG,LAS-22,Shear (Rapid Heatsink),,explosion,LAS-22 OVERHEAT_P_E,300,300,3,20,30,20,
 Primary,DMR,R-4,Hyena,190,projectile,R-4_P,220,45,3,10,20,14,Fire
 Primary,DMR,R-40,Sightliner,40,projectile,R-40_P,350,205,4,10,20,25,
 Primary,SG,SG-97,Sweeper,150,projectile,SG-97_P x12,42,11,3,10,20,20,
@@ -88,7 +95,7 @@ Secondary,PDW,P-92,Warrant,450,projectile,P-92_P,80,20,3,10,15,10,
 Secondary,SPC,SG-22,Bushwhacker,650,projectile,SG-22_P x9,54,15,2,10,35,30,
 Secondary,PDW,P-69,Veto,750,projectile,P-69_P,105,35,3,10,35,15,
 Secondary,PDW,M6C,SOCOM Pistol,900,projectile,M6C/SOCOM_P,125,28,2,10,15,10,
-Secondary,PDW,P-2,Peacemaker,900,projectile,P-2_P,100,20,2,10,10,4,
+Secondary,PDW,P-2,Peacemaker,900,projectile,P-2_P,100,32,2,10,10,4,
 Secondary,SPC,LAS-58,Talon,750,projectile,LAS-58_P,200,20,3,10,10,10,
 Secondary,SPC,PLAS-15,Loyalist (Uncharged),1000,projectile,P1,150,75,3,10,20,10,
 Secondary,SPC,PLAS-15,Loyalist (Uncharged),1000,explosion,P1_IE,75,75,3,10,10,7,
@@ -99,6 +106,7 @@ Secondary,CQC,CQC-30,Stun Baton,,melee,CQC-30 STUN BATON_dm,120,60,3,10,35,30,St
 Secondary,CQC,CQC-42,Machete,,melee,CQC-42 MACHETE_dm,300,150,3,10,30,10,
 Secondary,CQC,CQC-5,Combat Hatchet,,melee,CQC-5 COMBAT HATCHET_dm,240,120,3,10,25,30,
 Secondary,CQC,CQC-72,Entrenchment Tool,,melee,CQC-72 ENTRENCHMENT TOOL_dm,165,83,3,10,25,30,
+Secondary,CQC,CQC-63,Crysknife,,melee,CQC-63 CRYSKNIFE_dm,188,98,3,10,25,30,Gas • Gas_Confusion
 Secondary,SPC,GP-20,Ultimatum,,projectile,GP-20_P,1000,1000,6,40,50,20,
 Secondary,SPC,GP-20,Ultimatum,,explosion,GP-20_P_IE,2000,2000,6,40,70,60,
 Secondary,SPC,GP-31,Grenade Pistol,,projectile,GP-31_P,250,250,3,30,40,10,
@@ -139,6 +147,8 @@ Grenade,SPC,G/40-K,Melta Mine,,explosion,G/40-K MELTA MINE_E,2000,2000,7,40,40,4
 Grenade,SPC,G/40-K,Melta Mine,,spray,FLAMEWALL_dm,600,600,7,10,40,40,
 Grenade,SPC,TM-1,Lure Mine,,explosion,TM-1 LURE MINE_E,1000,1000,5,30,30,40,
 Grenade,SPC,TM-1,Lure Mine,,projectile,AC-8_P2 x30,110,35,3,10,10,20,
+Grenade,SPC,BE-3,Hive,,projectile,BE-3 HIVE MISSILE_P x6,150,150,4,30,35,25,
+Grenade,SPC,BE-3,Hive,,explosion,BE-3 HIVE MISSILE_P_E x6,400,400,3,30,25,50,
 Support,CAN,LAS-98,Laser Cannon,1,beam,LAS-98 LASER CANNON_B,350,200,4,20,0,0,Fire
 Support,SPC,ARC-3,Arc Thrower,60,arc,ARC-3 ARC THROWER_A,250,100,7,20,35,10,Stun Small
 Support,SPC,B/FLAM-80,Cremator,60,spray,B/FLAM-80 CREMATOR_S,3,3,4,10,5,5,Fire
@@ -172,7 +182,7 @@ Support,CAN,S-11,Speargun,,projectile,S-11_P,650,275,5,30,80,35,Gas • Gas_Conf
 Support,CQC,CQC-1,One True Flag,,melee,CQC-1 ONE TRUE FLAG_dm,200,100,3,10,35,30,Stun Large
 Support,CQC,CQC-20,Breaching Hammer,,melee,CQC-20 BREACHING HAMMER_dm,300,150,3,30,40,10,
 Support,CQC,CQC-20,Breaching Hammer,,explosion,CQC-20 BREACHING HAMMER_IE,2200,2200,6,30,50,40,
-Support,CQC,CQC-9,Defoliation Tool,,melee,CQC-9 DEFOLIATION TOOL_dm,450,225,3,10,10,30,DMG/DUR/AP increases over time
+Support,CQC,CQC-9,Defoliation Tool,,melee,CQC-9 DEFOLIATION TOOL_dm,450,325,3,10,10,30,DMG/DUR/AP increases over time
 Support,RL,EAT-17,Expendable Anti-Tank,,projectile,EAT-17_P,2000,2000,6,30,50,25,
 Support,RL,EAT-17,Expendable Anti-Tank,,explosion,EAT-17_P_IE,150,150,3,30,60,40,
 Support,RL,EAT-411,Leveller,,projectile,EAT-411_P,1000,1000,6,40,50,20,
@@ -210,6 +220,8 @@ Support,CAN,AMW-20,Apex,50,projectile,AMW-20_P,1550,930,5,30,40,25,
 Support,CAN,LAS-44,Nova,30,projectile,LAS-44_P,880,880,5,17,20,20,
 Support,RL,MS-11,Solo Silo,,explosion,SOLO SILO_EImpact,1500,1500,9,40,100,40,
 Support,RL,MS-11,Solo Silo,,explosion,SOLO SILO_E,2500,2500,7,40,100,40,
+Support,RL,DI-2,Shield Piercer,100,projectile,DI-2_P,1000,1000,6,30,40,25,
+Support,RL,DI-2,Shield Piercer,100,explosion,DI-2_P_IE,150,150,3,30,40,40,
 Stratagem,BCK,AX/LAS-5,"""GUARD DOG"" ROVER",1,beam,AX/LAS-5 ROVER_B,200,40,2,10,0,0,Fire
 Stratagem,BCK,AX/ARC-3,"""GUARD DOG"" K-9",12,arc,AX/ARC-3 K-9_A,250,45,7,10,30,25,Stun Small
 Stratagem,VHL,EXO-51,Lumberer Exosuit (AT Cannon),30,projectile,P8,1300,1300,6,30,50,25,
@@ -294,6 +306,7 @@ Stratagem,EMP,A/GM-17,Gas Mortar Sentry,80,projectile,A/GM-17_P,20,2,0,10,30,10,
 Stratagem,EMP,A/GM-17,Gas Mortar Sentry,80,explosion,A/GM-17_P_IE,0,0,6,30,10,20,Gas • Gas_Confusion
 Stratagem,EMP,A/FLAM-40,Flame Sentry,,spray,FLAME SENTRY_S,8,8,4,10,5,5,Fire
 Stratagem,EMP,A/LAS-98,Laser Sentry,60,beam,LASER SENTRY_B,350,200,4,20,0,0,Fire
+Stratagem,SPC,BOM-30,Stone Burner,,explosion,BOM-30 STONE BURNER_E,10000,10000,10,60,100,50,RadiationStingBomb
 Stratagem,VHL,M-102,Gunner FRV,600,projectile,MG-206_P,150,35,4,15,25,20,
 Stratagem,VHL,M-102,Supply FRV,640,projectile,AR-23P_P,65,15,3,10,10,10,
 Stratagem,VHL,M-102,Incinerator FRV,,spray,SWP_CREMATOR_S,3,3,4,10,5,5,Fire
