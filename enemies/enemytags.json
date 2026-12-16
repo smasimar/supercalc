@@ -1742,35 +1742,172 @@
       "page": "Factory Strider",
       "size": "Massive",
       "zones": {
+        "0": {
+          "images": [
+            "thumb/Factory_Strider_Main_Health.png/320px-Factory_Strider_Main_Health.png?f962dc"
+          ],
+          "part": "Main"
+        },
+        "1": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
+        },
+        "10": {
+          "images": [
+            "thumb/Factory_Strider_Knee_Armor_Side.png/320px-Factory_Strider_Knee_Armor_Side.png?a509ff",
+            "thumb/Factory_Strider_Knee_Armor_Rear.png/320px-Factory_Strider_Knee_Armor_Rear.png?aded69"
+          ],
+          "part": "Knee Armor (4)"
+        },
+        "11": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
+        },
         "12": {
           "images": [
+            "thumb/Factory_Strider_Leg_Assembly_Front.png/320px-Factory_Strider_Leg_Assembly_Front.png?1a85b9",
+            "thumb/Factory_Strider_Leg_Assembly_Side.png/320px-Factory_Strider_Leg_Assembly_Side.png?8faaa0",
+            "thumb/Factory_Strider_Leg_Assembly_Rear.png/320px-Factory_Strider_Leg_Assembly_Rear.png?43d11d",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Front.png/320px-Factory_Strider_Exposed_Leg_Assembly_Front.png?e2dfe4",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Side.png/320px-Factory_Strider_Exposed_Leg_Assembly_Side.png?dd6867",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Rear.png/320px-Factory_Strider_Exposed_Leg_Assembly_Rear.png?3e480f"
           ],
-          "part": "Leg Assembly (4) (Broken Leg Armor)"
+          "part": "Leg Assembly (4)"
+        },
+        "13": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
+        },
+        "14": {
+          "images": [
+            "thumb/Factory_Strider_Knee_Armor_Side.png/320px-Factory_Strider_Knee_Armor_Side.png?a509ff",
+            "thumb/Factory_Strider_Knee_Armor_Rear.png/320px-Factory_Strider_Knee_Armor_Rear.png?aded69"
+          ],
+          "part": "Knee Armor (4)"
+        },
+        "15": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
         },
         "16": {
           "images": [
+            "thumb/Factory_Strider_Leg_Assembly_Front.png/320px-Factory_Strider_Leg_Assembly_Front.png?1a85b9",
+            "thumb/Factory_Strider_Leg_Assembly_Side.png/320px-Factory_Strider_Leg_Assembly_Side.png?8faaa0",
+            "thumb/Factory_Strider_Leg_Assembly_Rear.png/320px-Factory_Strider_Leg_Assembly_Rear.png?43d11d",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Front.png/320px-Factory_Strider_Exposed_Leg_Assembly_Front.png?e2dfe4",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Side.png/320px-Factory_Strider_Exposed_Leg_Assembly_Side.png?dd6867",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Rear.png/320px-Factory_Strider_Exposed_Leg_Assembly_Rear.png?3e480f"
           ],
-          "part": "Leg Assembly (4) (Broken Leg Armor)"
+          "part": "Leg Assembly (4)"
+        },
+        "17": {
+          "images": [
+            "thumb/Factory_Strider_Head_Armor_Front.png/320px-Factory_Strider_Head_Armor_Front.png?ee819b",
+            "thumb/Factory_Strider_Head_Armor_Side.png/320px-Factory_Strider_Head_Armor_Side.png?fd3e39"
+          ],
+          "part": "Head Armor"
         },
         "18": {
           "images": [
+            "thumb/Factory_Strider_Head_Body_Front.png/320px-Factory_Strider_Head_Body_Front.png?aacfc8",
+            "thumb/Factory_Strider_Head_Body_Side.png/320px-Factory_Strider_Head_Body_Side.png?62883c",
             "thumb/Factory_Strider_Head_Body_Exposed_Front.png/320px-Factory_Strider_Head_Body_Exposed_Front.png?fac78f",
             "thumb/Factory_Strider_Head_Body_Exposed_Side.png/320px-Factory_Strider_Head_Body_Exposed_Side.png?f3ec99"
           ],
-          "part": "Head Body (Broken Head Armor)"
+          "part": "Head Body"
+        },
+        "19": {
+          "images": [
+            "thumb/Factory_Strider_Neck_Armor_Front.png/320px-Factory_Strider_Neck_Armor_Front.png?944791",
+            "thumb/Factory_Strider_Neck_Armor_Side.png/320px-Factory_Strider_Neck_Armor_Side.png?57832a"
+          ],
+          "part": "Neck Armor"
+        },
+        "2": {
+          "images": [
+            "thumb/Factory_Strider_Knee_Armor_Side.png/320px-Factory_Strider_Knee_Armor_Side.png?a509ff",
+            "thumb/Factory_Strider_Knee_Armor_Rear.png/320px-Factory_Strider_Knee_Armor_Rear.png?aded69"
+          ],
+          "part": "Knee Armor (4)"
         },
         "20": {
           "images": [
             "thumb/Factory_Strider_Neck_Exposed_Front.png/320px-Factory_Strider_Neck_Exposed_Front.png?4f0324",
-            "thumb/Factory_Strider_Exposed_Neck_Side.png/320px-Factory_Strider_Exposed_Neck_Side.png?87767c"
+            "thumb/Factory_Strider_Exposed_Neck_Side.png/320px-Factory_Strider_Exposed_Neck_Side.png?87767c",
+            "thumb/Factory_Strider_Neck.png/320px-Factory_Strider_Neck.png?b4af25"
           ],
           "part": "Neck"
+        },
+        "21": {
+          "images": [
+            "thumb/Factory_Strider_Front_Armor_Front.png/320px-Factory_Strider_Front_Armor_Front.png?655241",
+            "thumb/Factory_Strider_Front_Armor_Side.png/320px-Factory_Strider_Front_Armor_Side.png?29bd04"
+          ],
+          "part": "Front Armor"
+        },
+        "22": {
+          "images": [
+            "thumb/Factory_Strider_Side_Armor.png/320px-Factory_Strider_Side_Armor.png?25cb78"
+          ],
+          "part": "Side Armor (2)"
+        },
+        "23": {
+          "images": [
+            "thumb/Factory_Strider_Side_Armor.png/320px-Factory_Strider_Side_Armor.png?25cb78"
+          ],
+          "part": "Side Armor (2)"
+        },
+        "24": {
+          "images": [
+            "thumb/Factory_Strider_Front_Top_Armor_Front.png/320px-Factory_Strider_Front_Top_Armor_Front.png?936e63",
+            "thumb/Factory_Strider_Front_Top_Armor_Side.png/320px-Factory_Strider_Front_Top_Armor_Side.png?eeab0f",
+            "thumb/Factory_Strider_Front_Top_Armor_Rear.png/320px-Factory_Strider_Front_Top_Armor_Rear.png?bdd0a5"
+          ],
+          "part": "Front Top Armor"
+        },
+        "25": {
+          "images": [
+            "thumb/Factory_Strider_Front_Engine_Weakspot_Front.png/320px-Factory_Strider_Front_Engine_Weakspot_Front.png?2c5154",
+            "thumb/Factory_Strider_Front_Engine_Weakspot_Rear.png/320px-Factory_Strider_Front_Engine_Weakspot_Rear.png?2519bd"
+          ],
+          "part": "Front Engine Weakspot"
+        },
+        "26": {
+          "images": [
+            "thumb/Factory_Strider_Rear_Engine_Armor_Side.png/320px-Factory_Strider_Rear_Engine_Armor_Side.png?8dcf7b",
+            "thumb/Factory_Strider_Rear_Engine_Armor_Rear.png/320px-Factory_Strider_Rear_Engine_Armor_Rear.png?895abf"
+          ],
+          "part": "Rear Engine Armor"
+        },
+        "27": {
+          "images": [
+            "thumb/Factory_Strider_Rear_Engine_Weakspot_Side.png/320px-Factory_Strider_Rear_Engine_Weakspot_Side.png?baaee9",
+            "thumb/Factory_Strider_Rear_Engine_Weakspot_Rear.png/320px-Factory_Strider_Rear_Engine_Weakspot_Rear.png?8e068f"
+          ],
+          "part": "Rear Engine Weakspot"
+        },
+        "28": {
+          "images": [
+            "thumb/Factory_Strider_Rear_Armor_Side.png/320px-Factory_Strider_Rear_Armor_Side.png?e258a7",
+            "thumb/Factory_Strider_Rear_Armor_Rear.png/320px-Factory_Strider_Rear_Armor_Rear.png?516e72"
+          ],
+          "part": "Rear Armor"
         },
         "29": {
           "images": [
@@ -1778,6 +1915,14 @@
             "thumb/Factory_Strider_Front_Circuits_Side.png/320px-Factory_Strider_Front_Circuits_Side.png?7ca4a0"
           ],
           "part": "Circuits Front (Broken Front Armor)"
+        },
+        "3": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
         },
         "30": {
           "images": [
@@ -1787,32 +1932,69 @@
         },
         "31": {
           "images": [
+            "thumb/Factory_Strider_Circuits_Side.png/320px-Factory_Strider_Circuits_Side.png?455918"
+          ],
+          "part": "Side Circuits (2) (Broken Side Armor)"
+        },
+        "32": {
+          "images": [
             "thumb/Factory_Strider_Rear_Circuits_Side.png/320px-Factory_Strider_Rear_Circuits_Side.png?ffea70",
             "thumb/Factory_Strider_Rear_Circuits_Rear.png/320px-Factory_Strider_Rear_Circuits_Rear.png?d3aeea"
           ],
           "part": "Rear Circuits (Broken Rear Armor)"
         },
-        "32": {
-          "images": [
-            "thumb/Factory_Strider_Circuits_Side.png/320px-Factory_Strider_Circuits_Side.png?455918"
-          ],
-          "part": "Side Circuits (2) (Broken Side Armor)"
-        },
         "4": {
           "images": [
+            "thumb/Factory_Strider_Leg_Assembly_Front.png/320px-Factory_Strider_Leg_Assembly_Front.png?1a85b9",
+            "thumb/Factory_Strider_Leg_Assembly_Side.png/320px-Factory_Strider_Leg_Assembly_Side.png?8faaa0",
+            "thumb/Factory_Strider_Leg_Assembly_Rear.png/320px-Factory_Strider_Leg_Assembly_Rear.png?43d11d",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Front.png/320px-Factory_Strider_Exposed_Leg_Assembly_Front.png?e2dfe4",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Side.png/320px-Factory_Strider_Exposed_Leg_Assembly_Side.png?dd6867",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Rear.png/320px-Factory_Strider_Exposed_Leg_Assembly_Rear.png?3e480f"
           ],
-          "part": "Leg Assembly (4) (Broken Leg Armor)"
+          "part": "Leg Assembly (4)"
+        },
+        "5": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
+        },
+        "6": {
+          "images": [
+            "thumb/Factory_Strider_Knee_Armor_Side.png/320px-Factory_Strider_Knee_Armor_Side.png?a509ff",
+            "thumb/Factory_Strider_Knee_Armor_Rear.png/320px-Factory_Strider_Knee_Armor_Rear.png?aded69"
+          ],
+          "part": "Knee Armor (4)"
+        },
+        "7": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
         },
         "8": {
           "images": [
+            "thumb/Factory_Strider_Leg_Assembly_Front.png/320px-Factory_Strider_Leg_Assembly_Front.png?1a85b9",
+            "thumb/Factory_Strider_Leg_Assembly_Side.png/320px-Factory_Strider_Leg_Assembly_Side.png?8faaa0",
+            "thumb/Factory_Strider_Leg_Assembly_Rear.png/320px-Factory_Strider_Leg_Assembly_Rear.png?43d11d",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Front.png/320px-Factory_Strider_Exposed_Leg_Assembly_Front.png?e2dfe4",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Side.png/320px-Factory_Strider_Exposed_Leg_Assembly_Side.png?dd6867",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Rear.png/320px-Factory_Strider_Exposed_Leg_Assembly_Rear.png?3e480f"
           ],
-          "part": "Leg Assembly (4) (Broken Leg Armor)"
+          "part": "Leg Assembly (4)"
+        },
+        "9": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
         }
       }
     },
@@ -1820,35 +2002,172 @@
       "page": "Factory Strider",
       "size": "Massive",
       "zones": {
+        "0": {
+          "images": [
+            "thumb/Factory_Strider_Main_Health.png/320px-Factory_Strider_Main_Health.png?f962dc"
+          ],
+          "part": "Main"
+        },
+        "1": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
+        },
+        "10": {
+          "images": [
+            "thumb/Factory_Strider_Knee_Armor_Side.png/320px-Factory_Strider_Knee_Armor_Side.png?a509ff",
+            "thumb/Factory_Strider_Knee_Armor_Rear.png/320px-Factory_Strider_Knee_Armor_Rear.png?aded69"
+          ],
+          "part": "Knee Armor (4)"
+        },
+        "11": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
+        },
         "12": {
           "images": [
+            "thumb/Factory_Strider_Leg_Assembly_Front.png/320px-Factory_Strider_Leg_Assembly_Front.png?1a85b9",
+            "thumb/Factory_Strider_Leg_Assembly_Side.png/320px-Factory_Strider_Leg_Assembly_Side.png?8faaa0",
+            "thumb/Factory_Strider_Leg_Assembly_Rear.png/320px-Factory_Strider_Leg_Assembly_Rear.png?43d11d",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Front.png/320px-Factory_Strider_Exposed_Leg_Assembly_Front.png?e2dfe4",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Side.png/320px-Factory_Strider_Exposed_Leg_Assembly_Side.png?dd6867",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Rear.png/320px-Factory_Strider_Exposed_Leg_Assembly_Rear.png?3e480f"
           ],
-          "part": "Leg Assembly (4) (Broken Leg Armor)"
+          "part": "Leg Assembly (4)"
+        },
+        "13": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
+        },
+        "14": {
+          "images": [
+            "thumb/Factory_Strider_Knee_Armor_Side.png/320px-Factory_Strider_Knee_Armor_Side.png?a509ff",
+            "thumb/Factory_Strider_Knee_Armor_Rear.png/320px-Factory_Strider_Knee_Armor_Rear.png?aded69"
+          ],
+          "part": "Knee Armor (4)"
+        },
+        "15": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
         },
         "16": {
           "images": [
+            "thumb/Factory_Strider_Leg_Assembly_Front.png/320px-Factory_Strider_Leg_Assembly_Front.png?1a85b9",
+            "thumb/Factory_Strider_Leg_Assembly_Side.png/320px-Factory_Strider_Leg_Assembly_Side.png?8faaa0",
+            "thumb/Factory_Strider_Leg_Assembly_Rear.png/320px-Factory_Strider_Leg_Assembly_Rear.png?43d11d",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Front.png/320px-Factory_Strider_Exposed_Leg_Assembly_Front.png?e2dfe4",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Side.png/320px-Factory_Strider_Exposed_Leg_Assembly_Side.png?dd6867",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Rear.png/320px-Factory_Strider_Exposed_Leg_Assembly_Rear.png?3e480f"
           ],
-          "part": "Leg Assembly (4) (Broken Leg Armor)"
+          "part": "Leg Assembly (4)"
+        },
+        "17": {
+          "images": [
+            "thumb/Factory_Strider_Head_Armor_Front.png/320px-Factory_Strider_Head_Armor_Front.png?ee819b",
+            "thumb/Factory_Strider_Head_Armor_Side.png/320px-Factory_Strider_Head_Armor_Side.png?fd3e39"
+          ],
+          "part": "Head Armor"
         },
         "18": {
           "images": [
+            "thumb/Factory_Strider_Head_Body_Front.png/320px-Factory_Strider_Head_Body_Front.png?aacfc8",
+            "thumb/Factory_Strider_Head_Body_Side.png/320px-Factory_Strider_Head_Body_Side.png?62883c",
             "thumb/Factory_Strider_Head_Body_Exposed_Front.png/320px-Factory_Strider_Head_Body_Exposed_Front.png?fac78f",
             "thumb/Factory_Strider_Head_Body_Exposed_Side.png/320px-Factory_Strider_Head_Body_Exposed_Side.png?f3ec99"
           ],
-          "part": "Head Body (Broken Head Armor)"
+          "part": "Head Body"
+        },
+        "19": {
+          "images": [
+            "thumb/Factory_Strider_Neck_Armor_Front.png/320px-Factory_Strider_Neck_Armor_Front.png?944791",
+            "thumb/Factory_Strider_Neck_Armor_Side.png/320px-Factory_Strider_Neck_Armor_Side.png?57832a"
+          ],
+          "part": "Neck Armor"
+        },
+        "2": {
+          "images": [
+            "thumb/Factory_Strider_Knee_Armor_Side.png/320px-Factory_Strider_Knee_Armor_Side.png?a509ff",
+            "thumb/Factory_Strider_Knee_Armor_Rear.png/320px-Factory_Strider_Knee_Armor_Rear.png?aded69"
+          ],
+          "part": "Knee Armor (4)"
         },
         "20": {
           "images": [
             "thumb/Factory_Strider_Neck_Exposed_Front.png/320px-Factory_Strider_Neck_Exposed_Front.png?4f0324",
-            "thumb/Factory_Strider_Exposed_Neck_Side.png/320px-Factory_Strider_Exposed_Neck_Side.png?87767c"
+            "thumb/Factory_Strider_Exposed_Neck_Side.png/320px-Factory_Strider_Exposed_Neck_Side.png?87767c",
+            "thumb/Factory_Strider_Neck.png/320px-Factory_Strider_Neck.png?b4af25"
           ],
           "part": "Neck"
+        },
+        "21": {
+          "images": [
+            "thumb/Factory_Strider_Front_Armor_Front.png/320px-Factory_Strider_Front_Armor_Front.png?655241",
+            "thumb/Factory_Strider_Front_Armor_Side.png/320px-Factory_Strider_Front_Armor_Side.png?29bd04"
+          ],
+          "part": "Front Armor"
+        },
+        "22": {
+          "images": [
+            "thumb/Factory_Strider_Side_Armor.png/320px-Factory_Strider_Side_Armor.png?25cb78"
+          ],
+          "part": "Side Armor (2)"
+        },
+        "23": {
+          "images": [
+            "thumb/Factory_Strider_Side_Armor.png/320px-Factory_Strider_Side_Armor.png?25cb78"
+          ],
+          "part": "Side Armor (2)"
+        },
+        "24": {
+          "images": [
+            "thumb/Factory_Strider_Front_Top_Armor_Front.png/320px-Factory_Strider_Front_Top_Armor_Front.png?936e63",
+            "thumb/Factory_Strider_Front_Top_Armor_Side.png/320px-Factory_Strider_Front_Top_Armor_Side.png?eeab0f",
+            "thumb/Factory_Strider_Front_Top_Armor_Rear.png/320px-Factory_Strider_Front_Top_Armor_Rear.png?bdd0a5"
+          ],
+          "part": "Front Top Armor"
+        },
+        "25": {
+          "images": [
+            "thumb/Factory_Strider_Front_Engine_Weakspot_Front.png/320px-Factory_Strider_Front_Engine_Weakspot_Front.png?2c5154",
+            "thumb/Factory_Strider_Front_Engine_Weakspot_Rear.png/320px-Factory_Strider_Front_Engine_Weakspot_Rear.png?2519bd"
+          ],
+          "part": "Front Engine Weakspot"
+        },
+        "26": {
+          "images": [
+            "thumb/Factory_Strider_Rear_Engine_Armor_Side.png/320px-Factory_Strider_Rear_Engine_Armor_Side.png?8dcf7b",
+            "thumb/Factory_Strider_Rear_Engine_Armor_Rear.png/320px-Factory_Strider_Rear_Engine_Armor_Rear.png?895abf"
+          ],
+          "part": "Rear Engine Armor"
+        },
+        "27": {
+          "images": [
+            "thumb/Factory_Strider_Rear_Engine_Weakspot_Side.png/320px-Factory_Strider_Rear_Engine_Weakspot_Side.png?baaee9",
+            "thumb/Factory_Strider_Rear_Engine_Weakspot_Rear.png/320px-Factory_Strider_Rear_Engine_Weakspot_Rear.png?8e068f"
+          ],
+          "part": "Rear Engine Weakspot"
+        },
+        "28": {
+          "images": [
+            "thumb/Factory_Strider_Rear_Armor_Side.png/320px-Factory_Strider_Rear_Armor_Side.png?e258a7",
+            "thumb/Factory_Strider_Rear_Armor_Rear.png/320px-Factory_Strider_Rear_Armor_Rear.png?516e72"
+          ],
+          "part": "Rear Armor"
         },
         "29": {
           "images": [
@@ -1856,6 +2175,14 @@
             "thumb/Factory_Strider_Front_Circuits_Side.png/320px-Factory_Strider_Front_Circuits_Side.png?7ca4a0"
           ],
           "part": "Circuits Front (Broken Front Armor)"
+        },
+        "3": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
         },
         "30": {
           "images": [
@@ -1865,32 +2192,69 @@
         },
         "31": {
           "images": [
+            "thumb/Factory_Strider_Circuits_Side.png/320px-Factory_Strider_Circuits_Side.png?455918"
+          ],
+          "part": "Side Circuits (2) (Broken Side Armor)"
+        },
+        "32": {
+          "images": [
             "thumb/Factory_Strider_Rear_Circuits_Side.png/320px-Factory_Strider_Rear_Circuits_Side.png?ffea70",
             "thumb/Factory_Strider_Rear_Circuits_Rear.png/320px-Factory_Strider_Rear_Circuits_Rear.png?d3aeea"
           ],
           "part": "Rear Circuits (Broken Rear Armor)"
         },
-        "32": {
-          "images": [
-            "thumb/Factory_Strider_Circuits_Side.png/320px-Factory_Strider_Circuits_Side.png?455918"
-          ],
-          "part": "Side Circuits (2) (Broken Side Armor)"
-        },
         "4": {
           "images": [
+            "thumb/Factory_Strider_Leg_Assembly_Front.png/320px-Factory_Strider_Leg_Assembly_Front.png?1a85b9",
+            "thumb/Factory_Strider_Leg_Assembly_Side.png/320px-Factory_Strider_Leg_Assembly_Side.png?8faaa0",
+            "thumb/Factory_Strider_Leg_Assembly_Rear.png/320px-Factory_Strider_Leg_Assembly_Rear.png?43d11d",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Front.png/320px-Factory_Strider_Exposed_Leg_Assembly_Front.png?e2dfe4",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Side.png/320px-Factory_Strider_Exposed_Leg_Assembly_Side.png?dd6867",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Rear.png/320px-Factory_Strider_Exposed_Leg_Assembly_Rear.png?3e480f"
           ],
-          "part": "Leg Assembly (4) (Broken Leg Armor)"
+          "part": "Leg Assembly (4)"
+        },
+        "5": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
+        },
+        "6": {
+          "images": [
+            "thumb/Factory_Strider_Knee_Armor_Side.png/320px-Factory_Strider_Knee_Armor_Side.png?a509ff",
+            "thumb/Factory_Strider_Knee_Armor_Rear.png/320px-Factory_Strider_Knee_Armor_Rear.png?aded69"
+          ],
+          "part": "Knee Armor (4)"
+        },
+        "7": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
         },
         "8": {
           "images": [
+            "thumb/Factory_Strider_Leg_Assembly_Front.png/320px-Factory_Strider_Leg_Assembly_Front.png?1a85b9",
+            "thumb/Factory_Strider_Leg_Assembly_Side.png/320px-Factory_Strider_Leg_Assembly_Side.png?8faaa0",
+            "thumb/Factory_Strider_Leg_Assembly_Rear.png/320px-Factory_Strider_Leg_Assembly_Rear.png?43d11d",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Front.png/320px-Factory_Strider_Exposed_Leg_Assembly_Front.png?e2dfe4",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Side.png/320px-Factory_Strider_Exposed_Leg_Assembly_Side.png?dd6867",
             "thumb/Factory_Strider_Exposed_Leg_Assembly_Rear.png/320px-Factory_Strider_Exposed_Leg_Assembly_Rear.png?3e480f"
           ],
-          "part": "Leg Assembly (4) (Broken Leg Armor)"
+          "part": "Leg Assembly (4)"
+        },
+        "9": {
+          "images": [
+            "thumb/Factory_Strider_Leg_Armor_Front.png/320px-Factory_Strider_Leg_Armor_Front.png?4f48be",
+            "thumb/Factory_Strider_Leg_Armor_Side.png/320px-Factory_Strider_Leg_Armor_Side.png?39fda0",
+            "thumb/Factory_Strider_Leg_Armor_Rear.png/320px-Factory_Strider_Leg_Armor_Rear.png?a086e3"
+          ],
+          "part": "Leg Armor (8)"
         }
       }
     },
@@ -5061,12 +5425,11 @@
         },
         "4": {
           "images": [
-            "thumb/Fleshmob_Stomach_Chunk_Front.png/320px-Fleshmob_Stomach_Chunk_Front.png?1676a7",
-            "thumb/Fleshmob_Lower_Back_Chunk.png/320px-Fleshmob_Lower_Back_Chunk.png?d90460",
-            "thumb/Fleshmob_Stomach_Chunks_Left.png/320px-Fleshmob_Stomach_Chunks_Left.png?58e74b",
-            "thumb/Fleshmob_Stomach_Chunks_Right.png/320px-Fleshmob_Stomach_Chunks_Right.png?c34d35"
+            "thumb/Fleshmob_Legs_Front.png/320px-Fleshmob_Legs_Front.png?2c2ab1",
+            "thumb/Fleshmob_Legs_Left.png/320px-Fleshmob_Legs_Left.png?772545",
+            "thumb/Fleshmob_Legs_Right.png/320px-Fleshmob_Legs_Right.png?2790b6"
           ],
-          "part": "Stomach Chunks (2)"
+          "part": "Legs (2)"
         },
         "5": {
           "images": [
@@ -5198,11 +5561,11 @@
         },
         "18": {
           "images": [
-            "thumb/Gatekeeper_Shoulders_Armor_Front.png/320px-Gatekeeper_Shoulders_Armor_Front.png?a312e6",
-            "thumb/Gatekeeper_Shoulders_Armor_Side.png/320px-Gatekeeper_Shoulders_Armor_Side.png?39ce1c",
-            "thumb/Gatekeeper_Shoulders_Armor_Rear.png/320px-Gatekeeper_Shoulders_Armor_Rear.png?33afcb"
+            "thumb/Gatekeeper_Arms_Armor_Front.png/320px-Gatekeeper_Arms_Armor_Front.png?82f97e",
+            "thumb/Gatekeeper_Arms_Armor_Side.png/320px-Gatekeeper_Arms_Armor_Side.png?245361",
+            "thumb/Gatekeeper_Arms_Armor_Rear.png/320px-Gatekeeper_Arms_Armor_Rear.png?3ea1d0"
           ],
-          "part": "Shoulder Armor (2)"
+          "part": "Arm Armor (2)"
         },
         "19": {
           "images": [
@@ -5243,11 +5606,11 @@
         },
         "23": {
           "images": [
-            "thumb/Gatekeeper_Arms_Armor_Front.png/320px-Gatekeeper_Arms_Armor_Front.png?82f97e",
-            "thumb/Gatekeeper_Arms_Armor_Side.png/320px-Gatekeeper_Arms_Armor_Side.png?245361",
-            "thumb/Gatekeeper_Arms_Armor_Rear.png/320px-Gatekeeper_Arms_Armor_Rear.png?3ea1d0"
+            "thumb/Gatekeeper_Shoulders_Armor_Front.png/320px-Gatekeeper_Shoulders_Armor_Front.png?a312e6",
+            "thumb/Gatekeeper_Shoulders_Armor_Side.png/320px-Gatekeeper_Shoulders_Armor_Side.png?39ce1c",
+            "thumb/Gatekeeper_Shoulders_Armor_Rear.png/320px-Gatekeeper_Shoulders_Armor_Rear.png?33afcb"
           ],
-          "part": "Arm Armor (2)"
+          "part": "Shoulder Armor (2)"
         },
         "24": {
           "images": [
@@ -5362,17 +5725,17 @@
         },
         "7": {
           "images": [
-            "thumb/Gatekeeper_Gun_Weakspots_Front.png/320px-Gatekeeper_Gun_Weakspots_Front.png?6e46ec",
-            "thumb/Gatekeeper_Gun_Weakspots_Side.png/320px-Gatekeeper_Gun_Weakspots_Side.png?c3a8b0"
+            "thumb/Gatekeeper_Internals_Side.png/320px-Gatekeeper_Internals_Side.png?4e8d7f",
+            "thumb/Gatekeeper_Internals_Rear.png/320px-Gatekeeper_Internals_Rear.png?ce86f2"
           ],
-          "part": "Gun Weakspots (2)"
+          "part": "Internals (2)"
         },
         "8": {
           "images": [
-            "thumb/Gatekeeper_Gun_Weakspots_Front.png/320px-Gatekeeper_Gun_Weakspots_Front.png?6e46ec",
-            "thumb/Gatekeeper_Gun_Weakspots_Side.png/320px-Gatekeeper_Gun_Weakspots_Side.png?c3a8b0"
+            "thumb/Gatekeeper_Internals_Side.png/320px-Gatekeeper_Internals_Side.png?4e8d7f",
+            "thumb/Gatekeeper_Internals_Rear.png/320px-Gatekeeper_Internals_Rear.png?ce86f2"
           ],
-          "part": "Gun Weakspots (2)"
+          "part": "Internals (2)"
         },
         "9": {
           "images": [
@@ -5435,13 +5798,28 @@
       "page": "Harvester",
       "size": "Large",
       "zones": {
+        "0": {
+          "images": [
+            "thumb/Harvester_Main_Health.png/320px-Harvester_Main_Health.png?2b5bc2",
+            "thumb/Harvester_Main_Side.png/320px-Harvester_Main_Side.png?5cf3aa"
+          ],
+          "part": "Main"
+        },
         "1": {
           "images": [
-            "thumb/Harvester_Damaged_Chassis_Front.png/320px-Harvester_Damaged_Chassis_Front.png?106ce6",
-            "thumb/Harvester_Damaged_Chassis_Side.png/320px-Harvester_Damaged_Chassis_Side.png?3c34ff",
-            "thumb/Harvester_Damaged_Chassis_Rear.png/320px-Harvester_Damaged_Chassis_Rear.png?74a005"
+            "thumb/Harvester_Chassis_Front.png/320px-Harvester_Chassis_Front.png?3115c2",
+            "thumb/Harvester_Chassis_Side.png/320px-Harvester_Chassis_Side.png?33ce9a",
+            "thumb/Harvester_Chassis_Rear.png/320px-Harvester_Chassis_Rear.png?b2c98e"
           ],
-          "part": "Damaged Chassis"
+          "part": "Chassis"
+        },
+        "10": {
+          "images": [
+            "thumb/Harvester_Carapace_Front.png/320px-Harvester_Carapace_Front.png?daaaf0",
+            "thumb/Harvester_Carapace_Side.png/320px-Harvester_Carapace_Side.png?9129d9",
+            "thumb/Harvester_Carapace_Rear.png/320px-Harvester_Carapace_Rear.png?97dc27"
+          ],
+          "part": "Carapace (2)"
         },
         "11": {
           "images": [
@@ -5450,6 +5828,14 @@
             "thumb/Harvester_Internals_Rear.png/320px-Harvester_Internals_Rear.png?b3abcd"
           ],
           "part": "Internals (2)"
+        },
+        "12": {
+          "images": [
+            "thumb/Harvester_Carapace_Front.png/320px-Harvester_Carapace_Front.png?daaaf0",
+            "thumb/Harvester_Carapace_Side.png/320px-Harvester_Carapace_Side.png?9129d9",
+            "thumb/Harvester_Carapace_Rear.png/320px-Harvester_Carapace_Rear.png?97dc27"
+          ],
+          "part": "Carapace (2)"
         },
         "13": {
           "images": [
@@ -5461,11 +5847,43 @@
         },
         "14": {
           "images": [
-            "thumb/Harvester_Right_and_Left_Leg_Internals_Front.png/320px-Harvester_Right_and_Left_Leg_Internals_Front.png?985b38",
-            "thumb/Harvester_Right_and_Left_Leg_Internals_Side.png/320px-Harvester_Right_and_Left_Leg_Internals_Side.png?b95267",
-            "thumb/Harvester_Right_and_Left_Leg_Internals_Rear.png/320px-Harvester_Right_and_Left_Leg_Internals_Rear.png?460684"
+            "thumb/Harvester_Left_Hip_Joint_Front.png/320px-Harvester_Left_Hip_Joint_Front.png?1e549b",
+            "thumb/Harvester_Left_Hip_Joint_Rear.png/320px-Harvester_Left_Hip_Joint_Rear.png?6eb1ef",
+            "thumb/Harvester_Left_Hip_Joint_Side.png/320px-Harvester_Left_Hip_Joint_Side.png?dd552c"
           ],
-          "part": "Right & Left Upper Leg Internals (3)"
+          "part": "Left Hip Joint"
+        },
+        "15": {
+          "images": [
+            "thumb/Harvester_Left_Upper_Thigh_Armor_Front.png/320px-Harvester_Left_Upper_Thigh_Armor_Front.png?259045",
+            "thumb/Harvester_Left_Upper_Thigh_Armor_Rear.png/320px-Harvester_Left_Upper_Thigh_Armor_Rear.png?687d56",
+            "thumb/Harvester_Left_Upper_Thigh_Armor_Side.png/320px-Harvester_Left_Upper_Thigh_Armor_Side.png?5b1754"
+          ],
+          "part": "Left Upper Thigh Armor"
+        },
+        "16": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "17": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Front.png/320px-Harvester_Right_and_Middle_Foot_Armor_Front.png?fc5373",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Rear.png/320px-Harvester_Right_and_Middle_Foot_Armor_Rear.png?b4b086",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Side.png/320px-Harvester_Right_and_Middle_Foot_Armor_Side.png?b0d499"
+          ],
+          "part": "Right & Middle Foot Armor (2)"
+        },
+        "18": {
+          "images": [
+            "thumb/Harvester_Left_Foot_Armor_Front.png/320px-Harvester_Left_Foot_Armor_Front.png?71d2cc",
+            "thumb/Harvester_Left_Foot_Armor_Rear.png/320px-Harvester_Left_Foot_Armor_Rear.png?3028d4",
+            "thumb/Harvester_Left_Foot_Armor_Side.png/320px-Harvester_Left_Foot_Armor_Side.png?b1418b"
+          ],
+          "part": "Left Foot Armor"
         },
         "19": {
           "images": [
@@ -5485,11 +5903,43 @@
         },
         "21": {
           "images": [
-            "thumb/Harvester_Lower_Leg_Internals_Front.png/320px-Harvester_Lower_Leg_Internals_Front.png?7d3edf",
-            "thumb/Harvester_Lower_Leg_Internals_Side.png/320px-Harvester_Lower_Leg_Internals_Side.png?74ccbd",
-            "thumb/Harvester_Lower_Leg_Internals_Rear.png/320px-Harvester_Lower_Leg_Internals_Rear.png?c16896"
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Front.png/320px-Harvester_Right_and_Middle_Hip_Joints_Front.png?d214a8",
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Rear.png/320px-Harvester_Right_and_Middle_Hip_Joints_Rear.png?a49df7",
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Side.png/320px-Harvester_Right_and_Middle_Hip_Joints_Side.png?7654a3"
           ],
-          "part": "Lower Leg Internals (3)"
+          "part": "Right & Middle Hip Joints (2)"
+        },
+        "22": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "23": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "24": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Front.png/320px-Harvester_Right_and_Middle_Foot_Armor_Front.png?fc5373",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Rear.png/320px-Harvester_Right_and_Middle_Foot_Armor_Rear.png?b4b086",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Side.png/320px-Harvester_Right_and_Middle_Foot_Armor_Side.png?b0d499"
+          ],
+          "part": "Right & Middle Foot Armor (2)"
+        },
+        "25": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Front.png/320px-Harvester_Right_and_Middle_Foot_Armor_Front.png?fc5373",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Rear.png/320px-Harvester_Right_and_Middle_Foot_Armor_Rear.png?b4b086",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Side.png/320px-Harvester_Right_and_Middle_Foot_Armor_Side.png?b0d499"
+          ],
+          "part": "Right & Middle Foot Armor (2)"
         },
         "26": {
           "images": [
@@ -5509,11 +5959,43 @@
         },
         "28": {
           "images": [
-            "thumb/Harvester_Lower_Leg_Internals_Front.png/320px-Harvester_Lower_Leg_Internals_Front.png?7d3edf",
-            "thumb/Harvester_Lower_Leg_Internals_Side.png/320px-Harvester_Lower_Leg_Internals_Side.png?74ccbd",
-            "thumb/Harvester_Lower_Leg_Internals_Rear.png/320px-Harvester_Lower_Leg_Internals_Rear.png?c16896"
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Front.png/320px-Harvester_Right_and_Middle_Hip_Joints_Front.png?d214a8",
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Rear.png/320px-Harvester_Right_and_Middle_Hip_Joints_Rear.png?a49df7",
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Side.png/320px-Harvester_Right_and_Middle_Hip_Joints_Side.png?7654a3"
           ],
-          "part": "Lower Leg Internals (3)"
+          "part": "Right & Middle Hip Joints (2)"
+        },
+        "29": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "30": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "31": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Front.png/320px-Harvester_Right_and_Middle_Foot_Armor_Front.png?fc5373",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Rear.png/320px-Harvester_Right_and_Middle_Foot_Armor_Rear.png?b4b086",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Side.png/320px-Harvester_Right_and_Middle_Foot_Armor_Side.png?b0d499"
+          ],
+          "part": "Right & Middle Foot Armor (2)"
+        },
+        "32": {
+          "images": [
+            "thumb/Harvester_Lower_Thigh_Armor_Front.png/320px-Harvester_Lower_Thigh_Armor_Front.png?4d0411",
+            "thumb/Harvester_Lower_Thigh_Armor_Side.png/320px-Harvester_Lower_Thigh_Armor_Side.png?5a46f3",
+            "thumb/Harvester_Lower_Thigh_Armor_Rear.png/320px-Harvester_Lower_Thigh_Armor_Rear.png?78a62e"
+          ],
+          "part": "Lower Thigh Armor (3)"
         },
         "33": {
           "images": [
@@ -5525,11 +6007,53 @@
         },
         "34": {
           "images": [
-            "thumb/Harvester_Lower_Leg_Internals_Front.png/320px-Harvester_Lower_Leg_Internals_Front.png?7d3edf",
-            "thumb/Harvester_Lower_Leg_Internals_Side.png/320px-Harvester_Lower_Leg_Internals_Side.png?74ccbd",
-            "thumb/Harvester_Lower_Leg_Internals_Rear.png/320px-Harvester_Lower_Leg_Internals_Rear.png?c16896"
+            "thumb/Harvester_Middle_Upper_Leg_Internals_Front.png/320px-Harvester_Middle_Upper_Leg_Internals_Front.png?9bccf6",
+            "thumb/Harvester_Middle_Upper_Leg_Internals_Side.png/320px-Harvester_Middle_Upper_Leg_Internals_Side.png?579410",
+            "thumb/Harvester_Middle_Upper_Leg_Internals_Rear.png/320px-Harvester_Middle_Upper_Leg_Internals_Rear.png?d369fd"
           ],
-          "part": "Lower Leg Internals (3)"
+          "part": "Middle Upper Leg Internals"
+        },
+        "4": {
+          "images": [
+            "thumb/Harvester_Eye.png/320px-Harvester_Eye.png?8fdcc3"
+          ],
+          "part": "Eye"
+        },
+        "5": {
+          "images": [
+            "thumb/Harvester_Shield_Generators_Front.png/320px-Harvester_Shield_Generators_Front.png?b242bd",
+            "thumb/Harvester_Shield_Generators_Side.png/320px-Harvester_Shield_Generators_Side.png?a083a6",
+            "thumb/Harvester_Shield_Generators_Rear.png/320px-Harvester_Shield_Generators_Rear.png?9b87e6"
+          ],
+          "part": "Shield Generators (3)"
+        },
+        "6": {
+          "images": [
+            "thumb/Harvester_Shield_Generators_Front.png/320px-Harvester_Shield_Generators_Front.png?b242bd",
+            "thumb/Harvester_Shield_Generators_Side.png/320px-Harvester_Shield_Generators_Side.png?a083a6",
+            "thumb/Harvester_Shield_Generators_Rear.png/320px-Harvester_Shield_Generators_Rear.png?9b87e6"
+          ],
+          "part": "Shield Generators (3)"
+        },
+        "7": {
+          "images": [
+            "thumb/Harvester_Shield_Generators_Front.png/320px-Harvester_Shield_Generators_Front.png?b242bd",
+            "thumb/Harvester_Shield_Generators_Side.png/320px-Harvester_Shield_Generators_Side.png?a083a6",
+            "thumb/Harvester_Shield_Generators_Rear.png/320px-Harvester_Shield_Generators_Rear.png?9b87e6"
+          ],
+          "part": "Shield Generators (3)"
+        },
+        "8": {
+          "images": [
+            "thumb/Harvester_Carapace_Weakspots.png/320px-Harvester_Carapace_Weakspots.png?4ed57a"
+          ],
+          "part": "Carapace Weakspots (2)"
+        },
+        "9": {
+          "images": [
+            "thumb/Harvester_Carapace_Weakspots.png/320px-Harvester_Carapace_Weakspots.png?4ed57a"
+          ],
+          "part": "Carapace Weakspots (2)"
         }
       }
     },
@@ -5537,13 +6061,28 @@
       "page": "Harvester",
       "size": "Large",
       "zones": {
+        "0": {
+          "images": [
+            "thumb/Harvester_Main_Health.png/320px-Harvester_Main_Health.png?2b5bc2",
+            "thumb/Harvester_Main_Side.png/320px-Harvester_Main_Side.png?5cf3aa"
+          ],
+          "part": "Main"
+        },
         "1": {
           "images": [
-            "thumb/Harvester_Damaged_Chassis_Front.png/320px-Harvester_Damaged_Chassis_Front.png?106ce6",
-            "thumb/Harvester_Damaged_Chassis_Side.png/320px-Harvester_Damaged_Chassis_Side.png?3c34ff",
-            "thumb/Harvester_Damaged_Chassis_Rear.png/320px-Harvester_Damaged_Chassis_Rear.png?74a005"
+            "thumb/Harvester_Chassis_Front.png/320px-Harvester_Chassis_Front.png?3115c2",
+            "thumb/Harvester_Chassis_Side.png/320px-Harvester_Chassis_Side.png?33ce9a",
+            "thumb/Harvester_Chassis_Rear.png/320px-Harvester_Chassis_Rear.png?b2c98e"
           ],
-          "part": "Damaged Chassis"
+          "part": "Chassis"
+        },
+        "10": {
+          "images": [
+            "thumb/Harvester_Carapace_Front.png/320px-Harvester_Carapace_Front.png?daaaf0",
+            "thumb/Harvester_Carapace_Side.png/320px-Harvester_Carapace_Side.png?9129d9",
+            "thumb/Harvester_Carapace_Rear.png/320px-Harvester_Carapace_Rear.png?97dc27"
+          ],
+          "part": "Carapace (2)"
         },
         "11": {
           "images": [
@@ -5552,6 +6091,14 @@
             "thumb/Harvester_Internals_Rear.png/320px-Harvester_Internals_Rear.png?b3abcd"
           ],
           "part": "Internals (2)"
+        },
+        "12": {
+          "images": [
+            "thumb/Harvester_Carapace_Front.png/320px-Harvester_Carapace_Front.png?daaaf0",
+            "thumb/Harvester_Carapace_Side.png/320px-Harvester_Carapace_Side.png?9129d9",
+            "thumb/Harvester_Carapace_Rear.png/320px-Harvester_Carapace_Rear.png?97dc27"
+          ],
+          "part": "Carapace (2)"
         },
         "13": {
           "images": [
@@ -5563,11 +6110,43 @@
         },
         "14": {
           "images": [
-            "thumb/Harvester_Right_and_Left_Leg_Internals_Front.png/320px-Harvester_Right_and_Left_Leg_Internals_Front.png?985b38",
-            "thumb/Harvester_Right_and_Left_Leg_Internals_Side.png/320px-Harvester_Right_and_Left_Leg_Internals_Side.png?b95267",
-            "thumb/Harvester_Right_and_Left_Leg_Internals_Rear.png/320px-Harvester_Right_and_Left_Leg_Internals_Rear.png?460684"
+            "thumb/Harvester_Left_Hip_Joint_Front.png/320px-Harvester_Left_Hip_Joint_Front.png?1e549b",
+            "thumb/Harvester_Left_Hip_Joint_Rear.png/320px-Harvester_Left_Hip_Joint_Rear.png?6eb1ef",
+            "thumb/Harvester_Left_Hip_Joint_Side.png/320px-Harvester_Left_Hip_Joint_Side.png?dd552c"
           ],
-          "part": "Right & Left Upper Leg Internals (3)"
+          "part": "Left Hip Joint"
+        },
+        "15": {
+          "images": [
+            "thumb/Harvester_Left_Upper_Thigh_Armor_Front.png/320px-Harvester_Left_Upper_Thigh_Armor_Front.png?259045",
+            "thumb/Harvester_Left_Upper_Thigh_Armor_Rear.png/320px-Harvester_Left_Upper_Thigh_Armor_Rear.png?687d56",
+            "thumb/Harvester_Left_Upper_Thigh_Armor_Side.png/320px-Harvester_Left_Upper_Thigh_Armor_Side.png?5b1754"
+          ],
+          "part": "Left Upper Thigh Armor"
+        },
+        "16": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "17": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Front.png/320px-Harvester_Right_and_Middle_Foot_Armor_Front.png?fc5373",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Rear.png/320px-Harvester_Right_and_Middle_Foot_Armor_Rear.png?b4b086",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Side.png/320px-Harvester_Right_and_Middle_Foot_Armor_Side.png?b0d499"
+          ],
+          "part": "Right & Middle Foot Armor (2)"
+        },
+        "18": {
+          "images": [
+            "thumb/Harvester_Left_Foot_Armor_Front.png/320px-Harvester_Left_Foot_Armor_Front.png?71d2cc",
+            "thumb/Harvester_Left_Foot_Armor_Rear.png/320px-Harvester_Left_Foot_Armor_Rear.png?3028d4",
+            "thumb/Harvester_Left_Foot_Armor_Side.png/320px-Harvester_Left_Foot_Armor_Side.png?b1418b"
+          ],
+          "part": "Left Foot Armor"
         },
         "19": {
           "images": [
@@ -5587,11 +6166,43 @@
         },
         "21": {
           "images": [
-            "thumb/Harvester_Lower_Leg_Internals_Front.png/320px-Harvester_Lower_Leg_Internals_Front.png?7d3edf",
-            "thumb/Harvester_Lower_Leg_Internals_Side.png/320px-Harvester_Lower_Leg_Internals_Side.png?74ccbd",
-            "thumb/Harvester_Lower_Leg_Internals_Rear.png/320px-Harvester_Lower_Leg_Internals_Rear.png?c16896"
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Front.png/320px-Harvester_Right_and_Middle_Hip_Joints_Front.png?d214a8",
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Rear.png/320px-Harvester_Right_and_Middle_Hip_Joints_Rear.png?a49df7",
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Side.png/320px-Harvester_Right_and_Middle_Hip_Joints_Side.png?7654a3"
           ],
-          "part": "Lower Leg Internals (3)"
+          "part": "Right & Middle Hip Joints (2)"
+        },
+        "22": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "23": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "24": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Front.png/320px-Harvester_Right_and_Middle_Foot_Armor_Front.png?fc5373",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Rear.png/320px-Harvester_Right_and_Middle_Foot_Armor_Rear.png?b4b086",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Side.png/320px-Harvester_Right_and_Middle_Foot_Armor_Side.png?b0d499"
+          ],
+          "part": "Right & Middle Foot Armor (2)"
+        },
+        "25": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Front.png/320px-Harvester_Right_and_Middle_Foot_Armor_Front.png?fc5373",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Rear.png/320px-Harvester_Right_and_Middle_Foot_Armor_Rear.png?b4b086",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Side.png/320px-Harvester_Right_and_Middle_Foot_Armor_Side.png?b0d499"
+          ],
+          "part": "Right & Middle Foot Armor (2)"
         },
         "26": {
           "images": [
@@ -5611,11 +6222,43 @@
         },
         "28": {
           "images": [
-            "thumb/Harvester_Lower_Leg_Internals_Front.png/320px-Harvester_Lower_Leg_Internals_Front.png?7d3edf",
-            "thumb/Harvester_Lower_Leg_Internals_Side.png/320px-Harvester_Lower_Leg_Internals_Side.png?74ccbd",
-            "thumb/Harvester_Lower_Leg_Internals_Rear.png/320px-Harvester_Lower_Leg_Internals_Rear.png?c16896"
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Front.png/320px-Harvester_Right_and_Middle_Hip_Joints_Front.png?d214a8",
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Rear.png/320px-Harvester_Right_and_Middle_Hip_Joints_Rear.png?a49df7",
+            "thumb/Harvester_Right_and_Middle_Hip_Joints_Side.png/320px-Harvester_Right_and_Middle_Hip_Joints_Side.png?7654a3"
           ],
-          "part": "Lower Leg Internals (3)"
+          "part": "Right & Middle Hip Joints (2)"
+        },
+        "29": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "30": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Front.png?f32ed7",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Rear.png?32e6e6",
+            "thumb/Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png/320px-Harvester_Right_and_Middle_Upper_Thigh_Armor_Side.png?9d507a"
+          ],
+          "part": "Right & Middle Upper Thigh Armor (2)"
+        },
+        "31": {
+          "images": [
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Front.png/320px-Harvester_Right_and_Middle_Foot_Armor_Front.png?fc5373",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Rear.png/320px-Harvester_Right_and_Middle_Foot_Armor_Rear.png?b4b086",
+            "thumb/Harvester_Right_and_Middle_Foot_Armor_Side.png/320px-Harvester_Right_and_Middle_Foot_Armor_Side.png?b0d499"
+          ],
+          "part": "Right & Middle Foot Armor (2)"
+        },
+        "32": {
+          "images": [
+            "thumb/Harvester_Lower_Thigh_Armor_Front.png/320px-Harvester_Lower_Thigh_Armor_Front.png?4d0411",
+            "thumb/Harvester_Lower_Thigh_Armor_Side.png/320px-Harvester_Lower_Thigh_Armor_Side.png?5a46f3",
+            "thumb/Harvester_Lower_Thigh_Armor_Rear.png/320px-Harvester_Lower_Thigh_Armor_Rear.png?78a62e"
+          ],
+          "part": "Lower Thigh Armor (3)"
         },
         "33": {
           "images": [
@@ -5627,11 +6270,53 @@
         },
         "34": {
           "images": [
-            "thumb/Harvester_Lower_Leg_Internals_Front.png/320px-Harvester_Lower_Leg_Internals_Front.png?7d3edf",
-            "thumb/Harvester_Lower_Leg_Internals_Side.png/320px-Harvester_Lower_Leg_Internals_Side.png?74ccbd",
-            "thumb/Harvester_Lower_Leg_Internals_Rear.png/320px-Harvester_Lower_Leg_Internals_Rear.png?c16896"
+            "thumb/Harvester_Middle_Upper_Leg_Internals_Front.png/320px-Harvester_Middle_Upper_Leg_Internals_Front.png?9bccf6",
+            "thumb/Harvester_Middle_Upper_Leg_Internals_Side.png/320px-Harvester_Middle_Upper_Leg_Internals_Side.png?579410",
+            "thumb/Harvester_Middle_Upper_Leg_Internals_Rear.png/320px-Harvester_Middle_Upper_Leg_Internals_Rear.png?d369fd"
           ],
-          "part": "Lower Leg Internals (3)"
+          "part": "Middle Upper Leg Internals"
+        },
+        "4": {
+          "images": [
+            "thumb/Harvester_Eye.png/320px-Harvester_Eye.png?8fdcc3"
+          ],
+          "part": "Eye"
+        },
+        "5": {
+          "images": [
+            "thumb/Harvester_Shield_Generators_Front.png/320px-Harvester_Shield_Generators_Front.png?b242bd",
+            "thumb/Harvester_Shield_Generators_Side.png/320px-Harvester_Shield_Generators_Side.png?a083a6",
+            "thumb/Harvester_Shield_Generators_Rear.png/320px-Harvester_Shield_Generators_Rear.png?9b87e6"
+          ],
+          "part": "Shield Generators (3)"
+        },
+        "6": {
+          "images": [
+            "thumb/Harvester_Shield_Generators_Front.png/320px-Harvester_Shield_Generators_Front.png?b242bd",
+            "thumb/Harvester_Shield_Generators_Side.png/320px-Harvester_Shield_Generators_Side.png?a083a6",
+            "thumb/Harvester_Shield_Generators_Rear.png/320px-Harvester_Shield_Generators_Rear.png?9b87e6"
+          ],
+          "part": "Shield Generators (3)"
+        },
+        "7": {
+          "images": [
+            "thumb/Harvester_Shield_Generators_Front.png/320px-Harvester_Shield_Generators_Front.png?b242bd",
+            "thumb/Harvester_Shield_Generators_Side.png/320px-Harvester_Shield_Generators_Side.png?a083a6",
+            "thumb/Harvester_Shield_Generators_Rear.png/320px-Harvester_Shield_Generators_Rear.png?9b87e6"
+          ],
+          "part": "Shield Generators (3)"
+        },
+        "8": {
+          "images": [
+            "thumb/Harvester_Carapace_Weakspots.png/320px-Harvester_Carapace_Weakspots.png?4ed57a"
+          ],
+          "part": "Carapace Weakspots (2)"
+        },
+        "9": {
+          "images": [
+            "thumb/Harvester_Carapace_Weakspots.png/320px-Harvester_Carapace_Weakspots.png?4ed57a"
+          ],
+          "part": "Carapace Weakspots (2)"
         }
       }
     },
@@ -5657,33 +6342,109 @@
       "page": "Leviathan",
       "size": "Massive",
       "zones": {
+        "0": {
+          "images": [
+            "thumb/Leviathan_Main.png/320px-Leviathan_Main.png?2773d3"
+          ],
+          "part": "Main"
+        },
+        "1": {
+          "images": [
+            "thumb/Leviathan_Front_Vertebrae_Top_View.png/320px-Leviathan_Front_Vertebrae_Top_View.png?39ba83",
+            "thumb/Leviathan_Front_Vertebrae_Side_View.png/320px-Leviathan_Front_Vertebrae_Side_View.png?12f86b"
+          ],
+          "part": "Front Vertebra"
+        },
+        "10": {
+          "images": [
+            "thumb/Leviathan_Rear_Vertebrae_Side_View.png/320px-Leviathan_Rear_Vertebrae_Side_View.png?823123",
+            "thumb/Leviathan_Rear_Vertebrae_Bottom_View.png/320px-Leviathan_Rear_Vertebrae_Bottom_View.png?20c254"
+          ],
+          "part": "Rear Vertebra"
+        },
+        "11": {
+          "images": [
+            "thumb/Leviathan_Rear_Fins_Side_View.png/320px-Leviathan_Rear_Fins_Side_View.png?2eb2eb",
+            "thumb/Leviathan_Rear_Fins_Bottom_View.png/320px-Leviathan_Rear_Fins_Bottom_View.png?a830c8"
+          ],
+          "part": "Rear Fins (2)"
+        },
+        "12": {
+          "images": [
+            "thumb/Leviathan_Rear_Fins_Side_View.png/320px-Leviathan_Rear_Fins_Side_View.png?2eb2eb",
+            "thumb/Leviathan_Rear_Fins_Bottom_View.png/320px-Leviathan_Rear_Fins_Bottom_View.png?a830c8"
+          ],
+          "part": "Rear Fins (2)"
+        },
+        "13": {
+          "images": [
+            "thumb/Leviathan_Tail_Side_View.png/320px-Leviathan_Tail_Side_View.png?ae25ed",
+            "thumb/Leviathan_Tail_Bottom_View.png/320px-Leviathan_Tail_Bottom_View.png?bf1612"
+          ],
+          "part": "Tail"
+        },
+        "14": {
+          "images": [
+            "thumb/Leviathan_Warp_Disc_Side_View.png/320px-Leviathan_Warp_Disc_Side_View.png?ca0554",
+            "thumb/Leviathan_Warp_Disc_Bottom_View.png/320px-Leviathan_Warp_Disc_Bottom_View.png?b446de"
+          ],
+          "part": "Warp Disc"
+        },
         "2": {
           "images": [
-            "thumb/Leviathan_Damaged_Rear-Middle_Vertebra_Side.png/320px-Leviathan_Damaged_Rear-Middle_Vertebra_Side.png?9eebcc",
-            "thumb/Leviathan_Damaged_Rear-Middle_Vertebra_Bottom.png/320px-Leviathan_Damaged_Rear-Middle_Vertebra_Bottom.png?7d405f"
+            "thumb/Leviathan_Front_Fins_Side_View.png/320px-Leviathan_Front_Fins_Side_View.png?c67e44",
+            "thumb/Leviathan_Front_Fins_Bottom_View.png/320px-Leviathan_Front_Fins_Bottom_View.png?a1b940"
           ],
-          "part": "Damaged Rearward- Middle Vertebra"
+          "part": "Front Fins (2)"
         },
         "3": {
           "images": [
-            "thumb/Leviathan_Damaged_Rear-Middle_Vertebra_Side.png/320px-Leviathan_Damaged_Rear-Middle_Vertebra_Side.png?9eebcc",
-            "thumb/Leviathan_Damaged_Rear-Middle_Vertebra_Bottom.png/320px-Leviathan_Damaged_Rear-Middle_Vertebra_Bottom.png?7d405f"
+            "thumb/Leviathan_Front_Fins_Side_View.png/320px-Leviathan_Front_Fins_Side_View.png?c67e44",
+            "thumb/Leviathan_Front_Fins_Bottom_View.png/320px-Leviathan_Front_Fins_Bottom_View.png?a1b940"
           ],
-          "part": "Damaged Rearward- Middle Vertebra"
+          "part": "Front Fins (2)"
         },
         "4": {
           "images": [
-            "thumb/Leviathan_Damaged_Rear-Middle_Vertebra_Side.png/320px-Leviathan_Damaged_Rear-Middle_Vertebra_Side.png?9eebcc",
-            "thumb/Leviathan_Damaged_Rear-Middle_Vertebra_Bottom.png/320px-Leviathan_Damaged_Rear-Middle_Vertebra_Bottom.png?7d405f"
+            "thumb/Leviathan_Front_Fins_Side_View.png/320px-Leviathan_Front_Fins_Side_View.png?c67e44",
+            "thumb/Leviathan_Front_Fins_Bottom_View.png/320px-Leviathan_Front_Fins_Bottom_View.png?a1b940"
           ],
-          "part": "Damaged Rearward- Middle Vertebra"
+          "part": "Front Fins (2)"
+        },
+        "5": {
+          "images": [
+            "thumb/Leviathan_Rear_Vertebrae_Side_View.png/320px-Leviathan_Rear_Vertebrae_Side_View.png?823123",
+            "thumb/Leviathan_Rear_Vertebrae_Bottom_View.png/320px-Leviathan_Rear_Vertebrae_Bottom_View.png?20c254"
+          ],
+          "part": "Rear Vertebra"
+        },
+        "6": {
+          "images": [
+            "thumb/Leviathan_Rear_Vertebrae_Side_View.png/320px-Leviathan_Rear_Vertebrae_Side_View.png?823123",
+            "thumb/Leviathan_Rear_Vertebrae_Bottom_View.png/320px-Leviathan_Rear_Vertebrae_Bottom_View.png?20c254"
+          ],
+          "part": "Rear Vertebra"
         },
         "7": {
           "images": [
-            "thumb/Leviathan_Damaged_Rear-Middle_Vertebra_Side.png/320px-Leviathan_Damaged_Rear-Middle_Vertebra_Side.png?9eebcc",
-            "thumb/Leviathan_Damaged_Rear-Middle_Vertebra_Bottom.png/320px-Leviathan_Damaged_Rear-Middle_Vertebra_Bottom.png?7d405f"
+            "thumb/Leviathan_Front_Fins_Side_View.png/320px-Leviathan_Front_Fins_Side_View.png?c67e44",
+            "thumb/Leviathan_Front_Fins_Bottom_View.png/320px-Leviathan_Front_Fins_Bottom_View.png?a1b940"
           ],
-          "part": "Damaged Rearward- Middle Vertebra"
+          "part": "Front Fins (2)"
+        },
+        "8": {
+          "images": [
+            "thumb/Leviathan_Tail_Side_View.png/320px-Leviathan_Tail_Side_View.png?ae25ed",
+            "thumb/Leviathan_Tail_Bottom_View.png/320px-Leviathan_Tail_Bottom_View.png?bf1612"
+          ],
+          "part": "Tail"
+        },
+        "9": {
+          "images": [
+            "thumb/Leviathan_Tail_Side_View.png/320px-Leviathan_Tail_Side_View.png?ae25ed",
+            "thumb/Leviathan_Tail_Bottom_View.png/320px-Leviathan_Tail_Bottom_View.png?bf1612"
+          ],
+          "part": "Tail"
         }
       }
     },
@@ -5818,9 +6579,6 @@
           "part": "Crotch Armor"
         },
         "27": {
-          "images": [
-            "thumb/Anatomy_Placeholder.png/320px-Anatomy_Placeholder.png?ad617f"
-          ],
           "part": "Shield"
         },
         "3": {
@@ -5947,9 +6705,6 @@
           "part": "Crotch Armor"
         },
         "27": {
-          "images": [
-            "thumb/Anatomy_Placeholder.png/320px-Anatomy_Placeholder.png?ad617f"
-          ],
           "part": "Shield"
         },
         "3": {
@@ -6184,11 +6939,11 @@
         },
         "24": {
           "images": [
-            "thumb/Veracitor_Lower_Legs_Front.png/320px-Veracitor_Lower_Legs_Front.png?a7a3b9",
-            "thumb/Veracitor_Lower_Legs_Side.png/320px-Veracitor_Lower_Legs_Side.png?535a9e",
-            "thumb/Veracitor_Lower_Legs_Rear.png/320px-Veracitor_Lower_Legs_Rear.png?da5177"
+            "thumb/Veracitor_Rear_Leg_Front.png/320px-Veracitor_Rear_Leg_Front.png?bf7fad",
+            "thumb/Veracitor_Rear_Leg_Side.png/320px-Veracitor_Rear_Leg_Side.png?24ac4f",
+            "thumb/Veracitor_Rear_Leg_Rear.png/320px-Veracitor_Rear_Leg_Rear.png?877e97"
           ],
-          "part": "Lower Legs (2)"
+          "part": "Rear Leg"
         },
         "25": {
           "images": [
@@ -6331,7 +7086,10 @@
         "0": {
           "images": [
             "thumb/Medium_Voteless_Main_Front.png/320px-Medium_Voteless_Main_Front.png?42f8f0",
-            "thumb/Medium_Voteless_Main_Side.png/320px-Medium_Voteless_Main_Side.png?f53c92"
+            "thumb/Medium_Voteless_Main_Side.png/320px-Medium_Voteless_Main_Side.png?f53c92",
+            "thumb/Light_Voteless_Main_Front.png/320px-Light_Voteless_Main_Front.png?ded6b7",
+            "thumb/Light_Voteless_Main_Side.png/320px-Light_Voteless_Main_Side.png?b7ee73",
+            "thumb/Heavy_Voteless_Main_Front.png/320px-Heavy_Voteless_Main_Front.png?e35ee3"
           ],
           "part": "Main"
         },
@@ -6352,7 +7110,9 @@
         "3": {
           "images": [
             "thumb/Medium_Voteless_Forearms_Front.png/320px-Medium_Voteless_Forearms_Front.png?c21530",
-            "thumb/Medium_Voteless_Forearms_Side.png/320px-Medium_Voteless_Forearms_Side.png?92ece5"
+            "thumb/Medium_Voteless_Forearms_Side.png/320px-Medium_Voteless_Forearms_Side.png?92ece5",
+            "thumb/Light_Voteless_Forearms_Front.png/320px-Light_Voteless_Forearms_Front.png?191e77",
+            "thumb/Light_Voteless_Forearms_Side.png/320px-Light_Voteless_Forearms_Side.png?a539b7"
           ],
           "part": "Forearms (2)"
         },
@@ -6366,21 +7126,31 @@
         "5": {
           "images": [
             "thumb/Medium_Voteless_Forearms_Front.png/320px-Medium_Voteless_Forearms_Front.png?c21530",
-            "thumb/Medium_Voteless_Forearms_Side.png/320px-Medium_Voteless_Forearms_Side.png?92ece5"
+            "thumb/Medium_Voteless_Forearms_Side.png/320px-Medium_Voteless_Forearms_Side.png?92ece5",
+            "thumb/Light_Voteless_Forearms_Front.png/320px-Light_Voteless_Forearms_Front.png?191e77",
+            "thumb/Light_Voteless_Forearms_Side.png/320px-Light_Voteless_Forearms_Side.png?a539b7"
           ],
           "part": "Forearms (2)"
         },
         "6": {
           "images": [
             "thumb/Medium_Voteless_Legs_Front.png/320px-Medium_Voteless_Legs_Front.png?958583",
-            "thumb/Medium_Voteless_Legs_Side.png/320px-Medium_Voteless_Legs_Side.png?fbeb86"
+            "thumb/Medium_Voteless_Legs_Side.png/320px-Medium_Voteless_Legs_Side.png?fbeb86",
+            "thumb/Light_Voteless_Legs_Front.png/320px-Light_Voteless_Legs_Front.png?24c01f",
+            "thumb/Light_Voteless_Legs_Side.png/320px-Light_Voteless_Legs_Side.png?dc2e17",
+            "thumb/Heavy_Voteless_Legs_Front.png/320px-Heavy_Voteless_Legs_Front.png?d59adc",
+            "thumb/Heavy_Voteless_Legs_Side.png/320px-Heavy_Voteless_Legs_Side.png?d27b9a"
           ],
           "part": "Legs"
         },
         "7": {
           "images": [
             "thumb/Medium_Voteless_Legs_Front.png/320px-Medium_Voteless_Legs_Front.png?958583",
-            "thumb/Medium_Voteless_Legs_Side.png/320px-Medium_Voteless_Legs_Side.png?fbeb86"
+            "thumb/Medium_Voteless_Legs_Side.png/320px-Medium_Voteless_Legs_Side.png?fbeb86",
+            "thumb/Light_Voteless_Legs_Front.png/320px-Light_Voteless_Legs_Front.png?24c01f",
+            "thumb/Light_Voteless_Legs_Side.png/320px-Light_Voteless_Legs_Side.png?dc2e17",
+            "thumb/Heavy_Voteless_Legs_Front.png/320px-Heavy_Voteless_Legs_Front.png?d59adc",
+            "thumb/Heavy_Voteless_Legs_Side.png/320px-Heavy_Voteless_Legs_Side.png?d27b9a"
           ],
           "part": "Legs"
         }
@@ -8194,259 +8964,300 @@
         "1": {
           "images": [
             "thumb/Hive_Lord_Jaws_Top.png/320px-Hive_Lord_Jaws_Top.png?dd23f8",
-            "thumb/Hive_Lord_Jaws_Side.png/320px-Hive_Lord_Jaws_Side.png?7bcc89"
+            "thumb/Hive_Lord_Jaws_Side.png/320px-Hive_Lord_Jaws_Side.png?7bcc89",
+            "thumb/Hive_Lord_Head_Face.png/320px-Hive_Lord_Head_Face.png?a9d49f",
+            "thumb/Hive_Lord_Head_Bottom.png/320px-Hive_Lord_Head_Bottom.png?d64b90"
           ],
           "part": "Jaws"
         },
         "10": {
           "images": [
             "thumb/Hive_Lord_Dorsal_Plate_Top.png/320px-Hive_Lord_Dorsal_Plate_Top.png?562e47",
-            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31"
+            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31",
+            "thumb/Hive_Lord_Dorsal_Plate_Bottom.png/320px-Hive_Lord_Dorsal_Plate_Bottom.png?fdd40c"
           ],
           "part": "Dorsal Plate Armor (6)"
         },
         "11": {
           "images": [
-            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5"
+            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5",
+            "thumb/Hive_Lord_Sterna_Plates_Bottom.png/320px-Hive_Lord_Sterna_Plates_Bottom.png?5e1a5d"
           ],
           "part": "Sterna Plate Armor (6)"
         },
         "12": {
           "images": [
             "thumb/Hive_Lord_Dorsal_Plate_Top.png/320px-Hive_Lord_Dorsal_Plate_Top.png?562e47",
-            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31"
+            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31",
+            "thumb/Hive_Lord_Dorsal_Plate_Bottom.png/320px-Hive_Lord_Dorsal_Plate_Bottom.png?fdd40c"
           ],
           "part": "Dorsal Plate Armor (6)"
         },
         "13": {
           "images": [
-            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5"
+            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5",
+            "thumb/Hive_Lord_Sterna_Plates_Bottom.png/320px-Hive_Lord_Sterna_Plates_Bottom.png?5e1a5d"
           ],
           "part": "Sterna Plate Armor (6)"
         },
         "14": {
           "images": [
             "thumb/Hive_Lord_Dorsal_Plate_Top.png/320px-Hive_Lord_Dorsal_Plate_Top.png?562e47",
-            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31"
+            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31",
+            "thumb/Hive_Lord_Dorsal_Plate_Bottom.png/320px-Hive_Lord_Dorsal_Plate_Bottom.png?fdd40c"
           ],
           "part": "Dorsal Plate Armor (6)"
         },
         "15": {
           "images": [
-            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5"
+            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5",
+            "thumb/Hive_Lord_Sterna_Plates_Bottom.png/320px-Hive_Lord_Sterna_Plates_Bottom.png?5e1a5d"
           ],
           "part": "Sterna Plate Armor (6)"
         },
         "16": {
           "images": [
             "thumb/Hive_Lord_Mouth_Top.png/320px-Hive_Lord_Mouth_Top.png?62ff26",
-            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019"
+            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019",
+            "thumb/Hive_Lord_Mouth_Face.png/320px-Hive_Lord_Mouth_Face.png?ad8fe7"
           ],
           "part": "Mouth"
         },
         "17": {
           "images": [
-            "thumb/Hive_Lord_Flesh_Top.png/320px-Hive_Lord_Flesh_Top.png?484070",
-            "thumb/Hive_Lord_Flesh_Side.png/320px-Hive_Lord_Flesh_Side.png?f9c476"
+            "thumb/Hive_Lord_Mouth_Top.png/320px-Hive_Lord_Mouth_Top.png?62ff26",
+            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019",
+            "thumb/Hive_Lord_Mouth_Face.png/320px-Hive_Lord_Mouth_Face.png?ad8fe7"
           ],
-          "part": "Inner Flesh (6)"
+          "part": "Mouth"
         },
         "18": {
           "images": [
             "thumb/Hive_Lord_Mouth_Top.png/320px-Hive_Lord_Mouth_Top.png?62ff26",
-            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019"
+            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019",
+            "thumb/Hive_Lord_Mouth_Face.png/320px-Hive_Lord_Mouth_Face.png?ad8fe7"
           ],
           "part": "Mouth"
         },
         "19": {
           "images": [
-            "thumb/Hive_Lord_Flesh_Top.png/320px-Hive_Lord_Flesh_Top.png?484070",
-            "thumb/Hive_Lord_Flesh_Side.png/320px-Hive_Lord_Flesh_Side.png?f9c476"
+            "thumb/Hive_Lord_Mouth_Top.png/320px-Hive_Lord_Mouth_Top.png?62ff26",
+            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019",
+            "thumb/Hive_Lord_Mouth_Face.png/320px-Hive_Lord_Mouth_Face.png?ad8fe7"
           ],
-          "part": "Inner Flesh (6)"
+          "part": "Mouth"
         },
         "2": {
           "images": [
             "thumb/Hive_Lord_Crown_Top.png/320px-Hive_Lord_Crown_Top.png?8ceae7",
-            "thumb/Hive_Lord_Crown_Side.png/320px-Hive_Lord_Crown_Side.png?44e9cc"
+            "thumb/Hive_Lord_Crown_Side.png/320px-Hive_Lord_Crown_Side.png?44e9cc",
+            "thumb/Hive_Lord_Crown_Face.png/320px-Hive_Lord_Crown_Face.png?6975cd"
           ],
           "part": "Crown"
         },
         "20": {
           "images": [
             "thumb/Hive_Lord_Mouth_Top.png/320px-Hive_Lord_Mouth_Top.png?62ff26",
-            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019"
+            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019",
+            "thumb/Hive_Lord_Mouth_Face.png/320px-Hive_Lord_Mouth_Face.png?ad8fe7"
           ],
           "part": "Mouth"
         },
         "21": {
           "images": [
-            "thumb/Hive_Lord_Flesh_Top.png/320px-Hive_Lord_Flesh_Top.png?484070",
-            "thumb/Hive_Lord_Flesh_Side.png/320px-Hive_Lord_Flesh_Side.png?f9c476"
+            "thumb/Hive_Lord_Mouth_Top.png/320px-Hive_Lord_Mouth_Top.png?62ff26",
+            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019",
+            "thumb/Hive_Lord_Mouth_Face.png/320px-Hive_Lord_Mouth_Face.png?ad8fe7"
           ],
-          "part": "Inner Flesh (6)"
+          "part": "Mouth"
         },
         "22": {
           "images": [
             "thumb/Hive_Lord_Mouth_Top.png/320px-Hive_Lord_Mouth_Top.png?62ff26",
-            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019"
+            "thumb/Hive_Lord_Mouth_Side.png/320px-Hive_Lord_Mouth_Side.png?79d019",
+            "thumb/Hive_Lord_Mouth_Face.png/320px-Hive_Lord_Mouth_Face.png?ad8fe7"
           ],
           "part": "Mouth"
         },
         "23": {
           "images": [
             "thumb/Hive_Lord_Mandibles_Top.png/320px-Hive_Lord_Mandibles_Top.png?8d6039",
-            "thumb/Hive_Lord_Mandibles_Side.png/320px-Hive_Lord_Mandibles_Side.png?b050f1"
+            "thumb/Hive_Lord_Mandibles_Side.png/320px-Hive_Lord_Mandibles_Side.png?b050f1",
+            "thumb/Hive_Lord_Mandibles_Face.png/320px-Hive_Lord_Mandibles_Face.png?327d77",
+            "thumb/Hive_Lord_Mandibles_Bottom.png/320px-Hive_Lord_Mandibles_Bottom.png?bfc203"
           ],
           "part": "Mandibles (2)"
         },
         "24": {
           "images": [
             "thumb/Hive_Lord_Mandibles_Top.png/320px-Hive_Lord_Mandibles_Top.png?8d6039",
-            "thumb/Hive_Lord_Mandibles_Side.png/320px-Hive_Lord_Mandibles_Side.png?b050f1"
+            "thumb/Hive_Lord_Mandibles_Side.png/320px-Hive_Lord_Mandibles_Side.png?b050f1",
+            "thumb/Hive_Lord_Mandibles_Face.png/320px-Hive_Lord_Mandibles_Face.png?327d77",
+            "thumb/Hive_Lord_Mandibles_Bottom.png/320px-Hive_Lord_Mandibles_Bottom.png?bfc203"
           ],
           "part": "Mandibles (2)"
         },
         "25": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "26": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "27": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "28": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "29": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "3": {
           "images": [
             "thumb/Hive_Lord_Dorsal_Plate_Top.png/320px-Hive_Lord_Dorsal_Plate_Top.png?562e47",
-            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31"
+            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31",
+            "thumb/Hive_Lord_Dorsal_Plate_Bottom.png/320px-Hive_Lord_Dorsal_Plate_Bottom.png?fdd40c"
           ],
           "part": "Dorsal Plate Armor (6)"
         },
         "30": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "31": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "32": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "33": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "34": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "35": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "36": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "37": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "38": {
           "images": [
             "thumb/Hive_Lord_Fins_Top.png/320px-Hive_Lord_Fins_Top.png?c3f5a2",
-            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4"
+            "thumb/Hive_Lord_Fins_Side.png/320px-Hive_Lord_Fins_Side.png?48bea4",
+            "thumb/Hive_Lord_Fins_Bottom.png/320px-Hive_Lord_Fins_Bottom.png?6fe2d4"
           ],
           "part": "Fins (14)"
         },
         "4": {
           "images": [
-            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5"
+            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5",
+            "thumb/Hive_Lord_Sterna_Plates_Bottom.png/320px-Hive_Lord_Sterna_Plates_Bottom.png?5e1a5d"
           ],
           "part": "Sterna Plate Armor (6)"
         },
         "5": {
           "images": [
             "thumb/Hive_Lord_Dorsal_Plate_Top.png/320px-Hive_Lord_Dorsal_Plate_Top.png?562e47",
-            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31"
+            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31",
+            "thumb/Hive_Lord_Dorsal_Plate_Bottom.png/320px-Hive_Lord_Dorsal_Plate_Bottom.png?fdd40c"
           ],
           "part": "Dorsal Plate Armor (6)"
         },
         "6": {
           "images": [
-            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5"
+            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5",
+            "thumb/Hive_Lord_Sterna_Plates_Bottom.png/320px-Hive_Lord_Sterna_Plates_Bottom.png?5e1a5d"
           ],
           "part": "Sterna Plate Armor (6)"
         },
         "7": {
           "images": [
             "thumb/Hive_Lord_Dorsal_Plate_Top.png/320px-Hive_Lord_Dorsal_Plate_Top.png?562e47",
-            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31"
+            "thumb/Hive_Lord_Dorsal_Plate_Side.png/320px-Hive_Lord_Dorsal_Plate_Side.png?f34a31",
+            "thumb/Hive_Lord_Dorsal_Plate_Bottom.png/320px-Hive_Lord_Dorsal_Plate_Bottom.png?fdd40c"
           ],
           "part": "Dorsal Plate Armor (6)"
         },
         "8": {
           "images": [
-            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5"
+            "thumb/Hive_Lord_Sterna_Plates_Side.png/320px-Hive_Lord_Sterna_Plates_Side.png?9967b5",
+            "thumb/Hive_Lord_Sterna_Plates_Bottom.png/320px-Hive_Lord_Sterna_Plates_Bottom.png?5e1a5d"
           ],
           "part": "Sterna Plate Armor (6)"
         },
         "9": {
           "images": [
-            "thumb/Hive_Lord_Lower_Sterna_Plate_Side.png/320px-Hive_Lord_Lower_Sterna_Plate_Side.png?25d185"
+            "thumb/Hive_Lord_Lower_Sterna_Plate_Side.png/320px-Hive_Lord_Lower_Sterna_Plate_Side.png?25d185",
+            "thumb/Hive_Lord_Lower_Sterna_Plate_Bottom.png/320px-Hive_Lord_Lower_Sterna_Plate_Bottom.png?9f87e4"
           ],
           "part": "Lower Sterna Plate Armor"
         }
@@ -8644,10 +9455,10 @@
         },
         "13": {
           "images": [
-            "thumb/Impaler_Torso_Armor_Side.png/320px-Impaler_Torso_Armor_Side.png?569741",
-            "thumb/Impaler_Torso_Armor_Rear.png/320px-Impaler_Torso_Armor_Rear.png?c62907"
+            "thumb/Impaler_Rear_Armor_Plates_Side.png/320px-Impaler_Rear_Armor_Plates_Side.png?35f9c4",
+            "thumb/Impaler_Rear_Armor_Plates_Rear.png/320px-Impaler_Rear_Armor_Plates_Rear.png?3a5a66"
           ],
-          "part": "Torso Armor (2)"
+          "part": "Rear Armor Plates"
         },
         "14": {
           "images": [
@@ -8658,10 +9469,10 @@
         },
         "15": {
           "images": [
-            "thumb/Impaler_Torso_Armor_Side.png/320px-Impaler_Torso_Armor_Side.png?569741",
-            "thumb/Impaler_Torso_Armor_Rear.png/320px-Impaler_Torso_Armor_Rear.png?c62907"
+            "thumb/Impaler_Rear_Armor_Plates_Side.png/320px-Impaler_Rear_Armor_Plates_Side.png?35f9c4",
+            "thumb/Impaler_Rear_Armor_Plates_Rear.png/320px-Impaler_Rear_Armor_Plates_Rear.png?3a5a66"
           ],
-          "part": "Torso Armor (2)"
+          "part": "Rear Armor Plates"
         },
         "16": {
           "images": [

@@ -19,11 +19,18 @@ Enemies category.
 Zones: the wiki part name and the {{Anatomy Row}} images (front, side, rear, ...) of each zone,
   keyed by the zone index in damageable_zones (zone names repeat: "[unknown]").
   The site shows the wiki part name for zones the game data does not name ("[unknown]").
-  The anatomy table that fits the unit best is used (pages with tabs have one table per tab).
+  Every anatomy table of the page that fits the unit is used, the best fit first (pages with tabs
+  have one table per tab, e.g. "Intact" and "Armor Broken"); a row of a better table wins a tie.
   A zone gets the pictures of the wiki row with the same health and AV (the Main zone: the "Main" row).
   Of several such rows, the row with the fewest differences in the other fields wins, then the row
-  whose part name shares a word with the zone name (e.g. "left_leg" -> "Legs (2)"), then the row
-  that fewer zones of the unit got (two "[unknown]" legs -> "Left Leg" and "Right Leg").
+  whose part name shares the most words with the zone name (e.g. "left_leg" -> "Legs (2)") and has
+  the fewest other words ("front_armor" -> "Front Armor", not "Front Top Armor"), then the
+  row of the better table, then the row that fewer zones of the unit got (two "[unknown]" legs ->
+  "Left Leg" and "Right Leg").
+  For the word match, left/right also count as "side" and back as "rear".
+  Some tables list a part twice: as it is ("Head Body") and as it is after an armor breaks
+  ("Head Body (Broken Head Armor)"), with the same values. The game has one zone for both, so the
+  zone gets the plain row and the pictures of both rows.
   The file stores thumbnail paths (THUMB_WIDTH px, relative to _meta.image_base); the pictures are not copied.
 Units with no wiki page are listed in the report and left out of the file.
 
@@ -127,9 +134,21 @@ def find_page(unit: str, titles: Dict[str, str]) -> Optional[str]:
     return None
 
 
+WORD_SYNONYMS = {"left": "side", "right": "side", "back": "rear"}
+
+
 def name_words(text: str) -> set:
     words = re.findall(r"[a-z]+", text.lower())
-    return {w[:-1] if w.endswith("s") and len(w) > 3 else w for w in words}
+    words = {w[:-1] if w.endswith("s") and len(w) > 3 else w for w in words}
+    return words | {WORD_SYNONYMS[w] for w in words if w in WORD_SYNONYMS}
+
+
+BROKEN_NOTE = re.compile(r"\s*\(broken [^)]*\)\s*$", re.I)
+
+
+def plain_part(part: str) -> str:
+    """The part name without a "(Broken ... Armor)" note."""
+    return BROKEN_NOTE.sub("", part).strip()
 
 
 def zone_rows(unit_data: dict, page_text: str) -> Dict[str, dict]:
@@ -137,9 +156,13 @@ def zone_rows(unit_data: dict, page_text: str) -> Dict[str, dict]:
     tables = [[(anatomy.wiki_row(p), p) for p in rows] for _, rows in anatomy.parse_tables(page_text)]
     if not tables:
         return {}
-    rows = max(tables, key=lambda t: anatomy.score([r for r, _ in t], unit_data))
-    if anatomy.score([r for r, _ in rows], unit_data) < anatomy.MIN_SCORE:
+    scored = sorted(((anatomy.score([r for r, _ in t], unit_data), n, t) for n, t in enumerate(tables)),
+                    key=lambda x: (-x[0], x[1]))
+    fitting = [t for score, _, t in scored if score >= anatomy.MIN_SCORE]
+    if not fitting:
         return {}
+    rows = [row for t in fitting for row in t]
+    table_rank = [rank for rank, t in enumerate(fitting) for _ in t]
     out = {}
     used: Dict[int, int] = {}  # wiki row -> zones that got it
     for index, zone in enumerate(unit_data.get("damageable_zones", [])):
@@ -151,13 +174,31 @@ def zone_rows(unit_data: dict, page_text: str) -> Dict[str, dict]:
             candidates = [n for n, (r, _) in enumerate(rows) if not anatomy.is_main_row(r) and anatomy.core_match(r, zone)]
         if not candidates:
             continue
+        # A part listed as it is and again with a "(Broken ...)" note (or twice by the same name):
+        # keep the plain row; the others give their pictures to it
+        twins: Dict[int, List[int]] = {}
+        for n in sorted(candidates, key=lambda n: (rows[n][0]["part"] != plain_part(rows[n][0]["part"]), n)):
+            same = [m for m in twins if plain_part(rows[m][0]["part"]) == plain_part(rows[n][0]["part"])
+                    and anatomy.field_diffs(rows[m][0], zone, is_main) == anatomy.field_diffs(rows[n][0], zone, is_main)]
+            if same:
+                twins[same[0]].append(n)
+            else:
+                twins[n] = []
+        candidates = list(twins)
         words = name_words(name)
         best = min(candidates, key=lambda n: (len(anatomy.field_diffs(rows[n][0], zone, is_main)),
-                                              not (words & name_words(rows[n][0]["part"])),
+                                              -len(words & name_words(rows[n][0]["part"])),
+                                              len(name_words(plain_part(rows[n][0]["part"])) - words),
+                                              min(table_rank[m] for m in [n, *twins[n]]),
                                               used.get(n, 0)))
         used[best] = used.get(best, 0) + 1
         row, params = rows[best]
-        images = [anatomy.clean_text(params[k]) for k in IMAGE_KEYS if anatomy.clean_text(params.get(k, ""))]
+        images = []
+        for n in [best, *twins[best]]:
+            for k in IMAGE_KEYS:
+                image = anatomy.clean_text(rows[n][1].get(k, ""))
+                if image and image not in images and "placeholder" not in image.lower():
+                    images.append(image)
         out[str(index)] = {"part": row["part"], **({"images": images} if images else {})}
     return out
 
