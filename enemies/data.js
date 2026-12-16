@@ -1,4 +1,6 @@
 // enemies/data.js — enemy data loading and state
+import { evaluateSearchQuery, textMatcher } from '../search.js';
+
 export const enemyState = {
   factions: [],
   units: [],
@@ -20,6 +22,12 @@ export const enemyState = {
 };
 
 export const UNKNOWN_ZONE = '[unknown]';
+
+// Search: words of the unit's search index (name, faction, subfactions, size, zone names and values).
+// Used by the Enemy Data tab and the calculator's enemy search.
+export function unitMatchesQuery(unit, query) {
+  return evaluateSearchQuery(query, textMatcher(enemyState.searchIndex.get(unit) || ''));
+}
 
 // The wiki part name, without its count ("Upper Arms (2)" -> "Upper Arms")
 export function wikiPartName(zone) {

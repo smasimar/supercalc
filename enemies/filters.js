@@ -1,5 +1,5 @@
 // enemies/filters.js — enemy search and filter controls
-import { enemyState, SIZE_ORDER } from './data.js';
+import { enemyState, SIZE_ORDER, unitMatchesQuery } from './data.js';
 import { updateFilterCounts } from '../filter-collapse.js';
 import { decorateTag, createIcon, sizeIconSrc } from './tags.js';
 import { renderEnemyTable, toggleAllUnits } from './table.js';
@@ -51,14 +51,7 @@ export function applyEnemyFilters() {
 
   // Apply search filter using pre-built search index
   if (hasSearch) {
-    filteredUnits = filteredUnits.filter(u => {
-      const searchText = enemyState.searchIndex.get(u);
-      if (!searchText) return false;
-      
-      // Split query into individual words and check if ALL words are found
-      const queryWords = q.trim().split(/\s+/).filter(word => word.length > 0);
-      return queryWords.every(word => searchText.includes(word));
-    });
+    filteredUnits = filteredUnits.filter(u => unitMatchesQuery(u, q));
   }
   
   enemyState.filteredUnits = filteredUnits;

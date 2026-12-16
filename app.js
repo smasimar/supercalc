@@ -3,7 +3,7 @@ import { buildTypeFilters, buildSubFilters, buildTraitFilters, buildApFilter, re
 import { enemyState, loadEnemyData } from './enemies/data.js';
 import { renderEnemyTable, setupEnemyTableSorting } from './enemies/table.js';
 import { buildEnemyFactionFilters } from './enemies/filters.js';
-import { refreshCalculatorData, setupCalculator } from './calculator/ui.js';
+import { refreshCalculatorData, setupCalculator, syncCalculatorPins, setCalculatorEnemy } from './calculator/ui.js';
 import './weapons/filters.js'; // sets up event listeners for search & type/sub chips
 import './enemies/filters.js'; // sets up event listeners for enemy search
 
@@ -189,7 +189,12 @@ async function loadWeapons() {
   }
 }
 
+// Pinned weapons are in the calculator; the unit opened last on the Enemy Data tab is its enemy.
+document.addEventListener('weapon-pins-changed', () => syncCalculatorPins(weaponsState.pinnedWeapons));
+document.addEventListener('enemy-unit-opened', (event) => setCalculatorEnemy(event.detail.unit));
+
 // Boot: the calculator is the default tab, so set it up at once and fill it as data arrives.
+syncCalculatorPins(weaponsState.pinnedWeapons);
 setupCalculator();
 loadWeapons();
 ensureEnemyData().catch((err) => console.error('Failed to load enemy data on boot:', err));

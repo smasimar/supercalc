@@ -4,9 +4,11 @@ A Helldivers 2 damage calculator. It is a static site with plain ES modules and 
 
 The site has three tabs:
 
-- **Weapon Data**: the attack table for every weapon, with filters and search (`|` for OR, `&` for AND). You can pin weapons.
+- **Weapon Data**: the attack table for every weapon, with filters and search. You can pin weapons.
 - **Enemy Data**: the damageable zones of every enemy, with armor, durability, explosion modifiers and transfer to main health.
-- **Damage Calculator**: pick a weapon and an enemy zone to see the shots needed to destroy the zone or kill the enemy. Compare mode shows two weapons side by side, and the Overview shows the results for the full enemy roster. Its weapon and zone tables show the same cards and columns as the Weapon Data and Enemy Data tabs.
+- **Damage Calculator**: add weapons and pick an enemy zone to see the shots needed to destroy the zone or kill the enemy. It takes any number of weapons: add them with the search box and remove them with × on their card. Pinned weapons are added (and removed when unpinned), and the unit opened last on the Enemy Data tab becomes the selected enemy. With more than one weapon, the weapons get letters (A, B, C, ...), the zone table has a Shots column for each, and the fewest shots on a zone are highlighted. The Overview (in the enemy dropdown) shows the results for the full enemy roster and, for each weapon, the zones where it needs fewer shots than every other weapon. Its weapon and zone tables show the same cards and columns as the Weapon Data and Enemy Data tabs.
+
+The search boxes of the Weapon Data and Enemy Data tabs and the two search boxes of the calculator use the same search. Words separated by spaces must all match (`pri sniper`), `|` separates alternatives (`charger | titan`), and `&` is AND with higher precedence than `|`. Weapon search matches the weapon's names, type, subtype, traits and attack values; `apX` matches weapons with an attack of armor penetration X (`pri ap4` finds the Sightliner, among others). Enemy search matches the unit name, faction, subfactions, size, and zone names and values (`jet brigade large`).
 
 ## Run locally
 

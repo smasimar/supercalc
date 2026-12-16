@@ -359,7 +359,11 @@ function toMainCell(zone) {
 function toggleUnit(unit) {
   const key = unitKey(unit);
   if (enemyState.expandedUnits.has(key)) enemyState.expandedUnits.delete(key);
-  else enemyState.expandedUnits.add(key);
+  else {
+    enemyState.expandedUnits.add(key);
+    // The calculator selects the unit opened last
+    document.dispatchEvent(new CustomEvent('enemy-unit-opened', { detail: { unit } }));
+  }
   renderEnemyTable();
 }
 

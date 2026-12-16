@@ -2,14 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  buildAttackUnionRows,
   buildHallOfFameEntries,
   buildOverviewRows,
-  buildZoneComparisonMetrics,
-  getDiffDisplayMetric,
+  buildZoneMetrics,
   getAttackRowKey,
   getDefaultSelectedAttackKeys,
   getPreferredZoneIndex,
+  shotsSortKey,
   sortEnemyZoneRows
 } from '../calculator/compare-utils.js';
 
@@ -23,57 +22,6 @@ function makeAttackRow(name, damage, ap = 2) {
     DF: 10,
     ST: 10,
     PF: 10
-  };
-}
-
-function makeDiffMetric(value) {
-  if (value && typeof value === 'object' && ('sortValue' in value || 'absoluteSortValue' in value)) {
-    return value;
-  }
-
-  return {
-    kind: value === null ? 'unavailable' : 'numeric',
-    valueA: null,
-    valueB: null,
-    winner: value < 0 ? 'B' : value > 0 ? 'A' : null,
-    displayValue: null,
-    sortValue: value,
-    absoluteValue: value,
-    absoluteSortValue: value,
-    percentValue: null,
-    percentSortValue: null
-  };
-}
-
-function makeSortRow(zoneIndex, zoneName, {
-  faction = 'Terminids',
-  enemyName = 'Sample Enemy',
-  outcomeKindA = null,
-  shotsA = null,
-  outcomeKindB = null,
-  shotsB = null,
-  diffShots = null
-} = {}) {
-  return {
-    faction,
-    enemyName,
-    zoneIndex,
-    zone: {
-      zone_name: zoneName
-    },
-    metrics: {
-      bySlot: {
-        A: {
-          outcomeKind: outcomeKindA,
-          shotsToKill: shotsA
-        },
-        B: {
-          outcomeKind: outcomeKindB,
-          shotsToKill: shotsB
-        }
-      },
-      diffShots: makeDiffMetric(diffShots)
-    }
   };
 }
 
@@ -93,6 +41,25 @@ function makeZone(zoneName, {
     ExTarget: 'Part',
     ExMult: 1,
     IsFatal: isFatal
+  };
+}
+
+function slot(id, damage, { ap = 2, hits = [1] } = {}) {
+  return { id, weapon: { name: id }, selectedAttacks: [makeAttackRow(id, damage, ap)], hitCounts: hits };
+}
+
+// A row for the sort and hall-of-fame tests: { slotId: [outcomeKind, shots] }
+function makeRow(zoneIndex, zoneName, bySlotValues = {}, { enemyName = 'Sample Enemy', advantageBySlot = {} } = {}) {
+  const bySlot = {};
+  Object.entries(bySlotValues).forEach(([id, [outcomeKind, shotsToKill]]) => {
+    bySlot[id] = { outcomeKind, shotsToKill };
+  });
+  return {
+    faction: 'Terminids',
+    enemyName,
+    zoneIndex,
+    zone: { zone_name: zoneName },
+    metrics: { bySlot, bestSlots: [], advantageBySlot }
   };
 }
 
@@ -142,623 +109,153 @@ test('getPreferredZoneIndex prefers head, then fatal, then main, then first row'
   }), 0);
 });
 
-test('buildAttackUnionRows keeps A ordering and appends B-only rows', () => {
-  const sharedA = makeAttackRow('Shared', 100);
-  const sharedB = makeAttackRow('Shared', 100);
-  const rowAOnly = makeAttackRow('A only', 80);
-  const rowBOnly = makeAttackRow('B only', 140);
-
-  const unionRows = buildAttackUnionRows(
-    { rows: [rowAOnly, sharedA] },
-    { rows: [sharedB, rowBOnly] }
-  );
-
-  assert.deepEqual(
-    unionRows.map((row) => row.key),
-    [
-      getAttackRowKey(rowAOnly),
-      getAttackRowKey(sharedA),
-      getAttackRowKey(rowBOnly)
-    ]
-  );
-  assert.equal(unionRows[0].rowA, rowAOnly);
-  assert.equal(unionRows[0].rowB, null);
-  assert.equal(unionRows[1].rowA, sharedA);
-  assert.equal(unionRows[1].rowB, sharedB);
-  assert.equal(unionRows[2].rowA, null);
-  assert.equal(unionRows[2].rowB, rowBOnly);
-});
-
-test('buildZoneComparisonMetrics computes A, B, and Diff as B minus A', () => {
-  const metrics = buildZoneComparisonMetrics({
-    zone: {
-      health: 300,
-      Con: 0,
-      AV: 1,
-      'Dur%': 0,
-      'ToMain%': 0,
-      ExTarget: 'Part',
-      ExMult: 1,
-      IsFatal: false
-    },
+test('buildZoneMetrics computes shots for every weapon and marks the fewest', () => {
+  const metrics = buildZoneMetrics({
+    zone: makeZone('arm'),
     enemyMainHealth: 1000,
-    weaponA: { name: 'A' },
-    weaponB: { name: 'B' },
-    selectedAttacksA: [makeAttackRow('A', 100)],
-    selectedAttacksB: [makeAttackRow('B', 150)]
+    slots: [slot('w1', 100), slot('w2', 150), slot('w3', 300)]
   });
 
-  assert.equal(metrics.bySlot.A.shotsToKill, 3);
-  assert.equal(metrics.bySlot.B.shotsToKill, 2);
-  assert.equal(metrics.diffShots.kind, 'numeric');
-  assert.equal(metrics.diffShots.sortValue, -1);
-  assert.equal(metrics.diffShots.percentValue, (-1 / 3) * 100);
+  assert.equal(metrics.bySlot.w1.shotsToKill, 3);
+  assert.equal(metrics.bySlot.w2.shotsToKill, 2);
+  assert.equal(metrics.bySlot.w3.shotsToKill, 1);
+  assert.deepEqual(metrics.bestSlots, ['w3']);
+  assert.deepEqual(metrics.advantageBySlot.w3, { kind: 'win', margin: 1 });
+  assert.equal(metrics.advantageBySlot.w1, null);
 });
 
-test('buildZoneComparisonMetrics honors hit counts for each slot', () => {
-  const metrics = buildZoneComparisonMetrics({
-    zone: {
-      health: 300,
-      Con: 0,
-      AV: 1,
-      'Dur%': 0,
-      'ToMain%': 0,
-      ExTarget: 'Part',
-      ExMult: 1,
-      IsFatal: false
-    },
+test('buildZoneMetrics marks no best weapon when all weapons tie or there is one weapon', () => {
+  const tie = buildZoneMetrics({
+    zone: makeZone('arm'),
     enemyMainHealth: 1000,
-    weaponA: { name: 'A' },
-    weaponB: { name: 'B' },
-    selectedAttacksA: [makeAttackRow('A', 100)],
-    selectedAttacksB: [makeAttackRow('B', 100)],
-    hitCountsA: [2],
-    hitCountsB: [1]
+    slots: [slot('w1', 100), slot('w2', 100)]
   });
+  assert.deepEqual(tie.bestSlots, []);
+  assert.equal(tie.advantageBySlot.w1, null);
 
-  assert.equal(metrics.bySlot.A.zoneSummary.totalDamagePerCycle, 200);
-  assert.equal(metrics.bySlot.A.shotsToKill, 2);
-  assert.equal(metrics.bySlot.B.zoneSummary.totalDamagePerCycle, 100);
-  assert.equal(metrics.bySlot.B.shotsToKill, 3);
-  assert.equal(metrics.diffShots.sortValue, 1);
+  const single = buildZoneMetrics({
+    zone: makeZone('arm'),
+    enemyMainHealth: 1000,
+    slots: [slot('w1', 100)]
+  });
+  assert.deepEqual(single.bestSlots, []);
+  assert.equal(single.advantageBySlot.w1, null);
 });
 
-test('buildZoneComparisonMetrics marks one-sided damage wins as infinite diff severity', () => {
-  const metrics = buildZoneComparisonMetrics({
-    zone: {
-      health: 300,
-      Con: 0,
-      AV: 3,
-      'Dur%': 0,
-      'ToMain%': 0,
-      ExTarget: 'Part',
-      ExMult: 1,
-      IsFatal: false
-    },
+test('buildZoneMetrics honors hit counts for each weapon', () => {
+  const metrics = buildZoneMetrics({
+    zone: makeZone('arm'),
     enemyMainHealth: 1000,
-    weaponA: { name: 'A' },
-    weaponB: { name: 'B' },
-    selectedAttacksA: [makeAttackRow('A', 100, 2)],
-    selectedAttacksB: [makeAttackRow('B', 100, 4)]
+    slots: [slot('w1', 100, { hits: [2] }), slot('w2', 100)]
   });
 
-  assert.equal(metrics.bySlot.A.shotsToKill, null);
-  assert.equal(metrics.bySlot.B.shotsToKill, 3);
-  assert.equal(metrics.diffShots.kind, 'one-sided');
-  assert.equal(metrics.diffShots.winner, 'B');
-  assert.equal(metrics.diffShots.sortValue, Number.NEGATIVE_INFINITY);
-  assert.equal(metrics.diffShots.displayValue, 3);
-  assert.equal(metrics.diffShots.percentSortValue, Number.NEGATIVE_INFINITY);
+  assert.equal(metrics.bySlot.w1.zoneSummary.totalDamagePerCycle, 200);
+  assert.equal(metrics.bySlot.w1.shotsToKill, 2);
+  assert.equal(metrics.bySlot.w2.shotsToKill, 3);
 });
 
-test('getDiffDisplayMetric returns percent values when available', () => {
-  const metrics = buildZoneComparisonMetrics({
-    zone: makeZone('head', { health: 300, isFatal: true }),
+test('buildZoneMetrics marks the only weapon that damages a zone', () => {
+  const metrics = buildZoneMetrics({
+    zone: makeZone('plate', { av: 3 }),
     enemyMainHealth: 1000,
-    weaponA: { name: 'A' },
-    weaponB: { name: 'B' },
-    selectedAttacksA: [makeAttackRow('A', 100)],
-    selectedAttacksB: [makeAttackRow('B', 200)]
+    slots: [slot('w1', 100, { ap: 2 }), slot('w2', 100, { ap: 4 })]
   });
 
-  const displayMetric = getDiffDisplayMetric(metrics.diffShots, 'percent');
-  assert.equal(displayMetric.kind, 'numeric');
-  assert.equal(displayMetric.winner, 'B');
-  assert.equal(displayMetric.value, (-1 / 3) * 100);
+  assert.equal(metrics.bySlot.w1.shotsToKill, null);
+  assert.equal(metrics.bySlot.w2.shotsToKill, 3);
+  assert.deepEqual(metrics.bestSlots, ['w2']);
+  assert.equal(metrics.advantageBySlot.w2.kind, 'only');
 });
 
 test('buildOverviewRows flattens units and filters by faction scope', () => {
   const units = [
-    {
-      faction: 'Terminids',
-      name: 'Stalker',
-      health: 800,
-      zones: [makeZone('Main'), makeZone('head', { isFatal: true })]
-    },
-    {
-      faction: 'Automatons',
-      name: 'Devastator',
-      health: 900,
-      zones: [makeZone('Main')]
-    }
+    { faction: 'Terminids', name: 'Stalker', health: 800, zones: [makeZone('Main'), makeZone('head', { isFatal: true })] },
+    { faction: 'Automatons', name: 'Devastator', health: 900, zones: [makeZone('Main')] }
   ];
+  const slots = [slot('w1', 100), slot('w2', 100)];
 
-  const allRows = buildOverviewRows({
-    units,
-    scope: 'All',
-    weaponA: { name: 'A' },
-    weaponB: { name: 'B' },
-    selectedAttacksA: [makeAttackRow('A', 100)],
-    selectedAttacksB: [makeAttackRow('B', 100)]
-  });
+  const allRows = buildOverviewRows({ units, scope: 'All', slots });
   assert.equal(allRows.length, 3);
-  assert.equal(allRows[0].faction, 'Terminids');
   assert.equal(allRows[0].enemyName, 'Stalker');
+  assert.equal(allRows[0].unit, units[0]);
 
-  const automatonRows = buildOverviewRows({
-    units,
-    scope: 'Automatons',
-    weaponA: { name: 'A' },
-    weaponB: { name: 'B' },
-    selectedAttacksA: [makeAttackRow('A', 100)],
-    selectedAttacksB: [makeAttackRow('B', 100)]
-  });
+  const automatonRows = buildOverviewRows({ units, scope: 'Automatons', slots });
   assert.deepEqual(
     automatonRows.map((row) => `${row.faction}:${row.enemyName}:${row.zone.zone_name}`),
     ['Automatons:Devastator:Main']
   );
 });
 
-test('sortEnemyZoneRows sorts diff columns numerically and keeps unavailable rows last', () => {
+test('sortEnemyZoneRows sorts a weapon Shots column and keeps rows without a result last', () => {
   const rows = [
-    makeSortRow(0, 'slower', { diffShots: 1.25 }),
-    makeSortRow(1, 'faster', { diffShots: -0.5 }),
-    makeSortRow(2, 'unavailable', { diffShots: null })
+    makeRow(0, 'slow', { w1: ['limb', 1], w2: ['limb', 4] }),
+    makeRow(1, 'fast', { w1: ['limb', 5], w2: ['limb', 2] }),
+    makeRow(2, 'none', { w1: ['limb', 2], w2: [null, null] })
   ];
 
-  const ascending = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'shotsDiff',
-    sortDir: 'asc',
-    groupMode: 'outcome'
-  });
-  assert.deepEqual(
-    ascending.map((row) => row.zone.zone_name),
-    ['faster', 'slower', 'unavailable']
-  );
+  const ascending = sortEnemyZoneRows(rows, { slotIds: ['w1', 'w2'], sortKey: shotsSortKey('w2'), sortDir: 'asc' });
+  assert.deepEqual(ascending.map((row) => row.zone.zone_name), ['fast', 'slow', 'none']);
 
-  const descending = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'shotsDiff',
-    sortDir: 'desc',
-    groupMode: 'outcome'
-  });
-  assert.deepEqual(
-    descending.map((row) => row.zone.zone_name),
-    ['slower', 'faster', 'unavailable']
-  );
+  const descending = sortEnemyZoneRows(rows, { slotIds: ['w1', 'w2'], sortKey: shotsSortKey('w2'), sortDir: 'desc' });
+  assert.deepEqual(descending.map((row) => row.zone.zone_name), ['slow', 'fast', 'none']);
 });
 
-test('sortEnemyZoneRows ranks one-sided diff wins beyond finite numeric deltas', () => {
+test('sortEnemyZoneRows groups by the outcome of the sorted weapon, else the first weapon', () => {
   const rows = [
-    makeSortRow(0, 'numeric-better', { diffShots: -0.78 }),
-    makeSortRow(1, 'b-only', {
-      diffShots: {
-        kind: 'one-sided',
-        sortValue: Number.NEGATIVE_INFINITY,
-        winner: 'B',
-        displayValue: 0
-      }
-    }),
-    makeSortRow(2, 'numeric-worse', { diffShots: 0.5 }),
-    makeSortRow(3, 'a-only', {
-      diffShots: {
-        kind: 'one-sided',
-        sortValue: Number.POSITIVE_INFINITY,
-        winner: 'A',
-        displayValue: 1.2
-      }
-    })
+    makeRow(0, 'utility', { w1: ['utility', 1], w2: ['fatal', 3] }),
+    makeRow(1, 'fatal-slow', { w1: ['fatal', 2], w2: ['utility', 1] }),
+    makeRow(2, 'torso', { w1: ['main', 1], w2: ['main', 1] }),
+    makeRow(3, 'fatal-fast', { w1: ['fatal', 1], w2: ['utility', 2] })
   ];
 
-  const ascending = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'shotsDiff',
-    sortDir: 'asc',
-    groupMode: 'none'
-  });
-  assert.deepEqual(
-    ascending.map((row) => row.zone.zone_name),
-    ['b-only', 'numeric-better', 'numeric-worse', 'a-only']
-  );
+  const byFirst = sortEnemyZoneRows(rows, { slotIds: ['w1', 'w2'], sortKey: 'zone_name', groupMode: 'outcome' });
+  assert.deepEqual(byFirst.map((row) => row.zone.zone_name), ['fatal-fast', 'fatal-slow', 'torso', 'utility']);
+  assert.deepEqual(byFirst.map((row) => row.groupStart), [false, false, true, true]);
 
-  const descending = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'shotsDiff',
-    sortDir: 'desc',
-    groupMode: 'none'
-  });
-  assert.deepEqual(
-    descending.map((row) => row.zone.zone_name),
-    ['a-only', 'numeric-worse', 'numeric-better', 'b-only']
-  );
+  const bySecond = sortEnemyZoneRows(rows, { slotIds: ['w1', 'w2'], sortKey: shotsSortKey('w2'), groupMode: 'outcome' });
+  assert.deepEqual(bySecond.map((row) => row.zone.zone_name), ['utility', 'torso', 'fatal-slow', 'fatal-fast']);
 });
 
-test('sortEnemyZoneRows can group by outcome before sorting a side-specific shots column', () => {
+test('sortEnemyZoneRows keeps the literal Main zone first unless pinning is off', () => {
   const rows = [
-    makeSortRow(0, 'utility', { outcomeKindA: 'utility', shotsA: 0.5 }),
-    makeSortRow(1, 'fatal-slow', { outcomeKindA: 'fatal', shotsA: 2 }),
-    makeSortRow(2, 'main', { outcomeKindA: 'main', shotsA: 0.25 }),
-    makeSortRow(3, 'fatal-fast', { outcomeKindA: 'fatal', shotsA: 1 })
+    makeRow(0, 'arm', { w1: ['limb', 2] }),
+    makeRow(1, 'Main', { w1: ['main', 9] }),
+    makeRow(2, 'head', { w1: ['fatal', 6] })
   ];
 
-  const sorted = sortEnemyZoneRows(rows, {
-    mode: 'single',
-    sortKey: 'shots',
-    sortDir: 'asc',
-    groupMode: 'outcome'
-  });
+  const pinned = sortEnemyZoneRows(rows, { slotIds: ['w1'], sortKey: shotsSortKey('w1'), sortDir: 'desc' });
+  assert.deepEqual(pinned.map((row) => row.zone.zone_name), ['Main', 'head', 'arm']);
 
-  assert.deepEqual(
-    sorted.map((row) => row.zone.zone_name),
-    ['main', 'fatal-fast', 'fatal-slow', 'utility']
-  );
-  assert.equal(sorted[0].groupStart, false);
-  assert.equal(sorted[1].groupStart, true);
-  assert.equal(sorted[2].groupStart, false);
-  assert.equal(sorted[3].groupStart, true);
-});
-
-test('sortEnemyZoneRows keeps the literal Main zone first regardless of sort direction', () => {
-  const rows = [
-    makeSortRow(0, 'arm', { shotsA: 2 }),
-    makeSortRow(1, 'Main', { shotsA: 9 }),
-    makeSortRow(2, 'head', { shotsA: 6 })
-  ];
-
-  const sorted = sortEnemyZoneRows(rows, {
-    mode: 'single',
-    sortKey: 'shots',
-    sortDir: 'desc',
-    groupMode: 'none'
-  });
-
-  assert.deepEqual(
-    sorted.map((row) => row.zone.zone_name),
-    ['Main', 'head', 'arm']
-  );
-});
-
-test('sortEnemyZoneRows groups compare rows by A outcome when no B column is active', () => {
-  const rows = [
-    makeSortRow(0, 'utility', { outcomeKindA: 'utility', diffShots: -1 }),
-    makeSortRow(1, 'main', { outcomeKindA: 'main', diffShots: 0 }),
-    makeSortRow(2, 'fatal', { outcomeKindA: 'fatal', diffShots: 1 })
-  ];
-
-  const sorted = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'shotsDiff',
-    sortDir: 'asc',
-    groupMode: 'outcome'
-  });
-
-  assert.deepEqual(
-    sorted.map((row) => row.zone.zone_name),
-    ['main', 'fatal', 'utility']
-  );
-  assert.equal(sorted[1].groupStart, true);
-  assert.equal(sorted[2].groupStart, true);
-});
-
-test('sortEnemyZoneRows places one-sided compare rows below main outcomes and above kill and limb groups', () => {
-  const rows = [
-    makeSortRow(0, 'limb', { outcomeKindA: 'limb', diffShots: 0.2 }),
-    makeSortRow(1, 'kill', { outcomeKindA: 'fatal', diffShots: -0.2 }),
-    makeSortRow(2, 'main-transfer', { outcomeKindA: 'main', diffShots: 0 }),
-    makeSortRow(3, 'b-only', {
-      outcomeKindA: null,
-      diffShots: {
-        kind: 'one-sided',
-        sortValue: Number.NEGATIVE_INFINITY,
-        winner: 'B',
-        displayValue: 0.78
-      }
-    })
-  ];
-
-  const sorted = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'shotsDiff',
-    sortDir: 'asc',
-    groupMode: 'outcome'
-  });
-
-  assert.deepEqual(
-    sorted.map((row) => row.zone.zone_name),
-    ['main-transfer', 'b-only', 'kill', 'limb']
-  );
-  assert.equal(sorted[1].groupStart, true);
-  assert.equal(sorted[2].groupStart, true);
-  assert.equal(sorted[3].groupStart, true);
-});
-
-test('sortEnemyZoneRows subgroups one-sided diff rows by winning outcome and real shots', () => {
-  const rows = [
-    makeSortRow(0, 'main-transfer', { outcomeKindA: 'main', diffShots: 0 }),
-    makeSortRow(1, 'one-sided-main-fast', {
-      outcomeKindB: 'main',
-      shotsB: 0.6,
-      diffShots: {
-        kind: 'one-sided',
-        sortValue: Number.NEGATIVE_INFINITY,
-        winner: 'B',
-        displayValue: 0.6
-      }
-    }),
-    makeSortRow(2, 'one-sided-main-slow', {
-      outcomeKindA: 'main',
-      shotsA: 1.4,
-      diffShots: {
-        kind: 'one-sided',
-        sortValue: Number.POSITIVE_INFINITY,
-        winner: 'A',
-        displayValue: 1.4
-      }
-    }),
-    makeSortRow(3, 'one-sided-kill', {
-      outcomeKindB: 'fatal',
-      shotsB: 0.8,
-      diffShots: {
-        kind: 'one-sided',
-        sortValue: Number.NEGATIVE_INFINITY,
-        winner: 'B',
-        displayValue: 0.8
-      }
-    }),
-    makeSortRow(4, 'one-sided-limb', {
-      outcomeKindA: 'limb',
-      shotsA: 0.25,
-      diffShots: {
-        kind: 'one-sided',
-        sortValue: Number.POSITIVE_INFINITY,
-        winner: 'A',
-        displayValue: 0.25
-      }
-    }),
-    makeSortRow(5, 'one-sided-part', {
-      outcomeKindB: 'utility',
-      shotsB: 0.15,
-      diffShots: {
-        kind: 'one-sided',
-        sortValue: Number.NEGATIVE_INFINITY,
-        winner: 'B',
-        displayValue: 0.15
-      }
-    }),
-    makeSortRow(6, 'kill', { outcomeKindA: 'fatal', diffShots: -0.2 })
-  ];
-
-  const sorted = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'shotsDiff',
-    sortDir: 'asc',
-    groupMode: 'outcome'
-  });
-
-  assert.deepEqual(
-    sorted.map((row) => row.zone.zone_name),
-    [
-      'main-transfer',
-      'one-sided-main-fast',
-      'one-sided-main-slow',
-      'one-sided-kill',
-      'one-sided-limb',
-      'one-sided-part',
-      'kill'
-    ]
-  );
-  assert.equal(sorted[1].groupStart, true);
-  assert.equal(sorted[2].groupStart, false);
-  assert.equal(sorted[3].groupStart, true);
-  assert.equal(sorted[4].groupStart, true);
-  assert.equal(sorted[5].groupStart, true);
-  assert.equal(sorted[6].groupStart, true);
-});
-
-test('sortEnemyZoneRows does not pin Main in overview-style sorting when disabled', () => {
-  const rows = [
-    makeSortRow(0, 'arm', { enemyName: 'A', shotsA: 1 }),
-    makeSortRow(1, 'Main', { enemyName: 'B', shotsA: 5 }),
-    makeSortRow(2, 'head', { enemyName: 'C', shotsA: 3 })
-  ];
-
-  const sorted = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'shotsA',
-    sortDir: 'desc',
-    groupMode: 'none',
-    pinMain: false
-  });
-
-  assert.deepEqual(
-    sorted.map((row) => row.zone.zone_name),
-    ['Main', 'head', 'arm']
-  );
-
-  const alphabetic = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'zone_name',
-    sortDir: 'asc',
-    groupMode: 'none',
-    pinMain: false
-  });
-
-  assert.deepEqual(
-    alphabetic.map((row) => row.zone.zone_name),
-    ['arm', 'head', 'Main']
-  );
-});
-
-test('sortEnemyZoneRows uses percent diff values in overview mode when requested', () => {
-  const rows = [
-    makeSortRow(0, 'modest-win', {
-      diffShots: makeDiffMetric({
-        kind: 'numeric',
-        winner: 'B',
-        sortValue: -1,
-        absoluteValue: -1,
-        absoluteSortValue: -1,
-        percentValue: -25,
-        percentSortValue: -25,
-        displayValue: null
-      })
-    }),
-    makeSortRow(1, 'major-win', {
-      diffShots: makeDiffMetric({
-        kind: 'numeric',
-        winner: 'B',
-        sortValue: -0.5,
-        absoluteValue: -0.5,
-        absoluteSortValue: -0.5,
-        percentValue: -80,
-        percentSortValue: -80,
-        displayValue: null
-      })
-    })
-  ];
-
-  const sorted = sortEnemyZoneRows(rows, {
-    mode: 'compare',
-    sortKey: 'shotsDiff',
-    sortDir: 'asc',
-    groupMode: 'none',
-    diffDisplayMode: 'percent',
-    pinMain: false
-  });
-
-  assert.deepEqual(
-    sorted.map((row) => row.zone.zone_name),
-    ['major-win', 'modest-win']
-  );
+  const unpinned = sortEnemyZoneRows(rows, { slotIds: ['w1'], sortKey: shotsSortKey('w1'), sortDir: 'asc', pinMain: false });
+  assert.deepEqual(unpinned.map((row) => row.zone.zone_name), ['arm', 'head', 'Main']);
 });
 
 test('buildHallOfFameEntries prefers lethal rows before non-lethal rows', () => {
   const rows = [
-    makeSortRow(0, 'arm', {
-      enemyName: 'Arm Target',
-      outcomeKindA: 'limb',
-      outcomeKindB: 'limb',
-      diffShots: makeDiffMetric({
-        kind: 'numeric',
-        winner: 'B',
-        sortValue: -0.5,
-        absoluteValue: -0.5,
-        absoluteSortValue: -0.5,
-        percentValue: -90,
-        percentSortValue: -90,
-        displayValue: null
-      })
-    }),
-    makeSortRow(1, 'head', {
-      enemyName: 'Fatal Target',
-      outcomeKindA: 'fatal',
-      outcomeKindB: 'fatal',
-      diffShots: makeDiffMetric({
-        kind: 'numeric',
-        winner: 'B',
-        sortValue: -0.25,
-        absoluteValue: -0.25,
-        absoluteSortValue: -0.25,
-        percentValue: -50,
-        percentSortValue: -50,
-        displayValue: null
-      })
-    })
+    makeRow(0, 'arm', { w1: ['limb', 5], w2: ['limb', 1] }, { enemyName: 'Arm Target', advantageBySlot: { w2: { kind: 'win', margin: 4 } } }),
+    makeRow(1, 'head', { w1: ['fatal', 2], w2: ['fatal', 1] }, { enemyName: 'Fatal Target', advantageBySlot: { w2: { kind: 'win', margin: 1 } } })
   ];
   rows[1].zone.IsFatal = true;
 
-  const hallOfFame = buildHallOfFameEntries(rows, {
-    diffDisplayMode: 'percent',
-    limit: 2
-  });
+  const hallOfFame = buildHallOfFameEntries(rows, { slotIds: ['w1', 'w2'], limit: 2 });
 
-  assert.equal(hallOfFame.B.length, 2);
-  assert.equal(hallOfFame.B[0].row.enemyName, 'Fatal Target');
-  assert.equal(hallOfFame.B[1].row.enemyName, 'Arm Target');
+  assert.equal(hallOfFame.w1.length, 0);
+  assert.deepEqual(hallOfFame.w2.map((entry) => entry.row.enemyName), ['Fatal Target', 'Arm Target']);
 });
 
-test('buildHallOfFameEntries filters duplicate same-outcome entries from one enemy before filling repeats', () => {
+test('buildHallOfFameEntries takes one zone per enemy and outcome before repeats', () => {
+  const win = (margin) => ({ w2: { kind: 'win', margin } });
   const rows = [
-    makeSortRow(0, 'Left Hip', {
-      enemyName: 'Gatekeeper',
-      outcomeKindB: 'limb',
-      diffShots: makeDiffMetric({
-        kind: 'numeric',
-        winner: 'B',
-        sortValue: -1.2,
-        absoluteValue: -1.2,
-        absoluteSortValue: -1.2,
-        percentValue: -80,
-        percentSortValue: -80,
-        displayValue: null
-      })
-    }),
-    makeSortRow(1, 'Right Leg', {
-      enemyName: 'Gatekeeper',
-      outcomeKindB: 'limb',
-      diffShots: makeDiffMetric({
-        kind: 'numeric',
-        winner: 'B',
-        sortValue: -0.9,
-        absoluteValue: -0.9,
-        absoluteSortValue: -0.9,
-        percentValue: -60,
-        percentSortValue: -60,
-        displayValue: null
-      })
-    }),
-    makeSortRow(2, 'Main', {
-      enemyName: 'Gatekeeper',
-      outcomeKindB: 'main',
-      diffShots: makeDiffMetric({
-        kind: 'numeric',
-        winner: 'B',
-        sortValue: -0.4,
-        absoluteValue: -0.4,
-        absoluteSortValue: -0.4,
-        percentValue: -40,
-        percentSortValue: -40,
-        displayValue: null
-      })
-    }),
-    makeSortRow(3, 'Arm', {
-      enemyName: 'Raider',
-      outcomeKindB: 'limb',
-      diffShots: makeDiffMetric({
-        kind: 'numeric',
-        winner: 'B',
-        sortValue: -0.3,
-        absoluteValue: -0.3,
-        absoluteSortValue: -0.3,
-        percentValue: -30,
-        percentSortValue: -30,
-        displayValue: null
-      })
-    })
+    makeRow(0, 'Left Hip', { w2: ['limb', 1] }, { enemyName: 'Gatekeeper', advantageBySlot: win(4) }),
+    makeRow(1, 'Right Leg', { w2: ['limb', 1] }, { enemyName: 'Gatekeeper', advantageBySlot: win(3) }),
+    makeRow(2, 'Main', { w2: ['main', 1] }, { enemyName: 'Gatekeeper', advantageBySlot: win(2) }),
+    makeRow(3, 'Arm', { w2: ['limb', 1] }, { enemyName: 'Raider', advantageBySlot: win(1) })
   ];
 
-  const hallOfFame = buildHallOfFameEntries(rows, {
-    diffDisplayMode: 'absolute',
-    limit: 3
-  });
+  const hallOfFame = buildHallOfFameEntries(rows, { slotIds: ['w2'], limit: 3 });
 
   assert.deepEqual(
-    hallOfFame.B.map((entry) => `${entry.row.enemyName}:${entry.outcomeKind}:${entry.row.zone.zone_name}`),
-    [
-      'Gatekeeper:main:Main',
-      'Gatekeeper:limb:Left Hip',
-      'Raider:limb:Arm'
-    ]
+    hallOfFame.w2.map((entry) => `${entry.row.enemyName}:${entry.outcomeKind}:${entry.row.zone.zone_name}`),
+    ['Gatekeeper:main:Main', 'Gatekeeper:limb:Left Hip', 'Raider:limb:Arm']
   );
 });

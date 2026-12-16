@@ -1,5 +1,6 @@
 // data.js — loading, parsing, and state
 // Weapon data lives in the repo. tools/weapons_from_wiki.py updates both files from the wiki.
+import { evaluateSearchQuery } from '../search.js';
 export const WEAPON_CSV_URL = './weapons/weapondata.csv';
 export const WEAPON_META_URL = './weapons/weapondata.meta.json';
 
@@ -76,12 +77,32 @@ function loadPinnedWeapons() {
   }
 }
 
+// Search: words of the search index, and "apX" for weapons with an attack of armor penetration X.
+// Used by the Weapon Data tab and the calculator's weapon search.
+const AP_WORD = /^ap(\d+)$/;
+
+export function weaponMatchesQuery(group, query) {
+  const searchText = state.searchIndex.get(group) || '';
+  const apKey = state.keys.apKey;
+  return evaluateSearchQuery(query, (word) => {
+    const ap = word.match(AP_WORD);
+    if (ap && apKey) {
+      return group.rows.some(row => String(row[apKey] ?? '').trim() !== '' && Number(row[apKey]) === Number(ap[1]));
+    }
+    return searchText.includes(word);
+  });
+}
+
 // Save pinned weapons to localStorage
 export function savePinnedWeapons() {
   try {
     localStorage.setItem('weaponPins', JSON.stringify(Array.from(state.pinnedWeapons)));
   } catch (e) {
     console.warn('Failed to save pinned weapons:', e);
+  }
+  // The calculator follows the pins
+  if (typeof document !== 'undefined') {
+    document.dispatchEvent(new CustomEvent('weapon-pins-changed'));
   }
 }
 

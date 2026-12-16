@@ -9,12 +9,27 @@ const DEFAULT_ENEMY_SORT = {
   groupMode: 'none'
 };
 
-function normalizeSlot(slot) {
-  return slot === 'B' ? 'B' : 'A';
+// Weapons in the calculator: any number, each in a slot with a stable id.
+// Slot labels are letters by position (A, B, C, ..., Z, AA, ...).
+let nextSlotNumber = 1;
+
+function findSlot(slotId) {
+  return calculatorState.weapons.find((slot) => slot.id === slotId) || null;
 }
 
-function getWeaponStateKey(slot) {
-  return normalizeSlot(slot) === 'B' ? 'weaponB' : 'weaponA';
+export function slotLabel(slotId) {
+  let index = calculatorState.weapons.findIndex((slot) => slot.id === slotId);
+  if (index < 0) return '?';
+  let label = '';
+  do {
+    label = String.fromCharCode(65 + (index % 26)) + label;
+    index = Math.floor(index / 26) - 1;
+  } while (index >= 0);
+  return label;
+}
+
+export function slotColorIndex(slotId) {
+  return Math.max(0, calculatorState.weapons.findIndex((slot) => slot.id === slotId)) % 6;
 }
 
 // Pellets per shot of an attack row (shotguns), or null. DMG and DUR in the row are per pellet.
@@ -40,27 +55,18 @@ function buildInitialHitCounts(weapon, attackKeys = []) {
   return hitCounts;
 }
 
-export function getAttackPellets(slot, attackKey) {
-  return attackPellets(findAttackRow(calculatorState[getWeaponStateKey(slot)], attackKey));
+export function getAttackPellets(slotId, attackKey) {
+  return attackPellets(findAttackRow(getWeaponForSlot(slotId), attackKey));
 }
 
 export const calculatorState = {
-  mode: 'single',
-  compareView: 'focused',
+  // focused: one enemy; overview: every zone of every enemy in the scope
+  enemyView: 'focused',
   overviewScope: 'All',
-  diffDisplayMode: 'absolute',
-  weaponA: null,
-  weaponB: null,
+  // [{ id, weapon, selectedAttackKeys: [], attackHitCounts: { [attackKey]: hits } }]
+  weapons: [],
   selectedEnemy: null,
   selectedZoneIndex: null,
-  selectedAttackKeys: {
-    A: [],
-    B: []
-  },
-  attackHitCounts: {
-    A: {},
-    B: {}
-  },
   enemySort: { ...DEFAULT_ENEMY_SORT }
 };
 
@@ -92,111 +98,126 @@ export function getOverviewScopeOptions() {
   return ['All', ...(enemyState.factions || [])];
 }
 
-export function getWeaponForSlot(slot = 'A') {
-  return calculatorState[getWeaponStateKey(slot)] || null;
+export function getWeaponForSlot(slotId) {
+  return findSlot(slotId)?.weapon || null;
 }
 
-export function getActiveWeaponSlots() {
-  return calculatorState.mode === 'compare' ? ['A', 'B'] : ['A'];
+export function getWeaponSlotIds() {
+  return calculatorState.weapons.map((slot) => slot.id);
 }
 
-export function setCalculatorMode(mode) {
-  calculatorState.mode = mode === 'compare' ? 'compare' : 'single';
-  if (calculatorState.mode !== 'compare') {
-    calculatorState.compareView = 'focused';
+export function findWeaponSlot(weaponName) {
+  return calculatorState.weapons.find((slot) => slot.weapon?.name === weaponName)?.id || null;
+}
+
+// Add a weapon (once); returns its slot id
+export function addWeapon(weapon) {
+  if (!weapon) return null;
+  const existing = findWeaponSlot(weapon.name);
+  if (existing) return existing;
+  const selectedAttackKeys = getDefaultSelectedAttackKeys(weapon);
+  const slot = {
+    id: `w${nextSlotNumber++}`,
+    weapon,
+    selectedAttackKeys,
+    attackHitCounts: buildInitialHitCounts(weapon, selectedAttackKeys)
+  };
+  calculatorState.weapons.push(slot);
+  return slot.id;
+}
+
+export function removeWeapon(slotId) {
+  calculatorState.weapons = calculatorState.weapons.filter((slot) => slot.id !== slotId);
+  if (calculatorState.enemySort.key === `shots:${slotId}`) {
+    resetEnemySort();
   }
 }
 
-export function setCompareView(view) {
-  calculatorState.compareView = view === 'overview' ? 'overview' : 'focused';
+export function clearWeapons() {
+  calculatorState.weapons = [];
+  resetEnemySort();
+}
+
+export function setEnemyView(view) {
+  calculatorState.enemyView = view === 'overview' ? 'overview' : 'focused';
 }
 
 export function setOverviewScope(scope) {
   calculatorState.overviewScope = scope || 'All';
 }
 
-export function setDiffDisplayMode(mode) {
-  calculatorState.diffDisplayMode = mode === 'percent' ? 'percent' : 'absolute';
+export function getSelectedAttackKeys(slotId) {
+  return [...(findSlot(slotId)?.selectedAttackKeys || [])];
 }
 
-export function setSelectedWeapon(slot, weapon) {
-  const normalizedSlot = normalizeSlot(slot);
-  calculatorState[getWeaponStateKey(normalizedSlot)] = weapon || null;
-  calculatorState.selectedAttackKeys[normalizedSlot] = getDefaultSelectedAttackKeys(weapon);
-  calculatorState.attackHitCounts[normalizedSlot] = buildInitialHitCounts(
-    weapon,
-    calculatorState.selectedAttackKeys[normalizedSlot]
-  );
-}
-
-export function getSelectedAttackKeys(slot = 'A') {
-  return [...calculatorState.selectedAttackKeys[normalizeSlot(slot)]];
-}
-
-export function setSelectedAttack(slot, attackKey, checked) {
-  const normalizedSlot = normalizeSlot(slot);
-  const selectedKeys = calculatorState.selectedAttackKeys[normalizedSlot];
-  const existingIndex = selectedKeys.indexOf(attackKey);
+export function setSelectedAttack(slotId, attackKey, checked) {
+  const slot = findSlot(slotId);
+  if (!slot) return;
+  const existingIndex = slot.selectedAttackKeys.indexOf(attackKey);
 
   if (checked) {
     if (existingIndex === -1) {
-      selectedKeys.push(attackKey);
+      slot.selectedAttackKeys.push(attackKey);
     }
 
-    if (calculatorState.attackHitCounts[normalizedSlot][attackKey] === undefined) {
-      calculatorState.attackHitCounts[normalizedSlot][attackKey] =
-        defaultHitCount(calculatorState[getWeaponStateKey(normalizedSlot)], attackKey);
+    if (slot.attackHitCounts[attackKey] === undefined) {
+      slot.attackHitCounts[attackKey] = defaultHitCount(slot.weapon, attackKey);
     }
     return;
   }
 
   if (existingIndex !== -1) {
-    selectedKeys.splice(existingIndex, 1);
+    slot.selectedAttackKeys.splice(existingIndex, 1);
   }
 
-  delete calculatorState.attackHitCounts[normalizedSlot][attackKey];
+  delete slot.attackHitCounts[attackKey];
 }
 
-export function toggleSelectedAttack(slot, attackKey) {
-  const normalizedSlot = normalizeSlot(slot);
-  const isSelected = calculatorState.selectedAttackKeys[normalizedSlot].includes(attackKey);
-  setSelectedAttack(normalizedSlot, attackKey, !isSelected);
-}
-
-export function getSelectedAttacks(slot = 'A') {
-  const weapon = getWeaponForSlot(slot);
-  if (!weapon?.rows) {
+export function getSelectedAttacks(slotId) {
+  const slot = findSlot(slotId);
+  if (!slot?.weapon?.rows) {
     return [];
   }
 
-  const selectedKeySet = new Set(getSelectedAttackKeys(slot));
-  return weapon.rows.filter((row) => selectedKeySet.has(getAttackRowKey(row)));
+  const selectedKeySet = new Set(slot.selectedAttackKeys);
+  return slot.weapon.rows.filter((row) => selectedKeySet.has(getAttackRowKey(row)));
 }
 
-export function getAttackHitCounts(slot = 'A', selectedAttacks = getSelectedAttacks(slot)) {
-  const normalizedSlot = normalizeSlot(slot);
-  return selectedAttacks.map((attack) => {
-    const attackKey = getAttackRowKey(attack);
-    return calculatorState.attackHitCounts[normalizedSlot][attackKey] ?? 1;
-  });
+export function getAttackHitCounts(slotId, selectedAttacks = getSelectedAttacks(slotId)) {
+  const slot = findSlot(slotId);
+  return selectedAttacks.map((attack) => slot?.attackHitCounts[getAttackRowKey(attack)] ?? 1);
 }
 
-export function adjustAttackHitCount(slot, attackKey, delta) {
-  const normalizedSlot = normalizeSlot(slot);
-  const currentValue = calculatorState.attackHitCounts[normalizedSlot][attackKey] ?? 1;
+export function adjustAttackHitCount(slotId, attackKey, delta) {
+  const slot = findSlot(slotId);
+  if (!slot) return 0;
+  const currentValue = slot.attackHitCounts[attackKey] ?? 1;
   // 0 hits: the attack misses (e.g. the projectile misses, its explosion hits).
   // Pellet attacks: at most the pellets of one shot.
-  const max = getAttackPellets(normalizedSlot, attackKey) || Infinity;
+  const max = getAttackPellets(slotId, attackKey) || Infinity;
   const nextValue = Math.min(max, Math.max(0, currentValue + delta));
-  calculatorState.attackHitCounts[normalizedSlot][attackKey] = nextValue;
+  slot.attackHitCounts[attackKey] = nextValue;
   return nextValue;
+}
+
+// Inputs of the damage math for every weapon slot
+export function getSlotInputs() {
+  return calculatorState.weapons.map((slot) => {
+    const selectedAttacks = getSelectedAttacks(slot.id);
+    return {
+      id: slot.id,
+      weapon: slot.weapon,
+      selectedAttacks,
+      hitCounts: getAttackHitCounts(slot.id, selectedAttacks)
+    };
+  });
 }
 
 export function setSelectedEnemy(enemy) {
   calculatorState.selectedEnemy = enemy || null;
   calculatorState.selectedZoneIndex = getPreferredZoneIndex(enemy);
   if (enemy) {
-    calculatorState.compareView = 'focused';
+    calculatorState.enemyView = 'focused';
   }
 }
 

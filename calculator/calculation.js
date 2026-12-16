@@ -7,11 +7,14 @@ import {
   getEnemyOptions,
   getSelectedAttacks,
   getSelectedZone,
-  getWeaponForSlot
+  getSlotInputs,
+  getWeaponForSlot,
+  getWeaponSlotIds,
+  slotLabel
 } from './data.js';
 import { buildHallOfFameEntries, buildOverviewRows, getAttackRowKey } from './compare-utils.js';
 import { getMainZone, getZoneDisplayedShots, getZoneOutcomeKind, summarizeZoneDamage } from './zone-damage.js';
-import { renderEnemyDetails } from './rendering.js';
+import { createSlotBadge, renderEnemyDetails } from './rendering.js';
 
 function getEmptyCalculationMessage(slot) {
   const weapon = getWeaponForSlot(slot);
@@ -20,9 +23,7 @@ function getEmptyCalculationMessage(slot) {
   const selectedAttacks = getSelectedAttacks(slot);
 
   if (!weapon) {
-    return calculatorState.mode === 'compare'
-      ? `Select weapon ${slot}`
-      : 'Select a weapon to see calculations';
+    return 'Add a weapon to see calculations';
   }
 
   if (!enemy) {
@@ -34,15 +35,13 @@ function getEmptyCalculationMessage(slot) {
   }
 
   if (selectedAttacks.length === 0) {
-    return calculatorState.mode === 'compare'
-      ? `Select one or more attack rows for weapon ${slot}`
-      : 'Select weapon attack(s) to see calculations';
+    return `Select one or more attack rows of ${weapon.name}`;
   }
 
   return 'Select weapon attack(s) and an enemy zone to see calculations';
 }
 
-export function calculateDamage(slot = 'A') {
+export function calculateDamage(slot) {
   const weapon = getWeaponForSlot(slot);
   const enemy = calculatorState.selectedEnemy;
   const zone = getSelectedZone();
@@ -397,14 +396,11 @@ function renderComparePanel(container, slot, results) {
   const heading = document.createElement('div');
   heading.className = 'calc-compare-heading';
 
-  const badge = document.createElement('span');
-  badge.className = `calc-compare-slot-badge calc-compare-slot-badge-${slot.toLowerCase()}`;
-  badge.textContent = slot;
-  heading.appendChild(badge);
+  heading.appendChild(createSlotBadge(slot));
 
   const title = document.createElement('div');
   title.className = 'calc-compare-title';
-  title.textContent = results?.weapon?.name || `Weapon ${slot}`;
+  title.textContent = getWeaponForSlot(slot)?.name || `Weapon ${slotLabel(slot)}`;
   heading.appendChild(title);
 
   panel.appendChild(heading);
@@ -435,8 +431,7 @@ function formatHallOfFameValue(value) {
 }
 
 function getHallOfFameOutcomeLabel(entry) {
-  const winnerMetrics = entry.row?.metrics?.bySlot?.[entry.metric.winner];
-  const outcomeKind = winnerMetrics?.outcomeKind;
+  const outcomeKind = entry.row?.metrics?.bySlot?.[entry.slotId]?.outcomeKind;
   if (!outcomeKind) {
     return entry.row?.zone?.zone_name === 'Main' ? 'Main' : 'Unavailable';
   }
@@ -444,27 +439,22 @@ function getHallOfFameOutcomeLabel(entry) {
   return capitalizeWord(outcomeKind === 'fatal' ? 'Kill' : outcomeKind);
 }
 
-function buildHallOfFameDiffText(entry) {
-  const { metric } = entry;
-  if (metric.displayMetric.kind === 'one-sided') {
-    return `${metric.winner} Only`;
+function buildHallOfFameAdvantageText(entry) {
+  if (entry.advantage.kind === 'only') {
+    return 'only weapon that damages it';
   }
 
-  const magnitude = Math.abs(metric.displayMetric.value);
-  if (metric.displayMode === 'percent') {
-    return `${metric.winner} by ${magnitude.toFixed(1).replace(/\.0$/, '')}%`;
-  }
-
-  return `${metric.winner} by ${magnitude} shot${magnitude === 1 ? '' : 's'}`;
+  const margin = entry.advantage.margin;
+  return `${margin} shot${margin === 1 ? '' : 's'} fewer than the next best`;
 }
 
-function appendHallOfFameEntry(list, entry) {
+function appendHallOfFameEntry(list, entry, slotIds) {
   const item = document.createElement('div');
   item.className = 'calc-hof-entry';
 
   const header = document.createElement('div');
   header.className = 'calc-hof-entry-header';
-  header.textContent = `${entry.row.enemyName} — ${entry.row.zone?.zone_name || 'Zone'}`;
+  header.textContent = `${entry.row.enemyName} — ${entry.row.zone?.wikiPart?.replace(/\s*\(\d+\)$/, '') || entry.row.zone?.zone_name || 'Zone'}`;
   item.appendChild(header);
 
   const meta = document.createElement('div');
@@ -474,30 +464,25 @@ function appendHallOfFameEntry(list, entry) {
 
   const values = document.createElement('div');
   values.className = 'calc-hof-entry-values';
-
-  const aMetrics = entry.row.metrics?.bySlot?.A;
-  const bMetrics = entry.row.metrics?.bySlot?.B;
-  values.textContent = `A Shots: ${formatHallOfFameValue(aMetrics?.shotsToKill)} • B Shots: ${formatHallOfFameValue(bMetrics?.shotsToKill)} • ${buildHallOfFameDiffText(entry)}`;
+  const shots = slotIds.map((slotId) =>
+    `${slotLabel(slotId)}: ${formatHallOfFameValue(entry.row.metrics?.bySlot?.[slotId]?.shotsToKill)}`);
+  values.textContent = `Shots ${shots.join(' • ')} — ${buildHallOfFameAdvantageText(entry)}`;
   item.appendChild(values);
 
   list.appendChild(item);
 }
 
-function renderHallOfFamePanel(container, slot, weaponName, entries) {
+function renderHallOfFamePanel(container, slotId, entries, slotIds) {
   const panel = document.createElement('section');
   panel.className = 'calc-compare-panel calc-hof-panel';
 
   const heading = document.createElement('div');
   heading.className = 'calc-compare-heading';
-
-  const badge = document.createElement('span');
-  badge.className = `calc-compare-slot-badge calc-compare-slot-badge-${slot.toLowerCase()}`;
-  badge.textContent = slot;
-  heading.appendChild(badge);
+  heading.appendChild(createSlotBadge(slotId));
 
   const title = document.createElement('div');
   title.className = 'calc-compare-title';
-  title.textContent = weaponName ? `${weaponName} hall of fame` : `Weapon ${slot} hall of fame`;
+  title.textContent = `${getWeaponForSlot(slotId)?.name || `Weapon ${slotLabel(slotId)}`}: best zones against the other weapons`;
   heading.appendChild(title);
 
   panel.appendChild(heading);
@@ -506,56 +491,42 @@ function renderHallOfFamePanel(container, slot, weaponName, entries) {
   body.className = 'calc-compare-body calc-hof-body';
   panel.appendChild(body);
 
-  if (!weaponName) {
-    const emptyState = document.createElement('div');
-    emptyState.className = 'muted';
-    emptyState.textContent = `Select weapon ${slot} to compare the full roster`;
-    body.appendChild(emptyState);
-    container.appendChild(panel);
-    return;
-  }
-
   if (entries.length === 0) {
     const emptyState = document.createElement('div');
     emptyState.className = 'muted';
-    emptyState.textContent = 'No overall wins are available for the current attacks and scope';
+    emptyState.textContent = 'No zone where this weapon needs fewer shots than every other weapon';
     body.appendChild(emptyState);
     container.appendChild(panel);
     return;
   }
 
-  entries.forEach((entry) => appendHallOfFameEntry(body, entry));
+  entries.forEach((entry) => appendHallOfFameEntry(body, entry, slotIds));
   container.appendChild(panel);
 }
 
+// Overview: with two or more weapons, each weapon's best zones against the others
 function renderOverviewCalculation(container) {
-  const weaponA = getWeaponForSlot('A');
-  const weaponB = getWeaponForSlot('B');
-  const selectedAttacksA = getSelectedAttacks('A');
-  const selectedAttacksB = getSelectedAttacks('B');
+  const slots = getSlotInputs();
+  const slotIds = slots.map((slot) => slot.id);
+  if (slotIds.length < 2) {
+    appendEmptyCalculationState(container, slotIds[0]);
+    if (slotIds.length === 1) {
+      container.lastChild.textContent = 'Add a second weapon to see where each weapon does best';
+    }
+    return;
+  }
 
   const rows = buildOverviewRows({
     units: getEnemyOptions(),
     scope: calculatorState.overviewScope,
-    weaponA,
-    weaponB,
-    selectedAttacksA,
-    selectedAttacksB,
-    hitCountsA: getAttackHitCounts('A', selectedAttacksA),
-    hitCountsB: getAttackHitCounts('B', selectedAttacksB)
+    slots
   });
 
-  const hallOfFame = buildHallOfFameEntries(rows, {
-    diffDisplayMode: calculatorState.diffDisplayMode,
-    limit: 5
-  });
+  const hallOfFame = buildHallOfFameEntries(rows, { slotIds, limit: 5 });
 
   const wrapper = document.createElement('div');
   wrapper.className = 'calc-compare-results calc-overview-results';
-
-  renderHallOfFamePanel(wrapper, 'A', weaponA?.name, hallOfFame.A);
-  renderHallOfFamePanel(wrapper, 'B', weaponB?.name, hallOfFame.B);
-
+  slotIds.forEach((slotId) => renderHallOfFamePanel(wrapper, slotId, hallOfFame[slotId], slotIds));
   container.appendChild(wrapper);
 }
 
@@ -567,27 +538,30 @@ export function renderCalculation() {
 
   container.innerHTML = '';
 
-  if (calculatorState.mode === 'compare') {
-    if (calculatorState.compareView === 'overview') {
-      renderOverviewCalculation(container);
+  if (calculatorState.enemyView === 'overview') {
+    renderOverviewCalculation(container);
+    return;
+  }
+
+  const slotIds = getWeaponSlotIds();
+  if (slotIds.length === 0) {
+    appendEmptyCalculationState(container, null);
+    return;
+  }
+
+  if (slotIds.length === 1) {
+    const results = calculateDamage(slotIds[0]);
+    if (!results) {
+      appendEmptyCalculationState(container, slotIds[0]);
       return;
     }
-
-    const compareWrapper = document.createElement('div');
-    compareWrapper.className = 'calc-compare-results';
-
-    renderComparePanel(compareWrapper, 'A', calculateDamage('A'));
-    renderComparePanel(compareWrapper, 'B', calculateDamage('B'));
-
-    container.appendChild(compareWrapper);
+    renderCalculationContent(container, slotIds[0], results);
     return;
   }
 
-  const results = calculateDamage('A');
-  if (!results) {
-    appendEmptyCalculationState(container, 'A');
-    return;
-  }
-
-  renderCalculationContent(container, 'A', results);
+  // One panel per weapon
+  const compareWrapper = document.createElement('div');
+  compareWrapper.className = 'calc-compare-results';
+  slotIds.forEach((slotId) => renderComparePanel(compareWrapper, slotId, calculateDamage(slotId)));
+  container.appendChild(compareWrapper);
 }

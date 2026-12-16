@@ -1,42 +1,63 @@
-// calculator/rendering.js — render selected weapon and enemy details
+// calculator/rendering.js — render the calculator's weapon table and enemy zone table
 import { renderWeaponCell, renderWeaponValueCell, displayColumns, WEAPON_COLUMN } from '../weapons/table.js';
 import { renderUnitCell, renderZoneCell, hideZonePreview, ZONE_COLUMNS } from '../enemies/table.js';
 import {
-  getOverviewScopeOptions,
-  getAttackHitCounts,
   calculatorState,
   getEnemyOptions,
+  getOverviewScopeOptions,
   getSelectedAttackKeys,
-  getSelectedAttacks,
-  getWeaponForSlot,
-  setDiffDisplayMode,
+  getSlotInputs,
+  getWeaponSlotIds,
+  removeWeapon,
   setEnemyGroupMode,
   setOverviewScope,
   setSelectedAttack,
   setSelectedZoneIndex,
+  slotColorIndex,
+  slotLabel,
   toggleEnemySort
 } from './data.js';
 import {
   buildOverviewRows,
-  buildAttackUnionRows,
-  buildZoneComparisonMetrics,
-  getDiffDisplayMetric,
+  buildZoneMetrics,
   getAttackRowKey,
   getOutcomeGroupingSlot,
+  shotsSortKey,
   sortEnemyZoneRows
 } from './compare-utils.js';
 import { renderCalculation } from './calculation.js';
 import { state as weaponsState } from '../weapons/data.js';
 import { getMainZone, getZoneOutcomeDescription, getZoneOutcomeLabel } from './zone-damage.js';
 
-// The zone columns are the ones of the Enemy Data tab
-const ENEMY_BASE_COLUMNS = ZONE_COLUMNS;
-
 function createPlaceholder(container, text) {
   const noData = document.createElement('div');
   noData.textContent = text;
   noData.style.color = 'var(--muted)';
   container.appendChild(noData);
+}
+
+function multipleWeapons() {
+  return calculatorState.weapons.length > 1;
+}
+
+// Letter badge of a weapon slot (A, B, C, ...), shown when the calculator has more than one weapon
+export function createSlotBadge(slotId) {
+  const badge = document.createElement('span');
+  badge.className = `calc-compare-slot-badge calc-slot-color-${slotColorIndex(slotId)}`;
+  badge.textContent = slotLabel(slotId);
+  return badge;
+}
+
+function refreshResults() {
+  renderEnemyDetails();
+  renderCalculation();
+}
+
+function renderAllDetails() {
+  document.getElementById('calculator-clear-weapons')
+    ?.classList.toggle('hidden', calculatorState.weapons.length < 2);
+  renderWeaponDetails();
+  refreshResults();
 }
 
 function appendOutcomeBadge(cell, outcomeKind) {
@@ -53,134 +74,69 @@ function appendOutcomeBadge(cell, outcomeKind) {
   cell.appendChild(badge);
 }
 
-function formatPercentDiff(value) {
-  const prefix = value > 0 ? '+' : '';
-  return `${prefix}${value.toFixed(1).replace(/\.0$/, '')}%`;
-}
-
-function createDiffValueNode(diffMetric, diffDisplayMode = 'absolute') {
-  const diffValue = document.createElement('span');
-  diffValue.className = 'calc-derived-value calc-diff-value';
-  const displayMetric = getDiffDisplayMetric(diffMetric, diffDisplayMode);
-
-  if (displayMetric.kind === 'unavailable') {
-    diffValue.textContent = '-';
-    diffValue.classList.add('muted');
-    return diffValue;
-  }
-
-  if (displayMetric.kind === 'one-sided') {
-    diffValue.classList.add('calc-diff-special');
-    diffValue.classList.add(displayMetric.winner === 'B' ? 'calc-diff-better' : 'calc-diff-worse');
-    diffValue.textContent = `${displayMetric.winner} Only`;
-    return diffValue;
-  }
-
-  const value = displayMetric.value;
-  if (value < 0) {
-    diffValue.classList.add('calc-diff-better');
-  } else if (value > 0) {
-    diffValue.classList.add('calc-diff-worse');
-  } else {
-    diffValue.classList.add('calc-diff-neutral');
-  }
-
-  if (diffDisplayMode === 'percent') {
-    diffValue.textContent = formatPercentDiff(value);
-    return diffValue;
-  }
-
-  diffValue.textContent = value > 0 ? `+${value}` : String(value);
-  return diffValue;
-}
-
-function getDiffMetricTitle(diffMetric, diffDisplayMode = 'absolute') {
-  const displayMetric = getDiffDisplayMetric(diffMetric, diffDisplayMode);
-  if (displayMetric.kind === 'unavailable') {
-    if (diffDisplayMode === 'percent') {
-      return 'Percent diff unavailable when either side is unavailable or A has no positive baseline';
-    }
-    return 'Diff unavailable when either side is unavailable';
-  }
-
-  if (displayMetric.kind === 'one-sided') {
-    return `Only weapon ${displayMetric.winner} can damage this part with the current selection (${displayMetric.winner} shots: ${displayMetric.displayValue})`;
-  }
-
-  return diffDisplayMode === 'percent'
-    ? 'Percent diff = ((B - A) / A) × 100'
-    : 'Diff = B - A';
-}
-
-function getMetricTitle(slot, slotMetrics) {
-  if (!slotMetrics?.weapon) {
-    return calculatorState.mode === 'compare'
-      ? `Select weapon ${slot}`
-      : 'Select a weapon';
-  }
-
+function getMetricTitle(slotId, slotMetrics) {
+  const name = slotMetrics?.weapon?.name || 'this weapon';
   if (slotMetrics.selectedAttackCount === 0) {
-    return calculatorState.mode === 'compare'
-      ? `Select one or more attack rows for weapon ${slot}`
-      : 'Select one or more attack rows';
+    return `Select one or more attack rows of ${name}`;
   }
 
   if (!slotMetrics.damagesZone) {
-    return calculatorState.mode === 'compare'
-      ? `Weapon ${slot}'s selected attacks do not damage this part or main health through it`
-      : 'Selected attacks do not damage this part or main health through it';
+    return `The selected attacks of ${name} do not damage this part or main health through it`;
   }
 
   if (slotMetrics.outcomeKind === 'utility' && slotMetrics.mainCapped) {
     return 'This part breaks before main would die, and its damage to main is capped by its health (MainCap)';
   }
 
-  const outcomeDescription = getZoneOutcomeDescription(slotMetrics.outcomeKind);
-  return outcomeDescription || null;
+  return getZoneOutcomeDescription(slotMetrics.outcomeKind) || null;
 }
 
-function appendWeaponSelectionCell(tr, { slot, attackRow, attackKey }) {
+// ---------- Weapon table ----------
+
+function appendWeaponSelectionCell(tr, slotId, attackKey) {
   const td = document.createElement('td');
-  td.style.padding = '4px 10px';
-  td.style.borderBottom = '1px solid var(--border)';
   td.style.width = '1%'; // as narrow as the control
   td.style.textAlign = 'center';
 
   const checkbox = document.createElement('input');
   checkbox.type = 'checkbox';
-  checkbox.disabled = !attackRow;
-  checkbox.checked = attackRow ? getSelectedAttackKeys(slot).includes(attackKey) : false;
-
-  if (!attackRow) {
-    checkbox.title = `Weapon ${slot} does not have this attack row`;
-  }
-
+  checkbox.checked = getSelectedAttackKeys(slotId).includes(attackKey);
   checkbox.addEventListener('change', () => {
-    setSelectedAttack(slot, attackKey, checkbox.checked);
-    renderEnemyDetails();
-    renderCalculation();
+    setSelectedAttack(slotId, attackKey, checkbox.checked);
+    refreshResults();
   });
 
   td.appendChild(checkbox);
   tr.appendChild(td);
-
   return checkbox;
 }
 
-function getWeaponDisplayRows() {
-  const weaponA = getWeaponForSlot('A');
-  const weaponB = getWeaponForSlot('B');
+// Weapon card of the Weapon Data tab, with the slot letter and a Remove button
+function renderSlotWeaponCell(slotId, weapon, rowSpan) {
+  const cell = renderWeaponCell(weapon);
+  cell.rowSpan = rowSpan;
+  cell.classList.add('calc-weapon-card');
+  // A click on the weapon card does not toggle an attack
+  cell.addEventListener('click', (event) => event.stopPropagation());
+  cell.style.cursor = 'default';
 
-  if (calculatorState.mode === 'compare') {
-    return buildAttackUnionRows(weaponA, weaponB);
-  }
-
-  return (weaponA?.rows || []).map((row) => ({
-    key: getAttackRowKey(row),
-    displayRow: row,
-    rowA: row,
-    rowB: null
-  }));
+  const head = document.createElement('div');
+  head.className = 'calc-weapon-card-head';
+  if (multipleWeapons()) head.appendChild(createSlotBadge(slotId));
+  const name = cell.querySelector('.name-link');
+  if (name) head.appendChild(name);
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'calc-weapon-remove';
+  remove.textContent = '×';
+  remove.title = `Remove ${weapon.name} from the calculator`;
+  remove.addEventListener('click', () => {
+    removeWeapon(slotId);
+    renderAllDetails();
+  });
+  head.appendChild(remove);
+  cell.prepend(head);
+  return cell;
 }
 
 export function renderWeaponDetails() {
@@ -191,22 +147,8 @@ export function renderWeaponDetails() {
 
   container.innerHTML = '';
 
-  const compareMode = calculatorState.mode === 'compare';
-  const weaponA = getWeaponForSlot('A');
-  const weaponB = getWeaponForSlot('B');
-  if ((!compareMode && !weaponA) || (compareMode && !weaponA && !weaponB)) {
-    createPlaceholder(
-      container,
-      compareMode
-        ? 'Select weapon A and/or weapon B to view details'
-        : 'Select a weapon to view details'
-    );
-    return;
-  }
-
-  const rows = getWeaponDisplayRows();
-  if (rows.length === 0) {
-    createPlaceholder(container, 'No attack rows available for the selected weapon(s)');
+  if (calculatorState.weapons.length === 0) {
+    createPlaceholder(container, 'Add a weapon to view details. Pinned weapons are added too.');
     return;
   }
 
@@ -215,157 +157,95 @@ export function renderWeaponDetails() {
   table.style.borderCollapse = 'collapse';
   table.className = 'calculator-table';
 
+  // Same columns as the Weapon Data tab: Weapon card, selection checkbox, attack columns
+  const headers = displayColumns().filter((header) => header !== WEAPON_COLUMN);
   const thead = document.createElement('thead');
   const headerRow = document.createElement('tr');
-
-  // Weapon card first, then the selection checkboxes
-  if (!compareMode) {
-    const th = document.createElement('th');
-    th.textContent = 'Weapon';
-    th.style.width = '1%'; // the card's own width; spare width goes to the attack columns
-    th.style.padding = '4px 10px';
-    th.style.textAlign = 'left';
-    th.style.borderBottom = '2px solid var(--border)';
-    th.style.color = 'var(--muted)';
-    headerRow.appendChild(th);
-  }
-
-  const selectionHeaders = compareMode ? ['A', 'B'] : [''];
-  selectionHeaders.forEach((label) => {
+  [
+    { label: 'Weapon', width: '1%' },
+    { label: '', width: '1%' },
+    ...headers.map((header) => ({ label: header === weaponsState.keys.atkTypeKey ? 'Attack' : header }))
+  ].forEach(({ label, width }) => {
     const th = document.createElement('th');
     th.textContent = label;
-    th.style.padding = '4px 10px';
-    th.style.textAlign = 'center';
-    th.style.borderBottom = '2px solid var(--border)';
-    th.style.color = 'var(--muted)';
-    th.style.width = '1%'; // as narrow as the control
+    if (width) th.style.width = width;
     headerRow.appendChild(th);
   });
-
-  // Same columns as the Weapon Data tab: a Weapon card (single mode only), then the attack columns
-  const headers = displayColumns().filter((header) => header !== WEAPON_COLUMN);
-  const columnLabels = [...headers.map((header) =>
-    header === weaponsState.keys.atkTypeKey ? 'Attack' : header)];
-
-  columnLabels.forEach((label) => {
-    const th = document.createElement('th');
-    th.textContent = label;
-    th.style.padding = '4px 10px';
-    th.style.textAlign = 'left';
-    th.style.borderBottom = '2px solid var(--border)';
-    th.style.color = 'var(--muted)';
-    headerRow.appendChild(th);
-  });
-
   thead.appendChild(headerRow);
   table.appendChild(thead);
 
   const tbody = document.createElement('tbody');
+  calculatorState.weapons.forEach(({ id: slotId, weapon }) => {
+    const rows = weapon?.rows || [];
+    rows.forEach((row, rowIndex) => {
+      const tr = document.createElement('tr');
+      if (rowIndex === 0) {
+        tr.classList.add('group-start');
+        tr.appendChild(renderSlotWeaponCell(slotId, weapon, rows.length));
+      }
 
-  rows.forEach((entry, rowIndex) => {
-    const tr = document.createElement('tr');
-    const displayRow = entry.displayRow;
-    const attackKey = entry.key;
-
-    if (!compareMode && rowIndex === 0) {
-      const weaponCell = renderWeaponCell(weaponA);
-      weaponCell.rowSpan = rows.length;
-      // A click on the weapon card does not toggle an attack
-      weaponCell.addEventListener('click', (event) => event.stopPropagation());
-      weaponCell.style.cursor = 'default';
-      tr.appendChild(weaponCell);
-    }
-
-    const checkboxA = appendWeaponSelectionCell(tr, {
-      slot: 'A',
-      attackRow: entry.rowA,
-      attackKey
-    });
-
-    let checkboxB = null;
-    if (compareMode) {
-      checkboxB = appendWeaponSelectionCell(tr, {
-        slot: 'B',
-        attackRow: entry.rowB,
-        attackKey
-      });
-    }
-
-    if (!compareMode) {
+      const attackKey = getAttackRowKey(row);
+      const checkbox = appendWeaponSelectionCell(tr, slotId, attackKey);
       tr.style.cursor = 'pointer';
       tr.addEventListener('click', (event) => {
-        if (event.target !== checkboxA) {
-          checkboxA.checked = !checkboxA.checked;
-          setSelectedAttack('A', attackKey, checkboxA.checked);
-          renderEnemyDetails();
-          renderCalculation();
-        }
+        if (event.target === checkbox) return;
+        checkbox.checked = !checkbox.checked;
+        setSelectedAttack(slotId, attackKey, checkbox.checked);
+        refreshResults();
       });
-    } else {
-      const availableSlots = [entry.rowA ? 'A' : null, entry.rowB ? 'B' : null].filter(Boolean);
-      if (availableSlots.length === 1) {
-        tr.style.cursor = 'pointer';
-        tr.addEventListener('click', (event) => {
-          if (event.target === checkboxA || event.target === checkboxB) {
-            return;
-          }
 
-          const slot = availableSlots[0];
-          const targetCheckbox = slot === 'A' ? checkboxA : checkboxB;
-          if (!targetCheckbox) {
-            return;
-          }
+      headers.forEach((header) => {
+        tr.appendChild(renderWeaponValueCell(header, row));
+      });
 
-          targetCheckbox.checked = !targetCheckbox.checked;
-          setSelectedAttack(slot, attackKey, targetCheckbox.checked);
-          renderEnemyDetails();
-          renderCalculation();
-        });
-      }
-    }
-
-    headers.forEach((header) => {
-      tr.appendChild(renderWeaponValueCell(header, displayRow));
+      tbody.appendChild(tr);
     });
-
-    tbody.appendChild(tr);
   });
 
   table.appendChild(tbody);
   container.appendChild(table);
 }
 
-function getEnemyColumns() {
-  if (calculatorState.mode === 'compare') {
-    return [
-      ...ENEMY_BASE_COLUMNS,
-      { key: 'shotsA', label: 'A Shots' },
-      { key: 'shotsB', label: 'B Shots' },
-      { key: 'shotsDiff', label: 'Diff Shots' }
-    ];
-  }
+// ---------- Enemy zone table ----------
 
-  return [
-    ...ENEMY_BASE_COLUMNS,
-    { key: 'shots', label: 'Shots' }
-  ];
+// One Shots column per weapon; with one weapon it is just "Shots"
+function getShotsColumns() {
+  return getWeaponSlotIds().map((slotId) => ({
+    key: shotsSortKey(slotId),
+    slotId,
+    label: 'Shots',
+    title: calculatorState.weapons.find((slot) => slot.id === slotId)?.weapon?.name || ''
+  }));
 }
 
 function getOverviewColumns() {
-  const baseColumns = [
+  return [
     ...(calculatorState.overviewScope === 'All'
       ? [{ key: 'faction', label: 'Faction' }]
       : []),
     { key: 'enemy', label: 'Enemy' },
-    ...ENEMY_BASE_COLUMNS
+    ...ZONE_COLUMNS
   ];
+}
 
-  return [
-    ...baseColumns,
-    { key: 'shotsA', label: 'A Shots' },
-    { key: 'shotsB', label: 'B Shots' },
-    { key: 'shotsDiff', label: 'Diff Shots' }
-  ];
+function appendSortableHeader(headerRow, column, rerender) {
+  const th = document.createElement('th');
+  if (column.slotId && multipleWeapons()) {
+    th.appendChild(createSlotBadge(column.slotId));
+    th.appendChild(document.createTextNode(` ${column.label}`));
+  } else {
+    th.textContent = column.label;
+  }
+  if (column.title) th.title = column.title;
+  th.classList.add('sortable');
+  if (calculatorState.enemySort.key === column.key) {
+    th.classList.add(`sort-${calculatorState.enemySort.dir}`);
+  }
+  th.addEventListener('click', () => {
+    toggleEnemySort(column.key);
+    rerender();
+  });
+  headerRow.appendChild(th);
 }
 
 function appendToolbarButtonGroup(toolbar, labelText, items, isActive, onClick) {
@@ -398,7 +278,7 @@ function renderEnemyControls(enemy) {
 
   controlsContainer.innerHTML = '';
 
-  const overviewActive = calculatorState.mode === 'compare' && calculatorState.compareView === 'overview';
+  const overviewActive = calculatorState.enemyView === 'overview';
   const hasFocusedEnemy = Boolean(enemy && enemy.zones && enemy.zones.length > 0);
   if (!overviewActive && !hasFocusedEnemy) {
     controlsContainer.classList.add('hidden');
@@ -432,162 +312,34 @@ function renderEnemyControls(enemy) {
       (value) => calculatorState.overviewScope === value,
       (value) => {
         setOverviewScope(value);
-        renderEnemyDetails();
-        renderCalculation();
-      }
-    );
-
-    appendToolbarButtonGroup(
-      toolbar,
-      'Diff:',
-      [
-        { value: 'absolute', label: 'Absolute' },
-        { value: 'percent', label: '%' }
-      ],
-      (value) => calculatorState.diffDisplayMode === value,
-      (value) => {
-        setDiffDisplayMode(value);
-        renderEnemyDetails();
-        renderCalculation();
+        refreshResults();
       }
     );
   }
 
   const note = document.createElement('span');
   note.className = 'status calculator-toolbar-note';
+  const parts = [];
   if (overviewActive) {
-    note.textContent = 'Overview is selected in the enemy dropdown. Pick a specific enemy there to return to the focused view.';
-  } else if (calculatorState.mode === 'compare') {
-    const groupingSlot = getOutcomeGroupingSlot(calculatorState.mode, calculatorState.enemySort.key);
-    note.textContent = groupingSlot === 'B'
-      ? 'Diff columns are computed as B - A. One-sided damage wins sort beyond finite deltas, and outcome grouping currently follows B because you are sorting a B column.'
-      : 'Diff columns are computed as B - A. One-sided damage wins sort beyond finite deltas, and outcome grouping follows A by default.';
-  } else {
-    note.textContent = 'Outcome grouping follows the Kill, Main, Limb, Part badge order.';
+    parts.push('Overview is selected in the enemy dropdown. Pick an enemy there to return to one enemy.');
   }
+  if (multipleWeapons()) {
+    const groupingSlot = getOutcomeGroupingSlot(calculatorState.enemySort.key, getWeaponSlotIds());
+    parts.push(`The fewest shots are highlighted. Outcome grouping follows weapon ${slotLabel(groupingSlot)} (sort a Shots column to change it).`);
+  } else if (!overviewActive) {
+    parts.push('Outcome grouping follows the Kill, Main, Limb, Part badge order.');
+  }
+  note.textContent = parts.join(' ');
   toolbar.appendChild(note);
 
   controlsContainer.appendChild(toolbar);
 }
 
-// "Pair": the zone is fatal only together with its paired zone (e.g. Hulk legs).
-// Faction and Enemy cells of the overview; null for the zone columns
-function formatOverviewBaseCell(td, row, header) {
-  if (header === 'faction') {
-    td.textContent = row.faction || '';
-    return;
-  }
-
-  if (header === 'enemy') {
-    td.textContent = row.enemyName || '';
-    return;
-  }
-
-  return null;
-}
-
-function renderOverviewDetails(container) {
-  const table = document.createElement('table');
-  table.style.width = '100%';
-  table.style.borderCollapse = 'collapse';
-  table.className = 'calculator-table';
-
-  const thead = document.createElement('thead');
-  const headerRow = document.createElement('tr');
-  const columns = getOverviewColumns();
-
-  columns.forEach((column) => {
-    const th = document.createElement('th');
-    th.textContent = column.label;
-    if (column.title) th.title = column.title;
-    th.classList.add('sortable');
-    if (calculatorState.enemySort.key === column.key) {
-      th.classList.add(`sort-${calculatorState.enemySort.dir}`);
-    }
-    th.addEventListener('click', () => {
-      toggleEnemySort(column.key);
-      renderEnemyDetails();
-    });
-    headerRow.appendChild(th);
-  });
-
-  thead.appendChild(headerRow);
-  table.appendChild(thead);
-
-  const weaponA = getWeaponForSlot('A');
-  const weaponB = getWeaponForSlot('B');
-  const selectedAttacksA = getSelectedAttacks('A');
-  const selectedAttacksB = getSelectedAttacks('B');
-  const hitCountsA = getAttackHitCounts('A', selectedAttacksA);
-  const hitCountsB = getAttackHitCounts('B', selectedAttacksB);
-
-  const overviewRows = buildOverviewRows({
-    units: getEnemyOptions(),
-    scope: calculatorState.overviewScope,
-    weaponA,
-    weaponB,
-    selectedAttacksA,
-    selectedAttacksB,
-    hitCountsA,
-    hitCountsB
-  });
-
-  if (overviewRows.length === 0) {
-    createPlaceholder(container, 'No overview rows are available for the current scope');
-    return;
-  }
-
-  const sortedRows = sortEnemyZoneRows(overviewRows, {
-    mode: 'compare',
-    sortKey: calculatorState.enemySort.key,
-    sortDir: calculatorState.enemySort.dir,
-    groupMode: calculatorState.enemySort.groupMode,
-    diffDisplayMode: calculatorState.diffDisplayMode,
-    pinMain: false
-  });
-
-  const tbody = document.createElement('tbody');
-
-  sortedRows.forEach((row) => {
-    const tr = document.createElement('tr');
-    if (row.groupStart) {
-      tr.classList.add('group-start');
-    }
-
-    columns.forEach((column) => {
-      if (column.key === 'shotsA') {
-        tr.appendChild(buildSingleMetricCell('A', row.metrics.bySlot.A));
-        return;
-      }
-
-      if (column.key === 'shotsB') {
-        tr.appendChild(buildSingleMetricCell('B', row.metrics.bySlot.B));
-        return;
-      }
-
-      if (column.key === 'shotsDiff') {
-        tr.appendChild(buildDiffMetricCell(row.metrics.diffShots, calculatorState.diffDisplayMode));
-        return;
-      }
-
-      const td = document.createElement('td');
-      if (formatOverviewBaseCell(td, row, column.key) === null) {
-        tr.appendChild(renderZoneCell(column.key, row.zone, { name: row.enemyName }, tr));
-        return;
-      }
-      tr.appendChild(td);
-    });
-
-    tbody.appendChild(tr);
-  });
-
-  table.appendChild(tbody);
-  container.appendChild(table);
-}
-
-function buildSingleMetricCell(slot, slotMetrics) {
+function buildShotsCell(slotId, metrics) {
+  const slotMetrics = metrics.bySlot[slotId];
   const td = document.createElement('td');
   td.classList.add('calc-derived-cell');
+  if (metrics.bestSlots.includes(slotId)) td.classList.add('calc-best');
 
   const content = document.createElement('div');
   content.className = 'calc-derived-inline';
@@ -604,22 +356,13 @@ function buildSingleMetricCell(slot, slotMetrics) {
   appendOutcomeBadge(content, slotMetrics.outcomeKind);
 
   td.appendChild(content);
-  td.title = getMetricTitle(slot, slotMetrics) || '';
-  return td;
-}
-
-function buildDiffMetricCell(value, diffDisplayMode = 'absolute') {
-  const td = document.createElement('td');
-  td.classList.add('calc-derived-cell', 'calc-diff-cell');
-  td.appendChild(createDiffValueNode(value, diffDisplayMode));
-  td.title = getDiffMetricTitle(value, diffDisplayMode);
+  const title = getMetricTitle(slotId, slotMetrics) || '';
+  td.title = metrics.bestSlots.includes(slotId) ? `Fewest shots. ${title}` : title;
   return td;
 }
 
 function appendEnemyRadioCell(tr, enemyName, zoneIndex) {
   const radioTd = document.createElement('td');
-  radioTd.style.padding = '4px 10px';
-  radioTd.style.borderBottom = '1px solid var(--border)';
   radioTd.style.width = '1%'; // as narrow as the control
   radioTd.style.textAlign = 'center';
 
@@ -647,6 +390,65 @@ function appendEnemyRadioCell(tr, enemyName, zoneIndex) {
   tr.appendChild(radioTd);
 }
 
+function renderOverviewDetails(container) {
+  const slots = getSlotInputs();
+  const slotIds = slots.map((slot) => slot.id);
+  const table = document.createElement('table');
+  table.style.width = '100%';
+  table.style.borderCollapse = 'collapse';
+  table.className = 'calculator-table';
+
+  const thead = document.createElement('thead');
+  const headerRow = document.createElement('tr');
+  const columns = getOverviewColumns();
+  [...columns, ...getShotsColumns()].forEach((column) => appendSortableHeader(headerRow, column, () => renderEnemyDetails()));
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const overviewRows = buildOverviewRows({
+    units: getEnemyOptions(),
+    scope: calculatorState.overviewScope,
+    slots
+  });
+
+  if (overviewRows.length === 0) {
+    createPlaceholder(container, 'No overview rows are available for the current scope');
+    return;
+  }
+
+  const sortedRows = sortEnemyZoneRows(overviewRows, {
+    slotIds,
+    sortKey: calculatorState.enemySort.key,
+    sortDir: calculatorState.enemySort.dir,
+    groupMode: calculatorState.enemySort.groupMode,
+    pinMain: false
+  });
+
+  const tbody = document.createElement('tbody');
+  sortedRows.forEach((row) => {
+    const tr = document.createElement('tr');
+    if (row.groupStart) {
+      tr.classList.add('group-start');
+    }
+
+    columns.forEach((column) => {
+      if (column.key === 'faction' || column.key === 'enemy') {
+        const td = document.createElement('td');
+        td.textContent = (column.key === 'faction' ? row.faction : row.enemyName) || '';
+        tr.appendChild(td);
+        return;
+      }
+      tr.appendChild(renderZoneCell(column.key, row.zone, row.unit || { name: row.enemyName }, tr));
+    });
+    slotIds.forEach((slotId) => tr.appendChild(buildShotsCell(slotId, row.metrics)));
+
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+}
+
 export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
   const container = document.getElementById('calculator-enemy-details');
   if (!container) {
@@ -655,7 +457,7 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
 
   container.innerHTML = '';
   hideZonePreview();
-  if (calculatorState.mode === 'compare' && calculatorState.compareView === 'overview') {
+  if (calculatorState.enemyView === 'overview') {
     renderEnemyControls(null);
     renderOverviewDetails(container);
     return;
@@ -664,10 +466,12 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
   renderEnemyControls(enemy);
 
   if (!enemy || !enemy.zones || enemy.zones.length === 0) {
-    createPlaceholder(container, 'Select an enemy to view details');
+    createPlaceholder(container, 'Select an enemy to view details. Opening a unit on the Enemy Data tab selects it too.');
     return;
   }
 
+  const slots = getSlotInputs();
+  const slotIds = slots.map((slot) => slot.id);
   const table = document.createElement('table');
   table.style.width = '100%';
   table.style.borderCollapse = 'collapse';
@@ -676,69 +480,40 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
   const thead = document.createElement('thead');
   const headerRow = document.createElement('tr');
 
+  // Unit card first, then the zone radio buttons, then the Enemy Data tab columns and the Shots columns
   const unitTh = document.createElement('th');
   unitTh.textContent = 'Unit';
   unitTh.style.width = '1%';
   headerRow.appendChild(unitTh);
 
   const radioTh = document.createElement('th');
-  radioTh.style.padding = '4px 10px';
-  radioTh.style.textAlign = 'center';
-  radioTh.style.borderBottom = '2px solid var(--border)';
-  radioTh.style.color = 'var(--muted)';
-  radioTh.style.width = '1%'; // as narrow as the control
+  radioTh.style.width = '1%';
   headerRow.appendChild(radioTh);
 
-  const columns = getEnemyColumns();
-  columns.forEach((column) => {
-    const th = document.createElement('th');
-    th.textContent = column.label;
-    if (column.title) th.title = column.title;
-    th.classList.add('sortable');
-    if (calculatorState.enemySort.key === column.key) {
-      th.classList.add(`sort-${calculatorState.enemySort.dir}`);
-    }
-    th.addEventListener('click', () => {
-      toggleEnemySort(column.key);
-      renderEnemyDetails(enemy);
-    });
-    headerRow.appendChild(th);
-  });
+  [...ZONE_COLUMNS, ...getShotsColumns()].forEach((column) => appendSortableHeader(headerRow, column, () => renderEnemyDetails(enemy)));
 
   thead.appendChild(headerRow);
   table.appendChild(thead);
 
-  const weaponA = getWeaponForSlot('A');
-  const weaponB = getWeaponForSlot('B');
-  const selectedAttacksA = getSelectedAttacks('A');
-  const selectedAttacksB = getSelectedAttacks('B');
-  const hitCountsA = getAttackHitCounts('A', selectedAttacksA);
-  const hitCountsB = getAttackHitCounts('B', selectedAttacksB);
   const enemyMainHealth = parseInt(enemy.health, 10) || 0;
   const mainZone = getMainZone(enemy.zones);
 
   const zoneRows = enemy.zones.map((zone, zoneIndex) => ({
     zone,
     zoneIndex,
-    metrics: buildZoneComparisonMetrics({
+    metrics: buildZoneMetrics({
       zone,
       mainZone,
       enemyMainHealth,
-      weaponA,
-      weaponB,
-      selectedAttacksA,
-      selectedAttacksB,
-      hitCountsA,
-      hitCountsB
+      slots
     })
   }));
 
   const sortedRows = sortEnemyZoneRows(zoneRows, {
-    mode: calculatorState.mode,
+    slotIds,
     sortKey: calculatorState.enemySort.key,
     sortDir: calculatorState.enemySort.dir,
     groupMode: calculatorState.enemySort.groupMode,
-    diffDisplayMode: 'absolute',
     pinMain: true
   });
 
@@ -760,25 +535,10 @@ export function renderEnemyDetails(enemy = calculatorState.selectedEnemy) {
 
     appendEnemyRadioCell(tr, enemy.name, zoneIndex);
 
-
-    columns.forEach((column) => {
-      if (column.key === 'shots' || column.key === 'shotsA') {
-        tr.appendChild(buildSingleMetricCell('A', metrics.bySlot.A));
-        return;
-      }
-
-      if (column.key === 'shotsB') {
-        tr.appendChild(buildSingleMetricCell('B', metrics.bySlot.B));
-        return;
-      }
-
-      if (column.key === 'shotsDiff') {
-        tr.appendChild(buildDiffMetricCell(metrics.diffShots, 'absolute'));
-        return;
-      }
-
+    ZONE_COLUMNS.forEach((column) => {
       tr.appendChild(renderZoneCell(column.key, zone, enemy, tr));
     });
+    slotIds.forEach((slotId) => tr.appendChild(buildShotsCell(slotId, metrics)));
 
     tbody.appendChild(tr);
   });

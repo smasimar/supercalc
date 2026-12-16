@@ -51,7 +51,7 @@
           <span class="ap-range-value" id="apRangeValue">0 – 10</span>
         </div>
         <div class="row">
-          <input class="input wide" id="search" placeholder="Search weapons… (use | for OR, & for AND)" />
+          <input class="input wide" id="search" placeholder="Search weapons… (apX for AP, | for OR, & for AND)" />
           <button class="button" id="resetSort">Reset sort</button>
           <button class="button" id="clearPins">Clear all pins</button>
           <span id="testBadge" class="test-badge"></span>
@@ -78,7 +78,7 @@
         <div class="row collapsible" data-collapse-key="enemy-faction" title="A subfaction chip shows only that subfaction of its faction; a faction chip alone shows the whole faction. Subfactions are from the wiki (Category:Subfactions)."><button type="button" class="label filter-toggle" aria-expanded="true">Faction / Subfaction:<span class="filter-count"></span></button><div class="chiprow faction-picker" id="enemyFactionFilters"></div></div>
         <div class="row" title="Size class from the wiki infobox"><span class="label">Size:</span><div class="chiprow" id="enemySizeFilters"></div></div>
         <div class="row">
-          <input class="input wide" id="enemySearch" placeholder="Search enemies… (matches any field)" />
+          <input class="input wide" id="enemySearch" placeholder="Search enemies… (name, faction, subfaction, size, zones; | for OR, & for AND)" />
           <button class="button" id="enemyResetSort">Reset sort</button>
           <button class="button" id="enemyToggleAll">Expand all</button>
           <span id="enemyStatusMsg" class="status"></span>
@@ -111,30 +111,15 @@
         <!-- Weapon Section -->
         <div class="calculator-section">
           <div class="row">
-            <span class="label">Mode:</span>
-            <div class="calculator-mode-toggle">
-              <button type="button" id="calculator-mode-single" class="button calculator-mode-btn is-active">Single</button>
-              <button type="button" id="calculator-mode-compare" class="button calculator-mode-btn">Compare</button>
-            </div>
-          </div>
-
-          <div class="row">
-            <span class="label" id="calculator-weapon-label-a">Weapon:</span>
+            <span class="label">Add weapon:</span>
             <div class="calculator-selector">
-              <input type="text" id="calculator-weapon-input" class="input" placeholder="Search and select a weapon..." autocomplete="off" />
+              <input type="text" id="calculator-weapon-input" class="input" placeholder="Search and add a weapon... (apX for AP, | for OR, & for AND)" autocomplete="off" />
               <div id="calculator-weapon-dropdown" class="calculator-dropdown hidden"></div>
             </div>
+            <button type="button" id="calculator-clear-weapons" class="button hidden" title="Remove all weapons from the calculator">Remove all</button>
             <div id="calculator-weapon-loading" class="loading-indicator hidden">
               <div class="spinner"></div>
               <span>Loading weapon data...</span>
-            </div>
-          </div>
-
-          <div class="row hidden" id="calculator-weapon-row-b">
-            <span class="label">Weapon B:</span>
-            <div class="calculator-selector">
-              <input type="text" id="calculator-weapon-input-b" class="input" placeholder="Search and select a second weapon..." autocomplete="off" />
-              <div id="calculator-weapon-dropdown-b" class="calculator-dropdown hidden"></div>
             </div>
           </div>
           
@@ -148,7 +133,7 @@
           <div class="row">
             <span class="label">Enemy:</span>
             <div class="calculator-selector">
-              <input type="text" id="calculator-enemy-input" class="input" placeholder="Search and select an enemy..." autocomplete="off" />
+              <input type="text" id="calculator-enemy-input" class="input" placeholder="Search and select an enemy... (faction, subfaction, size; | for OR)" autocomplete="off" />
               <div id="calculator-enemy-dropdown" class="calculator-dropdown hidden"></div>
             </div>
             <div id="calculator-enemy-loading" class="loading-indicator hidden">

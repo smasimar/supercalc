@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  addWeapon,
   adjustAttackHitCount,
   attackPellets,
   getAttackHitCounts,
+  removeWeapon,
   setSelectedAttack,
-  setSelectedWeapon
+  slotLabel
 } from '../calculator/data.js';
 import { getAttackRowKey } from '../calculator/compare-utils.js';
 
@@ -20,21 +22,32 @@ test('attackPellets reads the Pellets column (only above 1)', () => {
 });
 
 test('pellet attacks start at the full volley and stay within it', () => {
-  setSelectedWeapon('A', { name: 'Punisher', rows: [pelletRow] });
-  assert.deepEqual(getAttackHitCounts('A', [pelletRow]), [9]);
+  const slotId = addWeapon({ name: 'Punisher', rows: [pelletRow] });
+  assert.deepEqual(getAttackHitCounts(slotId, [pelletRow]), [9]);
 
   const key = getAttackRowKey(pelletRow);
-  assert.equal(adjustAttackHitCount('A', key, 1), 9);
-  assert.equal(adjustAttackHitCount('A', key, -3), 6);
-  assert.equal(adjustAttackHitCount('A', key, -20), 0);
+  assert.equal(adjustAttackHitCount(slotId, key, 1), 9);
+  assert.equal(adjustAttackHitCount(slotId, key, -3), 6);
+  assert.equal(adjustAttackHitCount(slotId, key, -20), 0);
+  removeWeapon(slotId);
 });
 
 test('other attacks start at 1 hit, also when selected later', () => {
-  setSelectedWeapon('B', { name: 'Two rows', rows: [slugRow, pelletRow] });
-  setSelectedAttack('B', getAttackRowKey(slugRow), true);
-  setSelectedAttack('B', getAttackRowKey(pelletRow), true);
-  assert.deepEqual(getAttackHitCounts('B', [slugRow, pelletRow]), [1, 9]);
-  assert.equal(adjustAttackHitCount('B', getAttackRowKey(slugRow), 5), 6);
+  const slotId = addWeapon({ name: 'Two rows', rows: [slugRow, pelletRow] });
+  setSelectedAttack(slotId, getAttackRowKey(slugRow), true);
+  setSelectedAttack(slotId, getAttackRowKey(pelletRow), true);
+  assert.deepEqual(getAttackHitCounts(slotId, [slugRow, pelletRow]), [1, 9]);
+  assert.equal(adjustAttackHitCount(slotId, getAttackRowKey(slugRow), 5), 6);
+  removeWeapon(slotId);
+});
+
+test('the calculator holds any number of weapons, each once, labeled by position', () => {
+  const ids = ['One', 'Two', 'Three'].map((name) => addWeapon({ name, rows: [slugRow] }));
+  assert.equal(addWeapon({ name: 'Two', rows: [slugRow] }), ids[1]);
+  assert.deepEqual(ids.map(slotLabel), ['A', 'B', 'C']);
+  removeWeapon(ids[0]);
+  assert.deepEqual([ids[1], ids[2]].map(slotLabel), ['A', 'B']);
+  ids.forEach(removeWeapon);
 });
 
 test('hits can be 0: a missed projectile adds no damage, its explosion still does', async () => {

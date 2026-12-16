@@ -664,11 +664,6 @@ td.atk-cell {
 .calculator-selector{
   position:relative; display:inline-block
 }
-.calculator-mode-toggle{
-  display:flex;
-  gap:8px;
-}
-.calculator-mode-btn.is-active,
 .calculator-toolbar-button.is-active{
   border-color:var(--accent);
   color:var(--text);
@@ -714,7 +709,7 @@ td.atk-cell {
 .dropdown-item:last-child{border-bottom:none}
 
 .calculator-details-panel{
-  background:#171717; border:2px solid var(--border); padding:12px; overflow-y:auto; overflow-x:hidden; width:100%; max-height:35vh
+  background:#171717; border:2px solid var(--border); padding:12px; overflow:auto; box-sizing:border-box; width:100%; max-height:35vh
 }
 #calculator-enemy-controls{
   display:flex;
@@ -1032,51 +1027,6 @@ td.atk-cell {
   background: rgba(139, 148, 158, 0.08);
 }
 
-.calc-diff-cell{
-  white-space:nowrap;
-}
-
-.calc-diff-value{
-  font-variant-numeric:tabular-nums;
-}
-
-.calc-diff-special{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:18px;
-  padding:0 6px;
-  border:1px solid currentColor;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.2px;
-}
-
-.calc-diff-sign{
-  margin-right:1px;
-}
-
-.calc-diff-better{
-  color:var(--accent-2);
-}
-
-.calc-diff-special.calc-diff-better{
-  background:rgba(63, 113, 44, 0.14);
-}
-
-.calc-diff-worse{
-  color:var(--red);
-}
-
-.calc-diff-special.calc-diff-worse{
-  background:rgba(200, 68, 46, 0.14);
-}
-
-.calc-diff-neutral{
-  color:var(--text);
-}
-
 .calc-compare-results{
   display:flex;
   flex-direction:column;
@@ -1109,17 +1059,37 @@ td.atk-cell {
   font-weight:700;
 }
 
-.calc-compare-slot-badge-a{
-  color:var(--accent);
-  border-color:rgba(255, 220, 0, 0.45);
-  background:rgba(255, 220, 0, 0.08);
-}
+.calc-compare-slot-badge{ --slot-color: var(--accent); color:var(--slot-color); border-color:color-mix(in srgb, var(--slot-color) 45%, transparent); background:color-mix(in srgb, var(--slot-color) 8%, transparent); }
+.calc-slot-color-0{ --slot-color: var(--accent); }
+.calc-slot-color-1{ --slot-color: #58a6ff; }
+.calc-slot-color-2{ --slot-color: #d2a8ff; }
+.calc-slot-color-3{ --slot-color: #3fb950; }
+.calc-slot-color-4{ --slot-color: #ff7b72; }
+.calc-slot-color-5{ --slot-color: #e3b341; }
+th .calc-compare-slot-badge{ width:18px; height:18px; font-size:11px; }
 
-.calc-compare-slot-badge-b{
-  color:#58a6ff;
-  border-color:rgba(88, 166, 255, 0.45);
-  background:rgba(88, 166, 255, 0.08);
+/* Calculator weapon card: slot letter, name, Remove button */
+.calc-weapon-card-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
 }
+.calc-weapon-remove{
+  margin-left:auto;
+  padding:0 6px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:14px;
+  line-height:18px;
+}
+.calc-weapon-remove:hover{ color:var(--red); border-color:var(--red); }
+
+/* The fewest shots among the weapons */
+.calculator-table tbody td.calc-best{ box-shadow: inset 0 0 0 1px var(--accent-2); background-color: color-mix(in srgb, var(--accent-2) 14%, transparent); }
+
+.dropdown-item-added{ opacity:.5; }
 
 .calc-compare-title{
   font-weight:700;

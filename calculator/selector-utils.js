@@ -1,15 +1,16 @@
+// The enemy dropdown always offers "Overview" (every zone of every enemy) first.
+// While the overview is shown, the input reads "Overview"; that text does not filter the enemies.
 export function getEnemyDropdownQueryState(query, {
-  mode = 'single',
-  compareView = 'focused'
+  enemyView = 'focused'
 } = {}) {
   const normalizedQuery = String(query ?? '').trim().toLowerCase();
-  const overviewActive = mode === 'compare' && compareView === 'overview';
+  const overviewActive = enemyView === 'overview';
 
   return {
     normalizedQuery,
     effectiveQuery: overviewActive && normalizedQuery === 'overview'
       ? ''
       : normalizedQuery,
-    showOverviewOption: mode === 'compare' && 'overview'.includes(normalizedQuery)
+    showOverviewOption: 'overview'.includes(normalizedQuery)
   };
 }

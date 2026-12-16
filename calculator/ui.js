@@ -1,14 +1,18 @@
 // calculator/ui.js — calculator UI components
 import {
+  addWeapon,
   calculatorState,
+  clearWeapons,
+  findWeaponSlot,
   getEnemyOptions,
   getWeaponOptions,
-  setCalculatorMode,
-  setCompareView,
-  setSelectedEnemy,
-  setSelectedWeapon
+  removeWeapon,
+  setEnemyView,
+  setSelectedEnemy
 } from './data.js';
 import { getEnemyDropdownQueryState } from './selector-utils.js';
+import { state as weaponsState, weaponMatchesQuery } from '../weapons/data.js';
+import { unitMatchesQuery } from '../enemies/data.js';
 import { renderWeaponDetails, renderEnemyDetails } from './rendering.js';
 import { renderCalculation } from './calculation.js';
 
@@ -22,15 +26,75 @@ export function setupCalculator() {
   }
   calculatorSetup = true;
 
-  setupModeToggle();
-  setupWeaponSelector('A');
-  setupWeaponSelector('B');
+  setupWeaponSelector();
   setupEnemySelector();
+  document.getElementById('calculator-clear-weapons')?.addEventListener('click', () => {
+    clearWeapons();
+    renderAll();
+  });
 
-  syncCalculatorModeUi();
+  syncPendingSelections();
+  renderAll();
+}
+
+function renderAll() {
+  document.getElementById('calculator-clear-weapons')
+    ?.classList.toggle('hidden', calculatorState.weapons.length < 2);
+  syncEnemyInputValue();
   renderWeaponDetails();
   renderEnemyDetails();
   renderCalculation();
+}
+
+// Weapons and the enemy picked on the Weapon Data and Enemy Data tabs
+// (pinned weapons, the last unit opened). They can arrive before the calculator data.
+const pendingWeaponNames = new Set();
+let pendingEnemy = null;
+
+function weaponOptionByName(name) {
+  return getWeaponOptions().find((weapon) => weapon.name === name) || null;
+}
+
+function syncPendingSelections() {
+  for (const name of [...pendingWeaponNames]) {
+    const weapon = weaponOptionByName(name);
+    if (weapon) {
+      addWeapon(weapon);
+      pendingWeaponNames.delete(name);
+    }
+  }
+  if (pendingEnemy) {
+    setSelectedEnemy(pendingEnemy);
+    pendingEnemy = null;
+  }
+}
+
+// Pinning a weapon adds it to the calculator; unpinning removes it
+let knownPins = new Set();
+
+export function syncCalculatorPins(pinnedNames) {
+  const pins = new Set(pinnedNames);
+  for (const name of pins) {
+    if (!knownPins.has(name)) pendingWeaponNames.add(name);
+  }
+  for (const name of knownPins) {
+    if (pins.has(name)) continue;
+    pendingWeaponNames.delete(name);
+    const slotId = findWeaponSlot(name);
+    if (slotId) removeWeapon(slotId);
+  }
+  knownPins = pins;
+  if (!calculatorSetup) return;
+  syncPendingSelections();
+  renderAll();
+}
+
+// Opening a unit on the Enemy Data tab selects it in the calculator
+export function setCalculatorEnemy(unit) {
+  pendingEnemy = unit || null;
+  if (!calculatorSetup) return;
+  syncPendingSelections();
+  renderAll();
 }
 
 // Call when weapon or enemy data finishes loading.
@@ -40,34 +104,12 @@ export function refreshCalculatorData() {
   }
 
   dataRefreshHandlers.forEach((handler) => handler());
-  renderWeaponDetails();
-  renderEnemyDetails();
-  renderCalculation();
-}
-
-function syncCalculatorModeUi() {
-  const calculatorContainer = document.querySelector('#tab-calculator .calculator-container');
-  const modeSingleButton = document.getElementById('calculator-mode-single');
-  const modeCompareButton = document.getElementById('calculator-mode-compare');
-  const weaponRowB = document.getElementById('calculator-weapon-row-b');
-  const weaponLabelA = document.getElementById('calculator-weapon-label-a');
-
-  const compareMode = calculatorState.mode === 'compare';
-
-  calculatorContainer?.classList.toggle('calculator-mode-compare', compareMode);
-  modeSingleButton?.classList.toggle('is-active', !compareMode);
-  modeCompareButton?.classList.toggle('is-active', compareMode);
-  weaponRowB?.classList.toggle('hidden', !compareMode);
-
-  if (weaponLabelA) {
-    weaponLabelA.textContent = compareMode ? 'Weapon A:' : 'Weapon:';
-  }
-
-  syncEnemyInputValue();
+  syncPendingSelections();
+  renderAll();
 }
 
 function getEnemyInputDisplayValue() {
-  if (calculatorState.mode === 'compare' && calculatorState.compareView === 'overview') {
+  if (calculatorState.enemyView === 'overview') {
     return 'Overview';
   }
 
@@ -81,66 +123,15 @@ function syncEnemyInputValue() {
   }
 }
 
-function setupModeToggle() {
-  const modeSingleButton = document.getElementById('calculator-mode-single');
-  const modeCompareButton = document.getElementById('calculator-mode-compare');
+// The weapon search adds the chosen weapon to the calculator
+function setupWeaponSelector() {
+  const weaponInput = document.getElementById('calculator-weapon-input');
+  const weaponDropdown = document.getElementById('calculator-weapon-dropdown');
 
-  if (!modeSingleButton || !modeCompareButton) {
+  if (!weaponInput || !weaponDropdown) {
+    console.warn('[calculator] Weapon selector DOM missing');
     return;
   }
-
-  modeSingleButton.addEventListener('click', () => {
-    if (calculatorState.mode === 'single') {
-      return;
-    }
-
-    setCalculatorMode('single');
-    syncCalculatorModeUi();
-    renderWeaponDetails();
-    renderEnemyDetails();
-    renderCalculation();
-  });
-
-  modeCompareButton.addEventListener('click', () => {
-    if (calculatorState.mode === 'compare') {
-      return;
-    }
-
-    setCalculatorMode('compare');
-    syncCalculatorModeUi();
-    renderWeaponDetails();
-    renderEnemyDetails();
-    renderCalculation();
-  });
-}
-
-function setupWeaponSelector(slot) {
-  const suffix = slot.toLowerCase();
-  const weaponInput = document.getElementById(`calculator-weapon-input-${suffix}`)
-    || (slot === 'A' ? document.getElementById('calculator-weapon-input') : null);
-  const weaponDropdown = document.getElementById(`calculator-weapon-dropdown-${suffix}`)
-    || (slot === 'A' ? document.getElementById('calculator-weapon-dropdown') : null);
-  const weaponSelector = weaponInput?.parentElement;
-
-  if (!weaponInput || !weaponDropdown || !weaponSelector) {
-    console.warn(`[calculator] Weapon selector DOM missing for slot ${slot}`);
-    return;
-  }
-
-  const clearButton = document.createElement('button');
-  clearButton.className = 'calculator-clear-btn';
-  clearButton.textContent = '×';
-  clearButton.type = 'button';
-  clearButton.addEventListener('click', (event) => {
-    event.stopPropagation();
-    weaponInput.value = '';
-    setSelectedWeapon(slot, null);
-    renderWeaponDetails();
-    renderEnemyDetails();
-    renderCalculation();
-    populateDropdown('');
-  });
-  weaponSelector.appendChild(clearButton);
 
   let isOpen = false;
 
@@ -156,15 +147,14 @@ function setupWeaponSelector(slot) {
       return;
     }
 
-    const filteredOptions = options.filter((weapon) => {
-      const type = (weapon.type || '').toLowerCase();
-      const sub = (weapon.sub || '').toLowerCase();
-      const code = (weapon.code || '').toLowerCase();
-      const name = (weapon.name || '').toLowerCase();
-      const traits = (weapon.traits || []).join(' ').toLowerCase();
-      const searchable = `${type} ${sub} ${code} ${name} ${traits}`;
-      return searchable.includes(query.toLowerCase());
-    });
+    // Same search as the Weapon Data tab ("|", "&", "apX")
+    const groupsByName = new Map(weaponsState.groups.map((group) => [group.name, group]));
+    const filteredOptions = query.trim()
+      ? options.filter((weapon) => {
+        const group = groupsByName.get(weapon.name);
+        return group ? weaponMatchesQuery(group, query) : false;
+      })
+      : options;
 
     weaponDropdown.innerHTML = '';
 
@@ -182,18 +172,22 @@ function setupWeaponSelector(slot) {
 
       const type = weapon.type || '';
       const sub = weapon.sub || '';
-      const code = weapon.code || '';
+      // Stratagems without a code have "-" in the data: show no code
+      const code = weapon.code && weapon.code !== '-' ? weapon.code : '';
       const name = weapon.name || '';
-      const displayText = `[${type}]${sub ? `[${sub}]` : ''}${code} ${name}`;
+      const displayText = `[${type}]${sub ? `[${sub}]` : ''}${[code, name].filter(Boolean).join(' ')}`;
 
+      const added = Boolean(findWeaponSlot(weapon.name));
       item.textContent = displayText;
+      if (added) {
+        item.classList.add('dropdown-item-added');
+        item.title = 'Already in the calculator';
+      }
       item.addEventListener('click', () => {
-        setSelectedWeapon(slot, weapon);
-        weaponInput.value = displayText || weapon.name;
+        addWeapon(weapon);
+        weaponInput.value = '';
         closeDropdown();
-        renderWeaponDetails();
-        renderEnemyDetails();
-        renderCalculation();
+        renderAll();
       });
       weaponDropdown.appendChild(item);
     });
@@ -263,11 +257,9 @@ function setupEnemySelector() {
   clearButton.type = 'button';
   clearButton.addEventListener('click', (event) => {
     event.stopPropagation();
-    setCompareView('focused');
+    setEnemyView('focused');
     setSelectedEnemy(null);
-    syncEnemyInputValue();
-    renderEnemyDetails();
-    renderCalculation();
+    renderAll();
     populateDropdown('');
   });
   enemySelector.appendChild(clearButton);
@@ -280,8 +272,7 @@ function setupEnemySelector() {
       effectiveQuery,
       showOverviewOption
     } = getEnemyDropdownQueryState(query, {
-      mode: calculatorState.mode,
-      compareView: calculatorState.compareView
+      enemyView: calculatorState.enemyView
     });
 
     if (!options || options.length === 0) {
@@ -293,10 +284,10 @@ function setupEnemySelector() {
       return;
     }
 
-    const filteredOptions = options.filter((enemy) =>
-      enemy.name.toLowerCase().includes(effectiveQuery) ||
-      enemy.faction.toLowerCase().includes(effectiveQuery)
-    );
+    // Same search as the Enemy Data tab (name, faction, subfaction, size, zones; "|", "&")
+    const filteredOptions = effectiveQuery
+      ? options.filter((enemy) => unitMatchesQuery(enemy, effectiveQuery))
+      : options;
 
     enemyDropdown.innerHTML = '';
 
@@ -305,11 +296,9 @@ function setupEnemySelector() {
       overviewItem.className = 'dropdown-item';
       appendDropdownLabel(overviewItem, 'Overview', '(all matching enemies)');
       overviewItem.addEventListener('click', () => {
-        setCompareView('overview');
-        syncEnemyInputValue();
+        setEnemyView('overview');
         closeDropdown();
-        renderEnemyDetails();
-        renderCalculation();
+        renderAll();
       });
       enemyDropdown.appendChild(overviewItem);
     }
@@ -325,13 +314,11 @@ function setupEnemySelector() {
     filteredOptions.forEach((enemy) => {
       const item = document.createElement('div');
       item.className = 'dropdown-item';
-      appendDropdownLabel(item, enemy.name, `(${enemy.faction})`);
+      appendDropdownLabel(item, enemy.name, `(${[enemy.faction, ...(enemy.subfactions || []), enemy.size].filter(Boolean).join(' \u00b7 ')})`);
       item.addEventListener('click', () => {
         setSelectedEnemy(enemy);
-        syncEnemyInputValue();
         closeDropdown();
-        renderEnemyDetails();
-        renderCalculation();
+        renderAll();
       });
       enemyDropdown.appendChild(item);
     });
