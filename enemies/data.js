@@ -19,6 +19,18 @@ export const enemyState = {
   expandedUnits: new Set(),
 };
 
+export const UNKNOWN_ZONE = '[unknown]';
+
+// The wiki part name, without its count ("Upper Arms (2)" -> "Upper Arms")
+export function wikiPartName(zone) {
+  return String(zone?.wikiPart || '').replace(/\s*\(\d+\)\s*$/, '').trim();
+}
+
+// Zone name to show: the wiki part name when the zone has one, else the game zone name
+export function zoneDisplayName(zone) {
+  return wikiPartName(zone) || zone?.zone_name || '';
+}
+
 export function unitKey(unit) {
   return `${unit.faction}/${unit.name}`;
 }
@@ -62,6 +74,7 @@ export function processEnemyData(data, tags = {}) {
   enemyState.units = [];
   enemyState.factionIndex.clear();
   enemyState.subfactionIndex.clear();
+  enemyState.zoneImageBase = tags?._meta?.image_base || '';
   enemyState.sizeIndex.clear();
   enemyState.searchIndex.clear();
   enemyState.patchVersion = data?._meta?.patch ?? null;
@@ -85,6 +98,15 @@ export function processEnemyData(data, tags = {}) {
         size: tags?.[factionName]?.[unitName]?.size || null
       };
       
+      // Wiki anatomy part of each zone (by zone index): name and pictures (paths relative to zoneImageBase)
+      const wikiZones = tags?.[factionName]?.[unitName]?.zones || {};
+      unit.zones.forEach((zone, index) => {
+        const wiki = wikiZones[String(index)];
+        if (!wiki) return;
+        zone.wikiPart = wiki.part;
+        if (wiki.images?.length) zone.wikiImages = wiki.images;
+      });
+
       enemyState.units.push(unit);
       unit.subfactions.forEach(sub => addToIndex(enemyState.subfactionIndex, sub, unit));
       if (unit.size) addToIndex(enemyState.sizeIndex, unit.size, unit);

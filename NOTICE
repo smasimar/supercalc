@@ -18,8 +18,10 @@ Enemy data
 
 Enemy tags
   enemies/enemytags.json
-  Wiki page, subfactions and size of each unit, from the Helldivers Wiki
-  (https://helldivers.wiki.gg/), Category:Enemies and Category:Subfactions.
+  Wiki page, subfactions, size and anatomy picture paths of each unit, from the
+  Helldivers Wiki (https://helldivers.wiki.gg/), Category:Enemies, Category:Subfactions
+  and the {{Anatomy Row}} tables. The anatomy pictures load from the wiki and are not
+  part of this project.
   Wiki content is licensed under CC BY-NC-SA 4.0
   (https://creativecommons.org/licenses/by-nc-sa/4.0/).
 

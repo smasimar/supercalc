@@ -46,6 +46,16 @@ Unit naming (duplicate loc_name):
   - Units missing from or new to the existing output file are listed before it is
     overwritten, so renames in a new dump are visible.
 
+Mounted items with no name (jetpacks, jump packs, backpacks, shields, armor plates):
+  - The dump lists them in a unit's mounted_items; their own entry has loc_name "N/A", so they
+    are not units. Their damageable zones are added to the unit that carries them.
+  - Zone name: the item's asset slug (lieutenant_jetpack), or slug_zone when the item has
+    several zones. Health -1 (the item's main health) becomes the item health.
+  - Damage to an item does not reach the unit's main health: ToMain% 0, MainCap 0. The item's
+    fatal flags (they destroy the item, not the unit) are dropped. Items in FATAL_MOUNTED_ITEMS
+    kill the carrier (no flag in the data says so) and get IsFatal.
+  - Named mounted items (Fusion Autocannon, ...) stay units of their own.
+
 Zone field filtering/renames:
   - ignore: affected_by_collision_impact, armor_angle_check, bleedout_enabled, child_zones,
             damage_multiplier, damage_multiplier_dps, explosion_verification_mode,
@@ -175,6 +185,16 @@ FATAL_KEYS = [
 # Asset slug -> zone names that are fatal by game behaviour, not by the zone flags.
 FATAL_ZONE_OVERRIDES = {
     "cyborg_gunship": {"front_left_thruster", "front_right_thruster", "back_left_thruster", "back_right_thruster"},
+}
+
+# Unnamed mounted items whose destruction kills the carrier in the game (wiki anatomy tables and
+# play), though no flag in the health data says so. Their zones get IsFatal.
+FATAL_MOUNTED_ITEMS = {
+    "lieutenant_jetpack",      # jumppack Hulk Bruiser and Hulk Scorcher
+    "conscript_jumppack",      # jump Trooper, MG Raider, Assault Raider, Commissar, Berserker
+    "conscript_backpack_lmg",  # MG Raider backpack
+    "wep_scoutwalker_rocket_left",   # Reinforced Scout Strider rocket pods
+    "wep_scoutwalker_rocket_right",
 }
 
 def is_flag_set(v: Any) -> bool:
@@ -380,12 +400,48 @@ def unique_display_name(desired: str, fac_dict: Dict[str, Dict[str, Any]],
 stats: Dict[str, int] = {}
 
 
+def is_unnamed(payload: dict) -> bool:
+    loc_name = payload.get("loc_name")
+    return not loc_name or str(loc_name).strip().upper() == "N/A"
+
+
+def mounted_item_zones(src: dict, payload: dict) -> list:
+    """Zones of the unnamed mounted items of a unit (see the docstring)."""
+    out = []
+    for item in payload.get("mounted_items") or []:
+        path = item.get("path") if isinstance(item, dict) else None
+        entry = src.get(path) if path else None
+        if not isinstance(entry, dict) or not is_unnamed(entry):
+            continue
+        item_health = entry.get("health")
+        slug = asset_slug_from_key(path)
+        raw = [transform_zone(z) for z in entry.get("damageable_zones") or [] if isinstance(z, dict)]
+        raw = [z for z in raw if z]
+        for z in raw:
+            if z.get("health") in (None, -1):
+                if item_health in (None, -1):
+                    continue
+                z["health"] = item_health
+            z["zone_name"] = slug if len(raw) == 1 else f"{slug}_{z.get('zone_name', 'zone')}"
+            z["ToMain%"] = 0
+            z["MainCap"] = 0
+            z.pop("IsFatal", None)
+            z.pop("FatalPair", None)
+            if slug in FATAL_MOUNTED_ITEMS:
+                z["IsFatal"] = True
+            out.append(z)
+    if out:
+        stats["mounted_item_zones"] = stats.get("mounted_item_zones", 0) + len(out)
+    return out
+
+
 def parse_enemy_units(src: dict) -> dict:
     """Return {Faction: {UnitName: {health, damageable_zones}}}."""
     per_faction: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(dict)
     slugs_per_faction: Dict[str, Dict[str, str]] = defaultdict(dict)
     stats["units_with_constitution"] = 0
     stats["structures"] = 0
+    stats["mounted_item_zones"] = 0
 
     for key, payload in src.items():
         if not isinstance(key, str) or not isinstance(payload, dict):
@@ -407,7 +463,7 @@ def parse_enemy_units(src: dict) -> dict:
                 continue
 
             loc_name = payload.get("loc_name")
-            if not loc_name or str(loc_name).strip().upper() == "N/A":
+            if is_unnamed(payload):
                 continue
             display_name = display_name_from_key(str(loc_name), key)
 
@@ -440,6 +496,8 @@ def parse_enemy_units(src: dict) -> dict:
                     if unit_con:
                         stats["units_with_constitution"] += 1
                 zones.insert(0, main_zone)
+
+        zones.extend(mounted_item_zones(src, payload))
 
         fatal_overrides = FATAL_ZONE_OVERRIDES.get(asset_slug, set())
         for z in zones:
@@ -545,6 +603,7 @@ def main():
         print(f"Main constitution above 0 for {stats['units_with_constitution']} units.")
 
     print(f"Structures read: {stats['structures']}.")
+    print(f"Zones from unnamed mounted items: {stats.get('mounted_item_zones', 0)}.")
     factions = {fac: units for fac, units in result_out.items() if not fac.startswith("_")}
     total_units = sum(len(units) for units in factions.values())
     print(f"Wrote {output_path} with {total_units} units across {len(factions)} factions.")

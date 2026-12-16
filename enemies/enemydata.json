@@ -521,6 +521,18 @@
           "ToMain%": 0.65,
           "health": 90,
           "zone_name": "leg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 100,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 50,
+          "zone_name": "conscript_jumppack"
         }
       ],
       "health": 125
@@ -1280,6 +1292,18 @@
           "ToMain%": 0,
           "health": -1,
           "zone_name": "left_leg"
+        },
+        {
+          "AV": 2,
+          "Con": 100,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 50,
+          "zone_name": "conscript_jumppack"
         }
       ],
       "health": 750
@@ -1796,6 +1820,18 @@
           "ToMain%": 0.65,
           "health": 90,
           "zone_name": "leg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 100,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 50,
+          "zone_name": "conscript_jumppack"
         }
       ],
       "health": 125
@@ -1952,6 +1988,17 @@
           "ToMain%": 0.6,
           "health": 500,
           "zone_name": "left_leg"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 800,
+          "zone_name": "soldier_shield_ivory_legion"
         }
       ],
       "health": 750
@@ -2894,6 +2941,17 @@
           "ToMain%": 0.6,
           "health": 500,
           "zone_name": "left_leg"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.2,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 300,
+          "zone_name": "soldier_jumppack"
         }
       ],
       "health": 750
@@ -3062,6 +3120,17 @@
           "ToMain%": 0.4,
           "health": 600,
           "zone_name": "backpack"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 800,
+          "zone_name": "soldier_shield"
         }
       ],
       "health": 750
@@ -4426,6 +4495,17 @@
           "ToMain%": 0.4,
           "health": 600,
           "zone_name": "backpack"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 800,
+          "zone_name": "soldier_shield"
         }
       ],
       "health": 750
@@ -4594,6 +4674,17 @@
           "ToMain%": 0.4,
           "health": 600,
           "zone_name": "backpack"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 800,
+          "zone_name": "soldier_shield"
         }
       ],
       "health": 750
@@ -4876,6 +4967,18 @@
           "ToMain%": 0.6,
           "health": 900,
           "zone_name": "c_back_weakspot"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.5,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 750,
+          "zone_name": "lieutenant_jetpack"
         }
       ],
       "health": 1800
@@ -5220,6 +5323,18 @@
           "ToMain%": 0.6,
           "health": 900,
           "zone_name": "c_back_weakspot"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.5,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 750,
+          "zone_name": "lieutenant_jetpack"
         }
       ],
       "health": 1800
@@ -5560,6 +5675,17 @@
           "ToMain%": 0.4,
           "health": 600,
           "zone_name": "backpack"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 800,
+          "zone_name": "soldier_shield_ivory_legion"
         }
       ],
       "health": 750
@@ -5646,6 +5772,18 @@
           "ToMain%": 0.65,
           "health": 90,
           "zone_name": "leg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 1000,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 50,
+          "zone_name": "conscript_backpack_lmg"
         }
       ],
       "health": 125
@@ -5732,6 +5870,18 @@
           "ToMain%": 0.65,
           "health": 90,
           "zone_name": "leg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 100,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 50,
+          "zone_name": "conscript_jumppack"
         }
       ],
       "health": 125
@@ -5818,6 +5968,18 @@
           "ToMain%": 0.65,
           "health": 90,
           "zone_name": "leg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 1000,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 50,
+          "zone_name": "conscript_backpack_lmg"
         }
       ],
       "health": 125
@@ -6006,6 +6168,17 @@
           "ToMain%": 0.65,
           "health": 90,
           "zone_name": "leg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 1000,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 200,
+          "zone_name": "conscript_backpack_flamer"
         }
       ],
       "health": 125
@@ -6570,6 +6743,78 @@
           "ToMain%": 1,
           "health": 300,
           "zone_name": "torso"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 0.2,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 100,
+          "zone_name": "wep_scoutwalker_rocket_left_rocket_upper"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 0.2,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 100,
+          "zone_name": "wep_scoutwalker_rocket_left_rocket_lower"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 0.2,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 100,
+          "zone_name": "wep_scoutwalker_rocket_left_rail"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 0.2,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 100,
+          "zone_name": "wep_scoutwalker_rocket_right_rocket_upper"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 0.2,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 100,
+          "zone_name": "wep_scoutwalker_rocket_right_rocket_lower"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 0.2,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 100,
+          "zone_name": "wep_scoutwalker_rocket_right_rail"
         }
       ],
       "health": 500
@@ -8112,6 +8357,18 @@
           "ToMain%": 0.65,
           "health": 90,
           "zone_name": "leg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 100,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 50,
+          "zone_name": "conscript_jumppack"
         }
       ],
       "health": 125
@@ -8284,6 +8541,17 @@
           "ToMain%": 0.65,
           "health": 90,
           "zone_name": "leg_left"
+        },
+        {
+          "AV": 2,
+          "Con": 1000,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 200,
+          "zone_name": "conscript_backpack_flamer"
         }
       ],
       "health": 125
@@ -11752,6 +12020,17 @@
           "ToMain%": 0.2,
           "health": 200,
           "zone_name": "hips_armor_damaged"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 1500,
+          "zone_name": "il_champion_shield"
         }
       ],
       "health": 600
@@ -12057,6 +12336,17 @@
           "ToMain%": 0.2,
           "health": 200,
           "zone_name": "hips_armor_damaged"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 1500,
+          "zone_name": "il_champion_shield"
         }
       ],
       "health": 10
@@ -13390,6 +13680,17 @@
           "ToMain%": 0.2,
           "health": 200,
           "zone_name": "hips_armor_damaged"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0,
+          "health": 1500,
+          "zone_name": "il_champion_shield"
         }
       ],
       "health": 800

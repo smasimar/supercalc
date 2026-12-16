@@ -377,6 +377,59 @@ td.zone-name {
 /* Fatal and Pair rows: light tint of the tag color on the zone cells (not on the Unit cell) */
 tr.row-fatal > td:not(.unit-cell) { background-color: color-mix(in srgb, var(--red) 9%, transparent); }
 tr.row-pair > td:not(.unit-cell) { background-color: color-mix(in srgb, var(--orange) 9%, transparent); }
+/* Zone picture popup (wiki anatomy pictures) */
+.zone-game-name {
+  display: block;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+td.zone-name.has-preview {
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 3px;
+}
+
+.zone-preview {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  background: #111;
+  border: 1px solid var(--border);
+  padding: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  max-width: min(1000px, calc(100vw - 8px));
+}
+
+.zone-preview-title {
+  font-size: 11px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.zone-preview-images {
+  display: flex;
+  gap: 4px;
+}
+
+.zone-preview-images img {
+  display: block;
+  width: 300px;
+  max-width: 32vw;
+  height: auto;
+  background: #000;
+}
+
+.zone-preview-credit {
+  margin-top: 3px;
+  font-size: 9px;
+  color: var(--muted);
+  text-align: right;
+}
+
 .zone-tag.tag-immune { color: var(--muted); }
 .zone-tag.tag-cap { margin-left: 4px; color: var(--muted); }
 

@@ -25,7 +25,11 @@ test('processEnemyData adds wiki subfactions and size, and indexes them', () => 
         Charger: { health: 2400, damageable_zones: [{ zone_name: 'Main', health: 2400 }] }
       }
     },
-    { Terminid: { 'Predator Stalker': { page: 'Predator Stalker', subfactions: ['Predator Strain'], size: 'Large' } } }
+    {
+      _meta: { image_base: 'https://wiki/images/' },
+      Terminid: { 'Predator Stalker': { page: 'Predator Stalker', subfactions: ['Predator Strain'], size: 'Large',
+        zones: { '0': { part: 'Main', images: ['a.png'] } } } }
+    }
   );
 
   const [stalker, charger] = enemyState.units;
@@ -34,6 +38,10 @@ test('processEnemyData adds wiki subfactions and size, and indexes them', () => 
   assert.equal(stalker.wikiPage, 'Predator Stalker');
   assert.deepEqual(charger.subfactions, []);
   assert.equal(charger.size, null);
+  assert.deepEqual(stalker.zones[0].wikiImages, ['a.png']);
+  assert.equal(stalker.zones[0].wikiPart, 'Main');
+  assert.equal(charger.zones[0].wikiPart, undefined);
+  assert.equal(enemyState.zoneImageBase, 'https://wiki/images/');
   assert.deepEqual(enemyState.subfactionIndex.get('Predator Strain'), [stalker]);
   assert.deepEqual([...enemyState.sizeIndex.keys()], ['Large']);
 });
@@ -68,4 +76,37 @@ test('damageMultiplierColor: 100% plain, less warmer, more green', async () => {
   assert.equal(damageMultiplierColor(0.5), durPercentageColor(0.5));
   assert.equal(damageMultiplierColor(0), durPercentageColor(1));
   assert.equal(damageMultiplierColor('-'), 'var(--text)');
+});
+
+test('zoneDisplayName uses the wiki part name first', async () => {
+  const { zoneDisplayName } = await import('../enemies/data.js');
+  assert.equal(zoneDisplayName({ zone_name: '[unknown]', wikiPart: 'Upper Arms (2)' }), 'Upper Arms');
+  assert.equal(zoneDisplayName({ zone_name: '[unknown]' }), '[unknown]');
+  assert.equal(zoneDisplayName({ zone_name: 'left_leg', wikiPart: 'Legs (2)' }), 'Legs');
+  assert.equal(zoneDisplayName({ zone_name: 'left_leg' }), 'left_leg');
+});
+
+test('mergeSideZones merges left/right zones with the same values, keeps Pair', async () => {
+  const { mergeSideZones } = await import('../enemies/table.js');
+  const leg = { health: 500, AV: 4, 'Dur%': 0.8, FatalPair: true, ExMult: 1, 'ToMain%': 0.8 };
+  const merged = mergeSideZones([
+    { zone_name: 'Main', health: 1800 },
+    { zone_name: 'left_leg', ...leg },
+    { zone_name: 'right_leg', ...leg },
+    { zone_name: 'left_arm', ...leg, FatalPair: false },
+    { zone_name: 'right_arm', ...leg, FatalPair: false, health: 400 },
+    { zone_name: '[unknown]', wikiPart: 'Arms (2)', health: 50 },
+    { zone_name: '[unknown]', wikiPart: 'Arms (2)', health: 50 },
+    { zone_name: '[unknown]', wikiPart: 'Right Leg', health: 9 },
+    { zone_name: '[unknown]', wikiPart: 'Right Leg', health: 9 },
+    { zone_name: 'seg1_wing', wikiPart: 'Wings (6)', health: 7 },
+    { zone_name: 'seg2_wing', wikiPart: 'Wings (6)', health: 7 }
+  ]);
+  assert.deepEqual(merged.map(z => z.zone_name), ['Main', 'leg', 'left_arm', 'right_arm', '[unknown]', '[unknown]', '[unknown]', 'seg1_wing']);
+  assert.deepEqual(merged[7].mergedNames, ['seg1_wing', 'seg2_wing']);
+  assert.deepEqual(merged[1].mergedNames, ['left_leg', 'right_leg']);
+  assert.equal(merged[1].FatalPair, true);
+  assert.equal(merged[2].mergedNames, undefined);
+  assert.equal(merged[4].mergedNames.length, 2);
+  assert.equal(merged[5].mergedNames, undefined);
 });

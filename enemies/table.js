@@ -1,5 +1,5 @@
 // enemies/table.js — enemy table rendering and sorting
-import { enemyState, unitKey } from './data.js';
+import { enemyState, unitKey, zoneDisplayName, UNKNOWN_ZONE } from './data.js';
 import { decorateTag } from './tags.js';
 import { durPercentageColor, armorValueColor, damageMultiplierColor } from '../colors.js';
 
@@ -43,12 +43,57 @@ export function mainZone(unit) {
 export function sortZones(zones) {
   if (!enemyState.sortKey) return [...zones];
   const key = enemyState.sortKey, dir = enemyState.sortDir === 'asc' ? 1 : -1;
+  const value = (z) => key === 'zone_name' ? zoneDisplayName(z) : z[key];
   return [...zones].sort((a, b) => {
-    const aVal = a[key], bVal = b[key];
+    const aVal = value(a), bVal = value(b);
     if (aVal === null || aVal === undefined) return 1;
     if (bVal === null || bVal === undefined) return -1;
     if (typeof aVal === 'number' && typeof bVal === 'number') return (aVal - bVal) * dir;
     return String(aVal).toLowerCase().localeCompare(String(bVal).toLowerCase()) * dir;
+  });
+}
+
+// Merge zones with the same values into one row ("Legs ×2"):
+// zones that got the same wiki part when that part has a count ("Legs (2)"), and
+// zones whose game names differ only by "left"/"right" (left_arm, right_arm).
+// A merged zone keeps the values of the first zone; mergedNames lists the game zone names.
+const MERGE_FIELDS = ['health', 'AV', 'Dur%', 'Con', 'IsFatal', 'FatalPair', 'ExMult', 'ExTarget', 'ToMain%', 'MainCap'];
+const SIDE_WORD = /(^|_)(left|right)(?=_|$)/gi;
+
+function sideFreeName(name) {
+  const base = String(name || '').replace(SIDE_WORD, '$1').replace(/__+/g, '_').replace(/^_|_$/g, '');
+  return base !== String(name || '') && base ? base : null;
+}
+
+function mergeKey(zone) {
+  const values = MERGE_FIELDS.map(f => String(zone[f] ?? '')).join('|');
+  if (/\(\d+\)\s*$/.test(zone.wikiPart || '')) return `wiki:${zone.wikiPart}|${values}`;
+  if (zone.zone_name === UNKNOWN_ZONE) return null;
+  const base = sideFreeName(zone.zone_name);
+  return base ? `name:${base}|${values}` : null;
+}
+
+export function mergeSideZones(zones) {
+  const groups = new Map();
+  const out = [];
+  for (const zone of zones) {
+    const key = mergeKey(zone);
+    if (key && groups.has(key)) {
+      groups.get(key).mergedNames.push(zone.zone_name);
+      continue;
+    }
+    const entry = key ? { ...zone, mergedNames: [zone.zone_name] } : zone;
+    if (key) groups.set(key, entry);
+    out.push(entry);
+  }
+  return out.map(z => {
+    if (!z.mergedNames || z.mergedNames.length < 2) {
+      if (!z.mergedNames) return z;
+      const { mergedNames, ...single } = z;
+      return single;
+    }
+    const base = z.zone_name === UNKNOWN_ZONE ? null : sideFreeName(z.zone_name);
+    return base && z.mergedNames.every(n => sideFreeName(n) === base) ? { ...z, zone_name: base } : z;
   });
 }
 
@@ -113,10 +158,98 @@ function renderUnitCell(unit, rowSpan, expanded) {
   return td;
 }
 
-function appendZoneCells(tr, zone) {
+// Zone picture popup: the wiki anatomy pictures of the zone, shown on hover over the zone name
+let zonePreview = null;
+
+function getZonePreview() {
+  if (!zonePreview) {
+    zonePreview = document.createElement('div');
+    zonePreview.className = 'zone-preview';
+    zonePreview.hidden = true;
+    document.body.appendChild(zonePreview);
+  }
+  return zonePreview;
+}
+
+function placeZonePreview(event) {
+  const el = getZonePreview();
+  const pad = 14;
+  const { innerWidth: w, innerHeight: h } = window;
+  const rect = el.getBoundingClientRect();
+  let x = event.clientX + pad;
+  let y = event.clientY + pad;
+  if (x + rect.width > w - 4) x = Math.max(4, event.clientX - rect.width - pad);
+  if (y + rect.height > h - 4) y = Math.max(4, h - rect.height - 4);
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+}
+
+function showZonePreview(event, unit, info) {
+  const el = getZonePreview();
+  el.textContent = '';
+  const title = document.createElement('div');
+  title.className = 'zone-preview-title';
+  title.textContent = `${unit.name} \u2014 ${info.part}`;
+  el.appendChild(title);
+  const pics = document.createElement('div');
+  pics.className = 'zone-preview-images';
+  info.images.forEach(path => {
+    const img = document.createElement('img');
+    img.src = enemyState.zoneImageBase + path;
+    img.alt = info.part;
+    img.loading = 'eager';
+    img.referrerPolicy = 'no-referrer';
+    img.addEventListener('load', () => placeZonePreview(event));
+    pics.appendChild(img);
+  });
+  el.appendChild(pics);
+  const credit = document.createElement('div');
+  credit.className = 'zone-preview-credit';
+  credit.textContent = 'Picture: Helldivers Wiki';
+  el.appendChild(credit);
+  el.hidden = false;
+  placeZonePreview(event);
+}
+
+function hideZonePreview() {
+  if (zonePreview) zonePreview.hidden = true;
+}
+
+function appendZoneCells(tr, zone, unit) {
   const zoneTd = document.createElement('td');
   zoneTd.className = 'zone-name';
-  zoneTd.textContent = zone.zone_name || '';
+  // Wiki part name first; the game zone name(s) after it, muted
+  const display = zoneDisplayName(zone);
+  zoneTd.textContent = display;
+  if (zone.mergedNames) {
+    const count = document.createElement('span');
+    count.className = 'cell-sub';
+    count.textContent = ` \u00d7${zone.mergedNames.length}`;
+    zoneTd.appendChild(count);
+  }
+  const gameNames = [...new Set(zone.mergedNames || [zone.zone_name])].filter(n => n && n !== UNKNOWN_ZONE);
+  const plain = (n) => n.replace(/_/g, ' ').toLowerCase();
+  const sameName = (n) => plain(n) === plain(display);
+  if (gameNames.length && !(gameNames.length === 1 && sameName(gameNames[0]))) {
+    const game = document.createElement('span');
+    game.className = 'zone-game-name';
+    // Long lists (Bile Titan leg armor: 12 zones) show the first name and a count; the tooltip has all
+    game.textContent = gameNames.length > 2
+      ? `${gameNames[0]} +${gameNames.length - 1} more`
+      : gameNames.join(', ');
+    zoneTd.appendChild(game);
+  }
+  zoneTd.title = [
+    zone.wikiPart ? `Wiki: ${zone.wikiPart}` : 'Not on the wiki anatomy table',
+    `Game: ${(zone.mergedNames || [zone.zone_name]).join(', ')}`
+  ].join('\n');
+  const info = zone.wikiImages?.length ? { part: zone.wikiPart, images: zone.wikiImages } : null;
+  if (info) {
+    zoneTd.classList.add('has-preview');
+    zoneTd.addEventListener('mouseenter', (e) => showZonePreview(e, unit, info));
+    zoneTd.addEventListener('mousemove', placeZonePreview);
+    zoneTd.addEventListener('mouseleave', hideZonePreview);
+  }
   tr.appendChild(zoneTd);
 
   // Fatal: kills or downs the unit; Pair: only together with its paired zone (e.g. Hulk legs).
@@ -126,7 +259,9 @@ function appendZoneCells(tr, zone) {
     fatalTd.appendChild(tag('Fatal', 'tag-fatal'));
     tr.classList.add('row-fatal');
   } else if (zone.FatalPair) {
-    fatalTd.appendChild(tag('Pair', 'tag-pair', 'Downs or kills only when its paired zone is also destroyed'));
+    fatalTd.appendChild(tag('Pair', 'tag-pair', zone.mergedNames
+      ? `Downs or kills only when both are destroyed (${zone.mergedNames.join(' + ')})`
+      : 'Downs or kills only when its paired zone is also destroyed'));
     tr.classList.add('row-pair');
   }
   tr.appendChild(fatalTd);
@@ -193,6 +328,7 @@ function toggleUnit(unit) {
 }
 
 export function renderEnemyTable() {
+  hideZonePreview();
   const tbody = document.getElementById('enemyTableBody');
   if (!tbody) return;
 
@@ -203,7 +339,7 @@ export function renderEnemyTable() {
   for (const unit of source) {
     const expanded = enemyState.expandedUnits.has(unitKey(unit));
     const main = mainZone(unit);
-    const zones = expanded ? sortZones(unit.zones) : (main ? [main] : []);
+    const zones = expanded ? sortZones(mergeSideZones(unit.zones)) : (main ? [main] : []);
     if (!zones.length) continue;
 
     zones.forEach((zone, zoneIndex) => {
@@ -223,7 +359,7 @@ export function renderEnemyTable() {
         }
         tr.appendChild(unitCell);
       }
-      appendZoneCells(tr, zone);
+      appendZoneCells(tr, zone, unit);
       tbody.appendChild(tr);
     });
   }

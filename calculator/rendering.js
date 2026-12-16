@@ -7,6 +7,7 @@ import {
   dfColorClass,
   durPercentageColor
 } from '../colors.js';
+import { zoneDisplayName } from '../enemies/data.js';
 import {
   getOverviewScopeOptions,
   getAttackHitCounts,
@@ -530,7 +531,8 @@ function formatEnemyBaseCell(td, zone, header) {
   const value = zone?.[header];
 
   if (header === 'zone_name') {
-    td.textContent = value || '';
+    td.textContent = zoneDisplayName(zone);
+    if (zoneDisplayName(zone) !== (value || '')) td.title = `Game zone name: ${value || ''}`;
     return;
   }
 
