@@ -161,7 +161,8 @@ function setupWeaponSelector(slot) {
       const sub = (weapon.sub || '').toLowerCase();
       const code = (weapon.code || '').toLowerCase();
       const name = (weapon.name || '').toLowerCase();
-      const searchable = `${type} ${sub} ${code} ${name}`;
+      const traits = (weapon.traits || []).join(' ').toLowerCase();
+      const searchable = `${type} ${sub} ${code} ${name} ${traits}`;
       return searchable.includes(query.toLowerCase());
     });
 

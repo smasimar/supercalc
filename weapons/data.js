@@ -3,6 +3,33 @@
 export const WEAPON_CSV_URL = './weapons/weapondata.csv';
 export const WEAPON_META_URL = './weapons/weapondata.meta.json';
 
+// Order of the Type and Subtype groups, as in the wiki navboxes (Template:Nav Weapon, Template:Nav Stratagem).
+export const TYPE_ORDER = ['Primary', 'Secondary', 'Throwable', 'Stratagem'];
+export const SUBTYPE_ORDER = [
+  'Assault Rifle', 'Marksman Rifle', 'Sniper Rifle', 'Submachine Gun', 'Shotgun', 'Explosive', 'Energy-Based',
+  'Pistol', 'Melee', 'Standard', 'Special',
+  'Orbital', 'Eagle', 'Support Weapons', 'Backpack', 'Utility', 'Vehicle', 'Sentry', 'Emplacement', 'Mission'
+];
+// Traits in one CSV cell are separated by a bullet.
+const TRAIT_SEPARATOR = '\u2022';
+
+function orderIndex(order, value) {
+  const i = order.findIndex(v => v.toLowerCase() === String(value || '').toLowerCase());
+  return i === -1 ? order.length : i;
+}
+
+export function compareTypes(a, b) {
+  return orderIndex(TYPE_ORDER, a) - orderIndex(TYPE_ORDER, b);
+}
+
+export function compareSubtypes(a, b) {
+  return orderIndex(SUBTYPE_ORDER, a) - orderIndex(SUBTYPE_ORDER, b) || String(a || '').localeCompare(String(b || ''));
+}
+
+export function splitTraits(value) {
+  return String(value ?? '').split(TRAIT_SEPARATOR).map(t => t.trim()).filter(Boolean);
+}
+
 export const state = {
   headers: [],
   rows: [],
@@ -15,6 +42,7 @@ export const state = {
   // Pre-indexed data for faster filtering
   typeIndex: new Map(),
   subIndex: new Map(),
+  traitIndex: new Map(),
   searchIndex: new Map(),
   // Pinned weapons (Set of weapon names)
   pinnedWeapons: new Set(),
@@ -23,6 +51,7 @@ export const state = {
   keys: {
     typeKey: null,
     subKey: null,
+    traitsKey: null,
     nameKey: null,
     codeKey: null,
     atkTypeKey: null,
@@ -118,6 +147,7 @@ function buildIndexes() {
   // Clear existing indexes
   state.typeIndex.clear();
   state.subIndex.clear();
+  state.traitIndex.clear();
   state.searchIndex.clear();
   
   // Build type and sub indexes
@@ -137,6 +167,14 @@ function buildIndexes() {
       }
       state.subIndex.get(subKey).add(group);
     }
+
+    for (const trait of group.traits) {
+      const traitKey = trait.toLowerCase();
+      if (!state.traitIndex.has(traitKey)) {
+        state.traitIndex.set(traitKey, new Set());
+      }
+      state.traitIndex.get(traitKey).add(group);
+    }
     
     // Build search index for fast text search
     const searchText = [
@@ -154,6 +192,7 @@ export function ingestHeadersAndRows(newHeaders, newRows) {
   const { keys } = state;
   keys.typeKey = state.headers.find(h => lower(h) === 'type') || state.headers.find(h => lower(h).includes('weapon') && lower(h).includes('type')) || null;
   keys.subKey  = state.headers.find(h => ['sub','subtype'].includes(lower(h)) || lower(h).includes('sub ')) || null;
+  keys.traitsKey = state.headers.find(h => lower(h) === 'traits') || null;
   keys.codeKey = state.headers.find(h => lower(h) === 'code') || null;
   keys.nameKey = state.headers.find(h => lower(h) === 'name') || state.headers.find(h => lower(h) === 'atkname') || state.headers[0];
   keys.atkTypeKey = state.headers.find(h => ['atktype','atk type'].includes(lower(h)) || lower(h).includes('attack type')) || (state.headers.includes('Stage') ? 'Stage' : null);
@@ -166,12 +205,13 @@ export function ingestHeadersAndRows(newHeaders, newRows) {
   const map = new Map(); let index = 0;
   for (const row of state.rows) {
     const name = (row[keys.nameKey] ?? '').toString();
-    if (!map.has(name)) { map.set(name, { name, rows: [], index: index++, type: null, sub: null, code: null }); }
+    if (!map.has(name)) { map.set(name, { name, rows: [], index: index++, type: null, sub: null, code: null, traits: [] }); }
     map.get(name).rows.push(row);
   }
   for (const g of map.values()) {
     if (keys.typeKey) { for (const r of g.rows) { const v = r[keys.typeKey]; if (v != null && String(v).trim() !== '') { g.type = String(v).trim(); break; } } }
     if (keys.subKey)  { for (const r of g.rows) { const v = r[keys.subKey]; if (v != null && String(v).trim() !== '') { g.sub  = String(v).trim(); break; } } }
+    if (keys.traitsKey) { for (const r of g.rows) { const t = splitTraits(r[keys.traitsKey]); if (t.length) { g.traits = t; break; } } }
     if (keys.codeKey) { for (const r of g.rows) { const v = r[keys.codeKey]; if (v != null && String(v).trim() !== '') { g.code = String(v).trim(); break; } } }
   }
   state.groups = Array.from(map.values());

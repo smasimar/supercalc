@@ -244,6 +244,19 @@ tbody tr:hover {
   border-color: var(--accent);
 }
 
+/* Traits column of the weapon table */
+td.traits-cell {
+  min-width: 240px;
+  font-size: 11px;
+}
+
+/* All/Any switch for the trait filter */
+.chiprow.trait-mode {
+  gap: 0;
+  flex-wrap: nowrap;
+  margin-right: 10px;
+}
+
 /* Color utilities */
 .num-orange { color: var(--orange); }
 .num-yellow { color: var(--yellow); }

@@ -32,6 +32,10 @@ if (resetEl) {
     // Uncheck all sub filters
     const subChips = document.querySelectorAll('#subFilters .chip');
     subChips.forEach(chip => chip.classList.remove('active'));
+
+    // Uncheck all trait filters
+    const traitChips = document.querySelectorAll('#traitFilters .chip');
+    traitChips.forEach(chip => chip.classList.remove('active'));
     
     // Clear sort state
     state.sortKey = null;

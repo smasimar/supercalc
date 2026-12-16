@@ -36,13 +36,15 @@ Weapon data is in `weapons/weapondata.csv`. `weapons/weapondata.meta.json` holds
 python tools/weapons_from_wiki.py
 ```
 
-The script fetches the modules through the wiki API, fills the number columns for each CSV row, and writes the patch. `Atk Name` is the wiki attack name, and a trailing ` xN` is a hit count note. The CSV keeps the labels (Type, Sub, Code, Name) and the choice of rows, so a new weapon needs new rows by hand; the script lists wiki weapons that are not in the CSV. Use `--dry-run` to see the changes without writing.
+The script fetches the modules through the wiki API, fills the number columns for each CSV row, and writes the patch. `Atk Name` is the wiki attack name, and a trailing ` xN` is a hit count note. Type and Subtype come from the wiki navboxes (`Template:Nav Weapon` and `Template:Nav Stratagem`), and Traits come from the [Equipment Traits](https://helldivers.wiki.gg/wiki/Equipment_Traits) page. Support weapons have Type Stratagem and Subtype Support Weapons. The CSV keeps Code, Name and the choice of rows, so a new weapon needs new rows by hand; the script lists wiki weapons that are not in the CSV. Use `--dry-run` to see the changes without writing.
 
 CSV columns:
 
 | Column | Meaning |
 |--------|---------|
-| Type, Sub, Code, Name | Weapon category, subcategory, in-game code and display name |
+| Type, Subtype | Primary, Secondary, Throwable or Stratagem, and the wiki group (Assault Rifle, Orbital, ...) |
+| Code, Name | In-game code and display name |
+| Traits | Wiki equipment traits, separated by ` • ` |
 | RPM | Rounds per minute (the script updates it only on rows that have a value) |
 | Atk Type, Atk Name | Attack type (projectile, explosion, beam, ...) and the wiki attack name |
 | DMG, DUR | Standard damage and durable damage |

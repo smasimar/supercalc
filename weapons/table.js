@@ -1,5 +1,5 @@
 // table.js — render, grouping, sorting, filters
-import { state, savePinnedWeapons } from './data.js';
+import { state, savePinnedWeapons, TYPE_ORDER, compareSubtypes } from './data.js';
 import { classifyAtkType, atkColorClass, apColorClass, dfColorClass } from '../colors.js';
 
 export function isNumber(v){ return v !== null && v !== '' && !isNaN(Number(v)); }
@@ -131,8 +131,9 @@ export function sortAndRenderBody(){
       const atkClass = classifyAtkType(r, state.keys.atkTypeKey);
       state.headers.forEach(h => {
         const td = document.createElement('td');
+        if (h === state.keys.traitsKey) td.classList.add('traits-cell');
         let v = r[h];
-        if (idx > 0 && (h === state.keys.nameKey || h === state.keys.typeKey || h === state.keys.codeKey)) v = '';
+        if (idx > 0 && [state.keys.nameKey, state.keys.typeKey, state.keys.subKey, state.keys.codeKey, state.keys.traitsKey].includes(h)) v = '';
 
         const hl = h.toLowerCase();
         const isDamage = /^(damage|dmg)$/.test(hl);
@@ -220,17 +221,22 @@ function evaluateSearchQuery(query, searchText) {
 export function applyFilters(){
   const typeContainer = document.getElementById('typeFilters');
   const subContainer  = document.getElementById('subFilters');
+  const traitContainer = document.getElementById('traitFilters');
   const activeTypes = typeContainer ? Array.from(typeContainer.querySelectorAll('.chip.active')).map(b => b.dataset.val) : [];
   const activeSubs  = subContainer  ? Array.from(subContainer.querySelectorAll('.chip.active')).map(b => b.dataset.val)  : [];
 
+  const activeTraits = traitContainer ? Array.from(traitContainer.querySelectorAll('.chip.active')).map(b => b.dataset.val) : [];
+  const traitMatchAll = document.querySelector('#traitMode .chip.active')?.dataset.val !== 'any';
+
   const typeFilterActive = !!(typeContainer && activeTypes.length);
   const subFilterActive  = !!(subContainer  && activeSubs.length);
+  const traitFilterActive = !!(traitContainer && activeTraits.length);
   const hasSearch = state.searchQuery.length > 0;
 
   // Get pinned weapons (always included regardless of filters)
   const pinnedGroups = state.groups.filter(g => state.pinnedWeapons.has(g.name));
 
-  if (!typeFilterActive && !subFilterActive && !hasSearch) {
+  if (!typeFilterActive && !subFilterActive && !traitFilterActive && !hasSearch) {
     state.filterActive = false; 
     state.filteredGroups = [];
     sortAndRenderBody(); 
@@ -269,6 +275,12 @@ export function applyFilters(){
     }
     filteredGroups = filteredGroups.filter(g => subGroups.has(g));
   }
+
+  // Apply trait filter: all selected traits (AND) or any of them (OR)
+  if (traitFilterActive) {
+    const sets = activeTraits.map(t => state.traitIndex.get(t) || new Set());
+    filteredGroups = filteredGroups.filter(g => traitMatchAll ? sets.every(s => s.has(g)) : sets.some(s => s.has(g)));
+  }
   
   // Apply search filter using pre-built search index
   if (hasSearch) {
@@ -293,7 +305,7 @@ export function buildTypeFilters(){
   const el = document.getElementById('typeFilters'); if (!el) return;
   const present = new Set();
   for (const g of state.groups) { const t = (g.type || '').toString().trim(); if (t) present.add(t.toLowerCase()); }
-  const orderedDesired = ['primary','secondary','grenade','support','stratagem'];
+  const orderedDesired = TYPE_ORDER.map(t => t.toLowerCase());
   const defaults = new Set(['primary']);
   el.innerHTML = '';
   orderedDesired.forEach(t => {
@@ -310,17 +322,44 @@ export function buildTypeFilters(){
 
 export function buildSubFilters(){
   const el = document.getElementById('subFilters'); if (!el) return;
-  const subs = new Set();
-  for (const g of state.groups) { const s = (g.sub || '').toString().trim(); if (s) subs.add(s.toLowerCase()); }
-  const ordered = Array.from(subs).sort((a,b)=>a.localeCompare(b));
+  const subs = new Map();
+  for (const g of state.groups) { const s = (g.sub || '').toString().trim(); if (s) subs.set(s.toLowerCase(), s); }
+  const ordered = Array.from(subs.values()).sort(compareSubtypes);
   el.innerHTML = '';
   ordered.forEach(s => {
     const chip = document.createElement('button'); chip.type = 'button';
     chip.className = 'chip'; // inactive by default
-    chip.textContent = s.toUpperCase();
-    chip.dataset.val = s;
+    chip.textContent = s;
+    chip.dataset.val = s.toLowerCase();
     chip.addEventListener('click', () => { chip.classList.toggle('active'); applyFilters(); });
     el.appendChild(chip);
   });
+  applyFilters();
+}
+
+export function buildTraitFilters(){
+  const el = document.getElementById('traitFilters'); if (!el) return;
+  const traits = new Map();
+  for (const g of state.groups) { for (const t of g.traits) traits.set(t.toLowerCase(), t); }
+  const ordered = Array.from(traits.values()).sort((a, b) => a.localeCompare(b));
+  el.innerHTML = '';
+  ordered.forEach(t => {
+    const chip = document.createElement('button'); chip.type = 'button';
+    chip.className = 'chip'; // inactive by default
+    chip.textContent = t;
+    chip.dataset.val = t.toLowerCase();
+    chip.addEventListener('click', () => { chip.classList.toggle('active'); applyFilters(); });
+    el.appendChild(chip);
+  });
+
+  const mode = document.getElementById('traitMode');
+  if (mode) {
+    mode.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        mode.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === chip));
+        applyFilters();
+      });
+    });
+  }
   applyFilters();
 }

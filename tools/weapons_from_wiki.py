@@ -11,7 +11,15 @@ which reads older modules in another format:
 Their weapons are used only for rows that the two main modules do not cover ("L:" keys).
 All modules are fetched through the MediaWiki API. They are not stored in the repo.
 
-The CSV is the source of truth for the labels: Type, Sub, Code, Name and the choice of attack rows.
+Labels: Type, Subtype and Traits come from three wiki pages, also fetched through the API:
+  - Template:Nav Weapon and Template:Nav Stratagem (the navboxes at the foot of each page) give
+    Type and Subtype. Types are Primary, Secondary, Throwable and Stratagem. Support weapons are
+    Type Stratagem, Subtype Support Weapons.
+  - Equipment Traits lists every item for each trait.
+A CSV weapon (rows with the same Name) is matched to a wiki item by NAV_NAMES, by "Code Name",
+by name alone, or by Code. A weapon with no match keeps its labels and is listed in the report.
+
+The CSV is the source of truth for Code, Name and the choice of attack rows.
 This script fills the numbers of each row from the wiki:
   RPM (only where the row already has one), DMG, DUR, AP, DF, ST, PF, Status.
 
@@ -37,6 +45,7 @@ Run:
 """
 
 import argparse
+import html
 import csv
 import io
 import json
@@ -61,7 +70,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CSV = os.path.join(HERE, "..", "weapons", "weapondata.csv")
 DEFAULT_META = os.path.join(HERE, "..", "weapons", "weapondata.meta.json")
 
-COLUMNS = ["Type", "Sub", "Code", "Name", "RPM", "Atk Type", "Atk Name", "DMG", "DUR", "AP", "DF", "ST", "PF", "Status"]
+COLUMNS = ["Type", "Subtype", "Code", "Name", "Traits", "RPM", "Atk Type", "Atk Name", "DMG", "DUR", "AP", "DF", "ST", "PF", "Status"]
 
 # CSV Name -> wiki weapon key ("W:" weapons data, "SW:" stratagem weapon, "ST:" stratagem),
 # for rows whose Code does not identify the wiki weapon.
@@ -102,6 +111,20 @@ IGNORED_STATUSES = {"Fire_Panic", "FlamerSlowed"}
 
 COUNT_SUFFIX = re.compile(r"\s+x(\d+)$")
 
+NAV_PAGES = {"weapon": "Template:Nav Weapon", "stratagem": "Template:Nav Stratagem"}
+TRAITS_PAGE = "Equipment Traits"
+# Top groups of the weapon navbox -> Type. Stratagem navbox groups are Subtypes of Type Stratagem.
+WEAPON_NAV_TYPES = {"Primaries": "Primary", "Secondaries": "Secondary", "Throwables": "Throwable",
+                    "Support Weapons": "Stratagem"}
+SUPPORT_SUBTYPE = "Support Weapons"
+# CSV Name -> wiki item, where the automatic match is wrong.
+# The wiki lists CQC-73 Entrenchment Tool as a secondary and CQC-72 as a support weapon;
+# the attack modules have only CQC-72, and the CSV row is the secondary.
+NAV_NAMES = {"Entrenchment Tool": "CQC-73 Entrenchment Tool"}
+# Spelling variants on the traits page.
+TRAIT_NAMES = {"Heavy Armour Penetrating": "Heavy Armor Penetrating", "Anti-Tan": "Anti-Tank"}
+TRAIT_SEP = " \u2022 "
+
 
 def fetch_module(title: str) -> Tuple[dict, str]:
     """Return (parsed module JSON, revision timestamp) for a wiki module page."""
@@ -124,6 +147,135 @@ def load_module(path: Optional[str], title: str) -> Tuple[dict, str]:
         with open(path, encoding="utf-8-sig") as f:
             return parse_api_response(json.load(f))
     return fetch_module(title)
+
+
+def fetch_parsed(page: str) -> str:
+    """Return the rendered HTML of a wiki page."""
+    query = urllib.parse.urlencode({"action": "parse", "format": "json", "formatversion": 2,
+                                    "prop": "text", "page": page})
+    req = urllib.request.Request(f"{API_URL}?{query}", headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=60) as res:
+        return json.load(res)["parse"]["text"]
+
+
+def load_parsed(folder: Optional[str], page: str) -> str:
+    if folder:
+        with open(os.path.join(folder, page.replace(":", "_").replace(" ", "_") + ".json"),
+                  encoding="utf-8-sig") as f:
+            return json.load(f)["parse"]["text"]
+    return fetch_parsed(page)
+
+
+def _text(fragment: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", fragment)).strip()
+
+
+def parse_navbox(page_html: str) -> List[Tuple[str, Optional[str], List[str]]]:
+    """Return (group, subgroup or None, item titles) for each list of a navbox."""
+    page_html = re.sub(r'<span[^>]*typeof="mw:File[^>]*>.*?</span>', "", page_html, flags=re.S)
+    tokens = re.finditer(r'class="ranger-group level-(\d)[^"]*"><div class="ranger-wrap">(.*?)</div>'
+                         r'|<div class="ranger-list">(.*?)</div>', page_html, re.S)
+    out, group, sub = [], None, None
+    for m in tokens:
+        if m.group(1):
+            if m.group(1) == "0":
+                group, sub = _text(m.group(2)), None
+            else:
+                sub = _text(m.group(2))
+        else:
+            items = [html.unescape(t) for t in re.findall(r'<a [^>]*title="([^"]+)"', m.group(3))]
+            out.append((group, sub, list(dict.fromkeys(items))))
+    return out
+
+
+def build_nav_types(weapon_html: str, stratagem_html: str) -> Dict[str, Tuple[str, str]]:
+    """Wiki item -> (Type, Subtype)."""
+    types: Dict[str, Tuple[str, str]] = {}
+    support: List[str] = []
+    for group, sub, items in parse_navbox(weapon_html):
+        kind = WEAPON_NAV_TYPES.get(group)
+        if kind is None:
+            continue
+        if kind == "Stratagem":
+            support += items
+            continue
+        for item in items:
+            types.setdefault(item, (kind, sub or group))
+    for group, _, items in parse_navbox(stratagem_html):
+        for item in items:
+            types.setdefault(item, ("Stratagem", group))
+    for item in support:
+        types.setdefault(item, ("Stratagem", SUPPORT_SUBTYPE))
+    return types
+
+
+def parse_traits(page_html: str) -> Dict[str, List[str]]:
+    """Wiki item -> traits, in the order of the traits page."""
+    start = page_html.find('id="Explosive"')
+    body = page_html[page_html.rfind("<h3", 0, start):] if start >= 0 else page_html
+    traits: Dict[str, List[str]] = {}
+    for part in re.split(r"<h3[^>]*>", body)[1:]:
+        head, _, rest = part.partition("</h3>")
+        trait = _text(head).replace("[edit | edit source]", "").strip()
+        trait = TRAIT_NAMES.get(trait, trait)
+        table = re.search(r'<table class="wikitable.*?</table>', rest, re.S)
+        if not table:
+            continue
+        for item in re.findall(r'<tr>\s*<td><a [^>]*title="([^"]+)"', table.group(0)):
+            item_traits = traits.setdefault(html.unescape(item), [])
+            if trait not in item_traits:
+                item_traits.append(trait)
+    return traits
+
+
+def _norm(value: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", value.lower())
+
+
+def match_nav_item(name: str, code: str, items: List[str]) -> Optional[str]:
+    """Wiki item for a CSV weapon (Name without its "(variant)" part, plus Code)."""
+    if name in NAV_NAMES:
+        return NAV_NAMES[name]
+    base = re.sub(r"\s*\(.*\)$", "", name).strip()
+    by_norm = {_norm(i): i for i in items}
+    code = code if code not in ("", "-") else ""
+    if code and _norm(f"{code} {base}") in by_norm:
+        return by_norm[_norm(f"{code} {base}")]
+    if _norm(base) in by_norm:
+        return by_norm[_norm(base)]
+    ends = [i for i in items if _norm(i).endswith(_norm(base))]
+    if len(ends) == 1:
+        return ends[0]
+    if code:
+        same_code = [i for i in items if i.split(" ")[0] == code]
+        if len(same_code) == 1:
+            return same_code[0]
+    return None
+
+
+def update_labels(rows: List[dict], nav_types: Dict[str, Tuple[str, str]],
+                  traits: Dict[str, List[str]]) -> List[str]:
+    """Set Type, Subtype and Traits on every row from the wiki. Return report lines."""
+    report = []
+    items = list(nav_types)
+    groups: Dict[str, List[dict]] = {}
+    for row in rows:
+        groups.setdefault(row.get("Name") or "", []).append(row)
+    for name, group in groups.items():
+        first = group[0]
+        item = match_nav_item(name, first.get("Code") or "", items)
+        if item is None or item not in nav_types:
+            report.append(f"no wiki type for {name} ({first.get('Code')}): kept")
+            continue
+        kind, sub = nav_types[item]
+        new = {"Type": kind, "Subtype": sub, "Traits": TRAIT_SEP.join(traits.get(item, []))}
+        old = {k: first.get(k) or "" for k in new}
+        if old != new:
+            report.append(f"labels {name} ({item}): " +
+                          ", ".join(f"{k} {old[k] or '-'}->{new[k] or '-'}" for k in new if old[k] != new[k]))
+        for row in group:
+            row.update(new)
+    return report
 
 
 def normalize_version(value: Any) -> Optional[str]:
@@ -299,6 +451,9 @@ def main() -> int:
     ap.add_argument("--stratagems-json", help="Saved API response for the stratagems module")
     ap.add_argument("--legacy-dir", help="Folder with saved API responses for the legacy modules "
                                         "(new_gear.json, stratagemdata.json, data.json)")
+    ap.add_argument("--pages-dir", help="Folder with saved action=parse API responses for the label pages "
+                                       "(Template_Nav_Weapon.json, Template_Nav_Stratagem.json, "
+                                       "Equipment_Traits.json)")
     ap.add_argument("--dry-run", action="store_true", help="Report only, write nothing")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
@@ -321,6 +476,9 @@ def main() -> int:
     index = build_index(weapons_src, stratagems_src)
     add_legacy(index, legacy)
     report, used = update_rows(rows, index)
+    nav_types = build_nav_types(load_parsed(args.pages_dir, NAV_PAGES["weapon"]),
+                                load_parsed(args.pages_dir, NAV_PAGES["stratagem"]))
+    report += update_labels(rows, nav_types, parse_traits(load_parsed(args.pages_dir, TRAITS_PAGE)))
     for line in report:
         print(line)
 

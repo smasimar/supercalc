@@ -1,5 +1,5 @@
 // calculator/data.js — calculator state management
-import { state as weaponsState } from '../weapons/data.js';
+import { state as weaponsState, compareTypes, compareSubtypes } from '../weapons/data.js';
 import { enemyState } from '../enemies/data.js';
 import { getAttackRowKey, getDefaultSelectedAttackKeys, getPreferredZoneIndex } from './compare-utils.js';
 
@@ -50,35 +50,19 @@ export function getWeaponOptions() {
     return [];
   }
 
-  const typeOrder = ['primary', 'secondary', 'grenade', 'support', 'stratagem'];
-
   return weaponsState.groups
     .map((group) => ({
       id: group.name,
       name: group.name,
       type: group.type,
       sub: group.sub,
+      traits: group.traits || [],
       code: group.code,
       rows: group.rows
     }))
-    .sort((a, b) => {
-      const aTypeIndex = typeOrder.indexOf(a.type?.toLowerCase() || '');
-      const bTypeIndex = typeOrder.indexOf(b.type?.toLowerCase() || '');
-
-      if (aTypeIndex !== bTypeIndex) {
-        if (aTypeIndex === -1 && bTypeIndex >= 0) {
-          return 1;
-        }
-
-        if (aTypeIndex >= 0 && bTypeIndex === -1) {
-          return -1;
-        }
-
-        return aTypeIndex - bTypeIndex;
-      }
-
-      return (a.code || '').localeCompare(b.code || '');
-    });
+    .sort((a, b) => compareTypes(a.type, b.type)
+      || compareSubtypes(a.sub, b.sub)
+      || (a.code || '').localeCompare(b.code || ''));
 }
 
 export function getEnemyOptions() {

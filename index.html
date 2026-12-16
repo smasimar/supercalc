@@ -33,7 +33,15 @@
 
       <div class="filters">
         <div class="row"><span class="label">Type:</span><div class="chiprow" id="typeFilters"></div></div>
-        <div class="row"><span class="label">Sub:</span><div class="chiprow" id="subFilters"></div></div>
+        <div class="row"><span class="label">Subtype:</span><div class="chiprow" id="subFilters"></div></div>
+        <div class="row">
+          <span class="label">Traits:</span>
+          <div class="chiprow trait-mode" id="traitMode" title="Show weapons with all selected traits, or with any of them">
+            <button type="button" class="chip active" data-val="all">All</button>
+            <button type="button" class="chip" data-val="any">Any</button>
+          </div>
+          <div class="chiprow" id="traitFilters"></div>
+        </div>
         <div class="row">
           <input class="input wide" id="search" placeholder="Search weapons… (use | for OR, & for AND)" />
           <button class="button" id="resetSort">Reset sort</button>

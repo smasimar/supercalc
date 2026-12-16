@@ -28,6 +28,30 @@ test('ingestMatrix keeps grouped weapon code metadata', () => {
   assert.equal(state.groups[0].code, 'AR-23A');
 });
 
+test('ingestMatrix reads Subtype and splits Traits into an index', () => {
+  ingestMatrix([
+    ['Type', 'Subtype', 'Code', 'Name', 'Traits', 'Atk Type', 'DMG', 'DUR', 'AP'],
+    ['Primary', 'Explosive', 'R-36', 'Eruptor', 'Explosive \u2022 Heavy Armor Penetrating', 'projectile', '230', '115', '4'],
+    ['Primary', 'Explosive', 'R-36', 'Eruptor', '', 'explosion', '225', '225', '3'],
+    ['Throwable', 'Special', 'G-123', 'Thermite', 'Explosive \u2022 Anti-Tank \u2022 Sticky', 'explosion', '2000', '2000', '7']
+  ]);
+
+  const [eruptor, thermite] = state.groups;
+  assert.equal(eruptor.sub, 'Explosive');
+  assert.deepEqual(eruptor.traits, ['Explosive', 'Heavy Armor Penetrating']);
+  assert.deepEqual(thermite.traits, ['Explosive', 'Anti-Tank', 'Sticky']);
+  assert.equal(state.traitIndex.get('explosive').size, 2);
+  assert.deepEqual([...state.traitIndex.get('anti-tank')], [thermite]);
+});
+
+test('compareTypes and compareSubtypes follow the wiki navbox order', async () => {
+  const { compareTypes, compareSubtypes } = await import('../weapons/data.js');
+  const types = ['Stratagem', 'Throwable', 'Primary', 'Secondary'].sort(compareTypes);
+  assert.deepEqual(types, ['Primary', 'Secondary', 'Throwable', 'Stratagem']);
+  const subs = ['Sentry', 'Support Weapons', 'Orbital', 'Eagle'].sort(compareSubtypes);
+  assert.deepEqual(subs, ['Orbital', 'Eagle', 'Support Weapons', 'Sentry']);
+});
+
 test('inferPatchVersion extracts a version token from a local filename', () => {
   assert.equal(
     inferPatchVersion(null, './weapons/Helldivers 2 Weapon Data - 1.006.003.csv'),
