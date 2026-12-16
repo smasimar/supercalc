@@ -24,6 +24,11 @@ export const SUBFACTION_ICONS = {
   'Vote Snatchers': 'vote-snatchers.svg'
 };
 
+// Size class icons: 1 to 4 bars (own drawings, not from the wiki)
+export function sizeIconSrc(size) {
+  return size ? `${ICON_DIR}size-${size.toLowerCase()}.svg` : null;
+}
+
 export function tagStyle(faction, subfaction = null) {
   const style = FACTION_STYLES[faction];
   const icon = (subfaction && SUBFACTION_ICONS[subfaction]) || style?.icon;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="#fff">
+  <!-- Size class Small: 1 of 4 bars -->
+  <rect x="1" y="11" width="2.5" height="4"/>
+  <rect x="5" y="8" width="2.5" height="7" fill-opacity="0.3"/>
+  <rect x="9" y="5" width="2.5" height="10" fill-opacity="0.3"/>
+  <rect x="13" y="2" width="2.5" height="13" fill-opacity="0.3"/>
+</svg>

@@ -1,7 +1,7 @@
 // enemies/filters.js — enemy search and filter controls
 import { enemyState, SIZE_ORDER } from './data.js';
 import { updateFilterCounts } from '../filter-collapse.js';
-import { decorateTag } from './tags.js';
+import { decorateTag, createIcon, sizeIconSrc } from './tags.js';
 import { renderEnemyTable, toggleAllUnits } from './table.js';
 import { debounce } from '../utils.js';
 
@@ -111,7 +111,11 @@ export function buildEnemyFactionFilters() {
   const sizes = document.getElementById('enemySizeFilters');
   if (sizes) {
     sizes.innerHTML = '';
-    SIZE_ORDER.filter(s => enemyState.sizeIndex.has(s)).forEach(s => sizes.appendChild(createChip(s)));
+    SIZE_ORDER.filter(s => enemyState.sizeIndex.has(s)).forEach(s => {
+      const chip = createChip(s, 'chip size-chip');
+      chip.prepend(createIcon(sizeIconSrc(s)));
+      sizes.appendChild(chip);
+    });
   }
 
   applyEnemyFilters();

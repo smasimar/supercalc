@@ -24,7 +24,7 @@ Enemy tags
   (https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
 Faction and subfaction icons
-  assets/icons/*.svg
+  assets/icons/*.svg, except assets/icons/size-*.svg (made for this project)
   From the Helldivers Wiki (https://helldivers.wiki.gg/wiki/Factions); several are traced
   by wiki user Dogo314. They show Helldivers 2 faction and subfaction emblems, which are the
   property of Arrowhead Game Studios and Sony Interactive Entertainment.

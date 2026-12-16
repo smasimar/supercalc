@@ -300,6 +300,12 @@ td.unit-cell {
   margin-right: 6px;
 }
 
+.chip.size-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .chip.faction-tag {
   display: inline-flex;
   align-items: center;

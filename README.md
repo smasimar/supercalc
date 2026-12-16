@@ -82,7 +82,7 @@ python tools/enemy_tags_from_wiki.py
 
 It reads the pages in the wiki enemy categories and finds the page of each unit by name (jump and jetpack variants use the "Jet Brigade" page, other variants the page of the base name, and objectives such as the Spore Lung their mission page). The subfactions are those in the wiki Category:Subfactions that the page infobox or categories name. The size is the infobox `size` (Small, Medium, Large, Massive). It lists the units that have no wiki page; these have no tags. `--dry-run` writes nothing, and `--save-pages FILE` / `--pages-json FILE` save or reuse the fetched pages.
 
-The faction and subfaction icons in `assets/icons/` come from the wiki Factions page. The tag colors in `enemies/tags.js` are the colors of the faction icons; a subfaction tag uses the color of its faction.
+The faction and subfaction icons in `assets/icons/` come from the wiki Factions page; the size icons (`size-*.svg`) are made for this project. The tag colors in `enemies/tags.js` are the colors of the faction icons; a subfaction tag uses the color of its faction.
 
 Enemy zone fields:
 
