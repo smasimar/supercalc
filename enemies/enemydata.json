@@ -187,7 +187,7 @@
           "MainCap": 0,
           "ToMain%": 0.3,
           "health": 200,
-          "zone_name": "[unknown]"
+          "zone_name": "armor_head_zone"
         }
       ],
       "health": 750
@@ -351,7 +351,7 @@
           "MainCap": 0,
           "ToMain%": 0.3,
           "health": 200,
-          "zone_name": "[unknown]"
+          "zone_name": "armor_head_zone"
         }
       ],
       "health": 750
@@ -580,6 +580,70 @@
         }
       ],
       "health": 400
+    },
+    "Autonomous Strafer": {
+      "damageable_zones": [
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 1200,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 800,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 300,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 300,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 3,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 500,
+          "zone_name": "[unknown]"
+        }
+      ],
+      "health": 1200
     },
     "Ballistic Missile": {
       "damageable_zones": [
@@ -1891,6 +1955,156 @@
         }
       ],
       "health": 750
+    },
+    "Cyborg Hound": {
+      "damageable_zones": [
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0.4,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 420,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 420,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 150,
+          "zone_name": "head_zone"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 10,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 200,
+          "zone_name": "left_leg_zone"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 200,
+          "zone_name": "right_leg_zone"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 200,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 200,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.1,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 0.75,
+          "health": 300,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 20,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 20,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 20,
+          "zone_name": "[unknown]"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 0,
+          "ExMult": 1,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 20,
+          "zone_name": "[unknown]"
+        }
+      ],
+      "health": 420
     },
     "Devastator": {
       "damageable_zones": [
@@ -5922,7 +6136,7 @@
           "MainCap": 0,
           "ToMain%": 0.3,
           "health": 300,
-          "zone_name": "[unknown]"
+          "zone_name": "armor_head_zone"
         },
         {
           "AV": 2,
@@ -6086,7 +6300,7 @@
           "MainCap": 0,
           "ToMain%": 0.3,
           "health": 300,
-          "zone_name": "[unknown]"
+          "zone_name": "armor_head_zone"
         },
         {
           "AV": 2,
@@ -9659,7 +9873,7 @@
           "MainCap": 1,
           "ToMain%": 0.75,
           "health": 1200,
-          "zone_name": "[unknown]"
+          "zone_name": "pilot_seat"
         },
         {
           "AV": 1,
@@ -9671,7 +9885,7 @@
           "MainCap": 1,
           "ToMain%": 1,
           "health": 800,
-          "zone_name": "[unknown]"
+          "zone_name": "pilot_seat_weakspot"
         },
         {
           "AV": 4,
@@ -9694,7 +9908,7 @@
           "MainCap": 0,
           "ToMain%": 0,
           "health": 50,
-          "zone_name": "[unknown]"
+          "zone_name": "boss_head"
         },
         {
           "AV": 4,
@@ -9764,7 +9978,7 @@
           "MainCap": 1,
           "ToMain%": 0,
           "health": 700,
-          "zone_name": "[unknown]"
+          "zone_name": "pilot"
         },
         {
           "AV": 4,
@@ -9797,7 +10011,7 @@
           "MainCap": 0,
           "ToMain%": 0.2,
           "health": 200,
-          "zone_name": "[unknown]"
+          "zone_name": "left_arm_armor"
         },
         {
           "AV": 2,
@@ -9808,7 +10022,7 @@
           "MainCap": 1,
           "ToMain%": 0,
           "health": 800,
-          "zone_name": "[unknown]"
+          "zone_name": "left_gun_weakspot"
         },
         {
           "AV": 4,
@@ -9852,7 +10066,7 @@
           "MainCap": 0,
           "ToMain%": 0.2,
           "health": 200,
-          "zone_name": "[unknown]"
+          "zone_name": "right_arm_armor"
         },
         {
           "AV": 2,
@@ -9863,7 +10077,7 @@
           "MainCap": 1,
           "ToMain%": 0,
           "health": 800,
-          "zone_name": "[unknown]"
+          "zone_name": "right_gun_weakspot"
         },
         {
           "AV": 4,
@@ -11952,7 +12166,7 @@
           "MainCap": 1,
           "ToMain%": 1,
           "health": 1600,
-          "zone_name": "[unknown]"
+          "zone_name": "pilot_seat"
         },
         {
           "AV": 1,
@@ -11964,7 +12178,7 @@
           "MainCap": 1,
           "ToMain%": 1,
           "health": 800,
-          "zone_name": "[unknown]"
+          "zone_name": "pilot_seat_weakspot"
         },
         {
           "AV": 3,
@@ -11987,7 +12201,7 @@
           "MainCap": 0,
           "ToMain%": 0,
           "health": 300,
-          "zone_name": "[unknown]"
+          "zone_name": "boss_head"
         },
         {
           "AV": 3,
@@ -12045,7 +12259,7 @@
           "MainCap": 1,
           "ToMain%": 0,
           "health": 700,
-          "zone_name": "[unknown]"
+          "zone_name": "pilot"
         },
         {
           "AV": 2,
@@ -12078,7 +12292,7 @@
           "MainCap": 1,
           "ToMain%": 0,
           "health": 800,
-          "zone_name": "[unknown]"
+          "zone_name": "left_arm_weakspot"
         },
         {
           "AV": 3,
@@ -12089,7 +12303,7 @@
           "MainCap": 1,
           "ToMain%": 0,
           "health": 800,
-          "zone_name": "[unknown]"
+          "zone_name": "left_lower_arm"
         },
         {
           "AV": 2,
@@ -12122,7 +12336,7 @@
           "MainCap": 1,
           "ToMain%": 0,
           "health": 800,
-          "zone_name": "[unknown]"
+          "zone_name": "right_arm_weakspot"
         },
         {
           "AV": 3,
@@ -12133,7 +12347,7 @@
           "MainCap": 1,
           "ToMain%": 0,
           "health": 800,
-          "zone_name": "[unknown]"
+          "zone_name": "right_lower_arm"
         },
         {
           "AV": 2,
@@ -12870,7 +13084,7 @@
           "MainCap": 1,
           "ToMain%": 1,
           "health": 600,
-          "zone_name": "[unknown]"
+          "zone_name": "Torso"
         }
       ],
       "health": 450
@@ -14802,6 +15016,218 @@
       ],
       "health": 3000
     },
+    "Charger Behemoth (Mission)": {
+      "damageable_zones": [
+        {
+          "AV": 4,
+          "Con": 1000,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": 3000,
+          "zone_name": "Main"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.7,
+          "health": 1600,
+          "zone_name": "head"
+        },
+        {
+          "AV": 0,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 950,
+          "zone_name": "body_rear"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.75,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.75,
+          "health": 2200,
+          "zone_name": "rear_armor_plates"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 1,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 1,
+          "health": -1,
+          "zone_name": "torso_underside"
+        },
+        {
+          "AV": 1,
+          "Con": 0,
+          "Dur%": 0.3,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "IsFatal": true,
+          "MainCap": 1,
+          "ToMain%": 3,
+          "health": -1,
+          "zone_name": "torso_inside"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.85,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "left_side_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.85,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 1,
+          "health": 1000,
+          "zone_name": "right_side_armor"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.8,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 1000,
+          "zone_name": "l_back_leg"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.8,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 1000,
+          "zone_name": "r_back_leg"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.8,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 0.6,
+          "health": 1000,
+          "zone_name": "l_middle_leg"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.8,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "MainCap": 0,
+          "ToMain%": 0.6,
+          "health": 1000,
+          "zone_name": "r_middle_leg"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "l_back_leg_flesh"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "r_back_leg_flesh"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "l_middle_leg_flesh"
+        },
+        {
+          "AV": 2,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Part",
+          "IsFatal": true,
+          "MainCap": 0,
+          "ToMain%": 0.5,
+          "health": 800,
+          "zone_name": "r_middle_leg_flesh"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.7,
+          "health": 500,
+          "zone_name": "l_front_leg"
+        },
+        {
+          "AV": 4,
+          "Con": 0,
+          "Dur%": 0.7,
+          "ExMult": 0.75,
+          "ExTarget": "Main",
+          "MainCap": 0,
+          "ToMain%": 0.7,
+          "health": 500,
+          "zone_name": "r_front_leg"
+        }
+      ],
+      "health": 3000
+    },
     "Charger Behemoth (Tier2)": {
       "damageable_zones": [
         {
@@ -15641,7 +16067,7 @@
           "MainCap": 1,
           "ToMain%": 0.1,
           "health": 15000,
-          "zone_name": "spine2_back"
+          "zone_name": "[unknown]"
         },
         {
           "AV": 5,
@@ -19592,6 +20018,6 @@
     }
   },
   "_meta": {
-    "patch": "1.007.200"
+    "patch": "1.008.001"
   }
 }

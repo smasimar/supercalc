@@ -266,6 +266,14 @@ def humanize_variant_slug(variant_slug: str) -> str:
 # Asset slug -> display name, for units whose loc_name does not match the wiki name.
 NAME_OVERRIDES: Dict[str, str] = {
     "cha_strider_gloom": "Spore Burst Bile Titan",
+    # Since 1.008.001 the turrets carry the strider's own loc_name.
+    "cyborg_top_turret_mg": "Factory Strider Gatling Gun",
+    "cyborg_spawner_turret_back_left": "Factory Strider Gatling Gun (Back Left)",
+    "cyborg_spawner_turret_back_right": "Factory Strider Gatling Gun (Back Right)",
+    "cyborg_spawner_turret_front_left": "Factory Strider Gatling Gun (Front Left)",
+    "cyborg_spawner_turret_front_right": "Factory Strider Gatling Gun (Front Right)",
+    # loc_name is an unresolved id; wiki: Cyborg Hound, 420 health.
+    "cha_cyborg_dog": "Cyborg Hound",
 }
 
 
