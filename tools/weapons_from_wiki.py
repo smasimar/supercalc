@@ -15,16 +15,18 @@ Labels: Type, Subtype and Traits come from three wiki pages, also fetched throug
   - Template:Nav Weapon and Template:Nav Stratagem (the navboxes at the foot of each page) give
     Type and Subtype. Types are Primary, Secondary, Throwable and Stratagem. Support weapons are
     Type Stratagem, Subtype Support Weapons.
-  - Equipment Traits lists every item for each trait.
+  - Equipment Traits lists every item for each trait. IGNORED_TRAITS are left out.
 A CSV weapon (rows with the same Name) is matched to a wiki item by NAV_NAMES, by "Code Name",
 by name alone, or by Code. A weapon with no match keeps its labels and is listed in the report.
+TRAIT_OVERRIDES sets the traits of a firing mode that has its own CSV weapon (e.g. the One-Two rifle
+and its grenade launcher).
 
 The CSV is the source of truth for Code, Name and the choice of attack rows.
 This script fills the numbers of each row from the wiki:
   RPM (only where the row already has one), DMG, DUR, AP, DF, ST, PF, Status.
 
 Row -> wiki weapon:
-  1. Name is a wiki stratagem (e.g. "EAGLE AIRSTRIKE")       -> that stratagem
+  1. Name is a wiki stratagem (e.g. "Eagle Airstrike")       -> that stratagem
   2. Name is in WEAPON_KEYS                                   -> that wiki weapon
   3. Code equals the id of exactly one wiki weapon            -> that weapon (weapons data wins over
                                                                  stratagem weapons with the same id)
@@ -88,12 +90,15 @@ WEAPON_KEYS: Dict[str, str] = {
     "Gunner FRV": "SW:SWP_HEAVY MACHINE GUN",
     "Supply FRV": "SW:SWP_SUPPLY FRV",
     "Incinerator FRV": "SW:SWP_CREMATOR",
-    "EAGLE STRAFING RUN": "SW:SWP_EAGLE STRAFING RUN",
+    "Eagle Strafing Run": "SW:SWP_EAGLE STRAFING RUN",
     "One-Two (UBGL)": "W:Underbarrel_AR/GL-21 ONE-TWO 0",
     "Arbitrator (UBSG)": "W:Underbarrel_AR-11 ARBITRATOR 0",
     "Stoker (Flamer)": "W:Underbarrel_SMG/FLAM-34 STOKER 0",
     "Trident": "W:LAS-13 TRIDENT",
     "SOCOM Pistol": "W:M6C/SOCOM PISTOL",
+    # Only in the older modules. The Portable Hellbomb page shows the Hellbomb explosion.
+    "Tesla Tower": "L:A/ARC-3 Tesla Tower",
+    "Portable Hellbomb": "L:NUX-223 Hellbomb",
 }
 
 # Wiki entries left out of the CSV on purpose (not listed as missing).
@@ -121,6 +126,13 @@ SUPPORT_SUBTYPE = "Support Weapons"
 # The wiki lists CQC-73 Entrenchment Tool as a secondary and CQC-72 as a support weapon;
 # the attack modules have only CQC-72, and the CSV row is the secondary.
 NAV_NAMES = {"Entrenchment Tool": "CQC-73 Entrenchment Tool"}
+# CSV Name -> traits, where one wiki item has firing modes with different traits.
+TRAIT_OVERRIDES = {
+    "One-Two (AR)": [],
+    "One-Two (UBGL)": ["Explosive"],
+}
+# Traits left out: the AP column already gives the armor penetration of each attack.
+IGNORED_TRAITS = {"Light Armor Penetrating", "Medium Armor Penetrating", "Heavy Armor Penetrating"}
 # Spelling variants on the traits page.
 TRAIT_NAMES = {"Heavy Armour Penetrating": "Heavy Armor Penetrating", "Anti-Tan": "Anti-Tank"}
 TRAIT_SEP = " \u2022 "
@@ -268,7 +280,8 @@ def update_labels(rows: List[dict], nav_types: Dict[str, Tuple[str, str]],
             report.append(f"no wiki type for {name} ({first.get('Code')}): kept")
             continue
         kind, sub = nav_types[item]
-        new = {"Type": kind, "Subtype": sub, "Traits": TRAIT_SEP.join(traits.get(item, []))}
+        item_traits = [t for t in TRAIT_OVERRIDES.get(name, traits.get(item, [])) if t not in IGNORED_TRAITS]
+        new = {"Type": kind, "Subtype": sub, "Traits": TRAIT_SEP.join(item_traits)}
         old = {k: first.get(k) or "" for k in new}
         if old != new:
             report.append(f"labels {name} ({item}): " +

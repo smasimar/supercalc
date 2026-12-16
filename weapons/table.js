@@ -13,6 +13,74 @@ export function guessNumericColumn(key){
   return ok >= Math.max(3, Math.floor(cnt * 0.6));
 }
 
+// The label columns (Type, Subtype, Code, Name, Traits) are shown together in one Weapon column.
+export const WEAPON_COLUMN = '__weapon';
+
+export function displayColumns(){
+  const k = state.keys;
+  // Atk Name is shown under the attack type tag in the Atk Type column.
+  const merged = new Set([k.typeKey, k.subKey, k.codeKey, k.nameKey, k.traitsKey, k.atkNameKey].filter(Boolean));
+  return [WEAPON_COLUMN, ...state.headers.filter(h => !merged.has(h))];
+}
+
+// Short labels for the attack types; the full name is the tooltip.
+const ATK_TYPE_SHORT = { projectile: 'PRJ', explosion: 'EXP', beam: 'BEAM', arc: 'ARC', spray: 'SPRAY', melee: 'MELEE' };
+
+export function atkTypeShort(value){
+  const v = String(value ?? '').trim();
+  return ATK_TYPE_SHORT[v.toLowerCase()] || v.toUpperCase();
+}
+
+function renderAttack(type, name){
+  const frag = document.createDocumentFragment();
+  const tag = document.createElement('span');
+  tag.className = 'atk-tag';
+  tag.textContent = atkTypeShort(type);
+  if (type) tag.title = String(type);
+  frag.appendChild(tag);
+  if (name) {
+    const div = document.createElement('div');
+    div.className = 'atk-name';
+    div.textContent = String(name);
+    div.title = String(name);
+    frag.appendChild(div);
+  }
+  return frag;
+}
+
+function renderWeaponCell(group, wikiUrlForName){
+  const td = document.createElement('td');
+  td.className = 'weapon-cell';
+  td.rowSpan = group.rows.length;
+
+  const name = document.createElement('a');
+  name.href = wikiUrlForName(group.name); name.target = '_blank'; name.rel = 'noreferrer noopener';
+  name.className = 'name-link'; name.textContent = group.name;
+  td.appendChild(name);
+
+  const meta = [group.code && group.code !== '-' ? group.code : '', [group.type, group.sub].filter(Boolean).join(' / ')]
+    .filter(Boolean).join(' \u00b7 ');
+  if (meta) {
+    const div = document.createElement('div');
+    div.className = 'weapon-meta';
+    div.textContent = meta;
+    td.appendChild(div);
+  }
+
+  if (group.traits?.length) {
+    const tags = document.createElement('div');
+    tags.className = 'weapon-traits';
+    for (const t of group.traits) {
+      const tag = document.createElement('span');
+      tag.className = 'trait-tag';
+      tag.textContent = t;
+      tags.appendChild(tag);
+    }
+    td.appendChild(tags);
+  }
+  return td;
+}
+
 export function groupSortValue(group, key, numeric){
   if (key === state.keys.nameKey) return (group.name || '').toString();
   if (numeric) {
@@ -38,10 +106,12 @@ export function renderTable(){
   pinTh.title = 'Pin weapon';
   trh.appendChild(pinTh);
   
-  state.headers.forEach(h => {
+  displayColumns().forEach(col => {
+    // The Weapon column sorts by name
+    const h = col === WEAPON_COLUMN ? state.keys.nameKey : col;
     const th = document.createElement('th');
-    th.textContent = h; 
-    th.title = `Sort by ${h}`;
+    th.textContent = col === WEAPON_COLUMN ? 'Weapon' : (col === state.keys.atkTypeKey ? 'Attack' : col);
+    th.title = `Sort by ${th.textContent}`;
     
     // Add sort indicator if this column is being sorted
     if (state.sortKey === h) {
@@ -99,13 +169,11 @@ export function sortAndRenderBody(){
       const tr = document.createElement('tr');
       if (idx === 0) tr.classList.add('group-start');
       
-      // Add pin button column (only for first row of each group)
-      const pinTd = document.createElement('td');
-      pinTd.style.textAlign = 'center';
-      pinTd.style.padding = '4px';
-      pinTd.style.width = '30px';
-      
+      // Pin button and weapon cell: first row of each group, spanning all its attack rows
       if (idx === 0) {
+        const pinTd = document.createElement('td');
+        pinTd.className = 'pin-cell';
+        pinTd.rowSpan = g.rows.length;
         const pinBtn = document.createElement('button');
         pinBtn.type = 'button';
         const isPinned = state.pinnedWeapons.has(g.name);
@@ -125,15 +193,15 @@ export function sortAndRenderBody(){
         });
         
         pinTd.appendChild(pinBtn);
+        tr.appendChild(pinTd);
+        tr.appendChild(renderWeaponCell(g, wikiUrlForName));
       }
-      tr.appendChild(pinTd);
       
       const atkClass = classifyAtkType(r, state.keys.atkTypeKey);
-      state.headers.forEach(h => {
+      displayColumns().forEach(h => {
+        if (h === WEAPON_COLUMN) return;
         const td = document.createElement('td');
-        if (h === state.keys.traitsKey) td.classList.add('traits-cell');
         let v = r[h];
-        if (idx > 0 && [state.keys.nameKey, state.keys.typeKey, state.keys.subKey, state.keys.codeKey, state.keys.traitsKey].includes(h)) v = '';
 
         const hl = h.toLowerCase();
         const isDamage = /^(damage|dmg)$/.test(hl);
@@ -149,6 +217,10 @@ export function sortAndRenderBody(){
         if (state.keys.atkTypeKey && h === state.keys.atkTypeKey) {
           const cls = atkColorClass(atkClass);
           if (cls) td.classList.add(cls);
+          td.classList.add('atk-cell');
+          td.appendChild(renderAttack(v, state.keys.atkNameKey ? r[state.keys.atkNameKey] : ''));
+          tr.appendChild(td);
+          return;
         }
 
         if (hl === 'df') {
@@ -164,13 +236,8 @@ export function sortAndRenderBody(){
           if (v != null) td.title = String(v); // tooltip shows full value
         }
 
-        // Name is a link but not colored
-        if (h === state.keys.nameKey && idx === 0 && v) {
-          const a = document.createElement('a'); a.href = wikiUrlForName(v); a.target = '_blank'; a.rel = 'noreferrer noopener'; a.className = 'name-link'; a.textContent = String(v); td.appendChild(a);
-        } else {
-          if (isNumber(v)) { const n = Number(v); v = Number.isInteger(n) ? n.toString() : n.toFixed(3).replace(/\.0+$/, ''); }
-          td.textContent = (v === null || v === undefined) ? '' : v;
-        }
+        if (isNumber(v)) { const n = Number(v); v = Number.isInteger(n) ? n.toString() : n.toFixed(3).replace(/\.0+$/, ''); }
+        td.textContent = (v === null || v === undefined) ? '' : v;
 
         tr.appendChild(td);
       });
@@ -227,16 +294,18 @@ export function applyFilters(){
 
   const activeTraits = traitContainer ? Array.from(traitContainer.querySelectorAll('.chip.active')).map(b => b.dataset.val) : [];
   const traitMatchAll = document.querySelector('#traitMode .chip.active')?.dataset.val !== 'any';
+  const apRange = getApRange();
 
   const typeFilterActive = !!(typeContainer && activeTypes.length);
   const subFilterActive  = !!(subContainer  && activeSubs.length);
   const traitFilterActive = !!(traitContainer && activeTraits.length);
+  const apFilterActive = !!apRange;
   const hasSearch = state.searchQuery.length > 0;
 
   // Get pinned weapons (always included regardless of filters)
   const pinnedGroups = state.groups.filter(g => state.pinnedWeapons.has(g.name));
 
-  if (!typeFilterActive && !subFilterActive && !traitFilterActive && !hasSearch) {
+  if (!typeFilterActive && !subFilterActive && !traitFilterActive && !apFilterActive && !hasSearch) {
     state.filterActive = false; 
     state.filteredGroups = [];
     sortAndRenderBody(); 
@@ -280,6 +349,11 @@ export function applyFilters(){
   if (traitFilterActive) {
     const sets = activeTraits.map(t => state.traitIndex.get(t) || new Set());
     filteredGroups = filteredGroups.filter(g => traitMatchAll ? sets.every(s => s.has(g)) : sets.some(s => s.has(g)));
+  }
+
+  // Apply AP filter: the weapon has at least one attack with AP in the range
+  if (apFilterActive) {
+    filteredGroups = filteredGroups.filter(g => groupHasApInRange(g, apRange.min, apRange.max));
   }
   
   // Apply search filter using pre-built search index
@@ -361,5 +435,51 @@ export function buildTraitFilters(){
       });
     });
   }
+  applyFilters();
+}
+
+// AP range filter. Returns null when the range covers every AP value (no filter).
+function getApRange(){
+  const minEl = document.getElementById('apMin');
+  const maxEl = document.getElementById('apMax');
+  if (!minEl || !maxEl) return null;
+  const min = Number(minEl.value), max = Number(maxEl.value);
+  if (min <= Number(minEl.min) && max >= Number(maxEl.max)) return null;
+  return { min, max };
+}
+
+export function groupHasApInRange(group, min, max){
+  const key = state.keys.apKey;
+  if (!key) return true;
+  return group.rows.some(r => isNumber(r[key]) && Number(r[key]) >= min && Number(r[key]) <= max);
+}
+
+export function updateApRangeLabel(){
+  const minEl = document.getElementById('apMin');
+  const maxEl = document.getElementById('apMax');
+  const label = document.getElementById('apRangeValue');
+  if (minEl && maxEl && label) label.textContent = `${minEl.value} \u2013 ${maxEl.value}`;
+}
+
+export function buildApFilter(){
+  const minEl = document.getElementById('apMin');
+  const maxEl = document.getElementById('apMax');
+  if (!minEl || !maxEl) return;
+  let top = 0;
+  const key = state.keys.apKey;
+  if (key) { for (const r of state.rows) { if (isNumber(r[key])) top = Math.max(top, Number(r[key])); } }
+  for (const el of [minEl, maxEl]) el.max = String(top || 10);
+  minEl.value = minEl.min;
+  maxEl.value = maxEl.max;
+  // Keep min <= max; the moved handle stops at the other one.
+  minEl.addEventListener('input', () => {
+    if (Number(minEl.value) > Number(maxEl.value)) minEl.value = maxEl.value;
+    updateApRangeLabel(); applyFilters();
+  });
+  maxEl.addEventListener('input', () => {
+    if (Number(maxEl.value) < Number(minEl.value)) maxEl.value = minEl.value;
+    updateApRangeLabel(); applyFilters();
+  });
+  updateApRangeLabel();
   applyFilters();
 }

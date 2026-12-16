@@ -1,5 +1,5 @@
 import { loadCSV, ingestMatrix, state as weaponsState } from './weapons/data.js';
-import { buildTypeFilters, buildSubFilters, buildTraitFilters, renderTable } from './weapons/table.js';
+import { buildTypeFilters, buildSubFilters, buildTraitFilters, buildApFilter, renderTable } from './weapons/table.js';
 import { enemyState, loadEnemyData } from './enemies/data.js';
 import { renderEnemyTable, setupEnemyTableSorting } from './enemies/table.js';
 import { buildEnemyFactionFilters } from './enemies/filters.js';
@@ -69,6 +69,7 @@ function initWeaponsUI() {
   const traitFilters = document.getElementById('traitFilters');
   if (traitFilters && traitFilters.children.length === 0) {
     buildTraitFilters();
+    buildApFilter();
   }
   renderTable();
 }
@@ -153,14 +154,14 @@ function loadMockWeapons() {
   if (testBadge) testBadge.textContent = '• Test mode active (using mock data)';
   const headers = ['Type','Subtype','Code','Name','Traits','RPM','Atk Type','Atk Name','DMG','DUR','AP','DF','ST','PF'];
   const rows = [
-    { Type:'Primary', Subtype:'Assault Rifle', Code:'AR-23', Name:'Liberator', Traits:'Light Armor Penetrating', RPM:640, 'Atk Type':'projectile', 'Atk Name':'5.5x50mm FULL METAL JACKET_P', DMG:90, DUR:22, AP:2, DF:10, ST:15, PF:10 },
-    { Type:'Primary', Subtype:'Assault Rifle', Code:'AR-23P', Name:'Liberator Penetrator', Traits:'Medium Armor Penetrating', RPM:640, 'Atk Type':'projectile', 'Atk Name':'5.5x50mm PENETRATOR_P', DMG:65, DUR:15, AP:3, DF:10, ST:10, PF:10 },
-    { Type:'Secondary', Subtype:'Pistol', Code:'P-2', Name:'Peacemaker', Traits:'Light Armor Penetrating • One Handed', RPM:900, 'Atk Type':'projectile', 'Atk Name':'9x20mm HOLLOW POINT_P', DMG:95, DUR:30, AP:2, DF:10, ST:15, PF:4 },
-    { Type:'Throwable', Subtype:'Standard', Code:'G-6', Name:'Frag', Traits:'Explosive • Medium Armor Penetrating', RPM:'', 'Atk Type':'explosion', 'Atk Name':'G-6 FRAG_E', DMG:500, DUR:50, AP:3, DF:20, ST:25, PF:40 },
-    { Type:'Throwable', Subtype:'Standard', Code:'G-6', Name:'Frag', Traits:'Explosive • Medium Armor Penetrating', RPM:'', 'Atk Type':'projectile', 'Atk Name':'SHRAPNEL_P x35', DMG:110, DUR:35, AP:3, DF:10, ST:10, PF:20 },
-    { Type:'Stratagem', Subtype:'Support Weapons', Code:'MG-43', Name:'Machine Gun', Traits:'Medium Armor Penetrating • Support Weapon • Stationary Reload', RPM:760, 'Atk Type':'projectile', 'Atk Name':'8x60mm FULL METAL JACKET_P1', DMG:90, DUR:23, AP:3, DF:10, ST:20, PF:12 },
-    { Type:'Stratagem', Subtype:'Orbital', Code:'-', Name:'ORBITAL PRECISION STRIKE', Traits:'Explosive • Anti-Tank • Orbital', RPM:'', 'Atk Type':'projectile', 'Atk Name':'380mm HE CANNON ROUND_P', DMG:3500, DUR:3500, AP:8, DF:50, ST:50, PF:20 },
-    { Type:'Stratagem', Subtype:'Orbital', Code:'-', Name:'ORBITAL PRECISION STRIKE', Traits:'Explosive • Anti-Tank • Orbital', RPM:'', 'Atk Type':'explosion', 'Atk Name':'380mm HE CANNON ROUND_P_IE', DMG:1000, DUR:1000, AP:6, DF:50, ST:70, PF:60 }
+    { Type:'Primary', Subtype:'Assault Rifle', Code:'AR-23', Name:'Liberator', Traits:'', RPM:640, 'Atk Type':'projectile', 'Atk Name':'5.5x50mm FULL METAL JACKET_P', DMG:90, DUR:22, AP:2, DF:10, ST:15, PF:10 },
+    { Type:'Primary', Subtype:'Assault Rifle', Code:'AR-23P', Name:'Liberator Penetrator', Traits:'', RPM:640, 'Atk Type':'projectile', 'Atk Name':'5.5x50mm PENETRATOR_P', DMG:65, DUR:15, AP:3, DF:10, ST:10, PF:10 },
+    { Type:'Secondary', Subtype:'Pistol', Code:'P-2', Name:'Peacemaker', Traits:'One Handed', RPM:900, 'Atk Type':'projectile', 'Atk Name':'9x20mm HOLLOW POINT_P', DMG:95, DUR:30, AP:2, DF:10, ST:15, PF:4 },
+    { Type:'Throwable', Subtype:'Standard', Code:'G-6', Name:'Frag', Traits:'Explosive', RPM:'', 'Atk Type':'explosion', 'Atk Name':'G-6 FRAG_E', DMG:500, DUR:50, AP:3, DF:20, ST:25, PF:40 },
+    { Type:'Throwable', Subtype:'Standard', Code:'G-6', Name:'Frag', Traits:'Explosive', RPM:'', 'Atk Type':'projectile', 'Atk Name':'SHRAPNEL_P x35', DMG:110, DUR:35, AP:3, DF:10, ST:10, PF:20 },
+    { Type:'Stratagem', Subtype:'Support Weapons', Code:'MG-43', Name:'Machine Gun', Traits:'Support Weapon • Stationary Reload', RPM:760, 'Atk Type':'projectile', 'Atk Name':'8x60mm FULL METAL JACKET_P1', DMG:90, DUR:23, AP:3, DF:10, ST:20, PF:12 },
+    { Type:'Stratagem', Subtype:'Orbital', Code:'-', Name:'Orbital Precision Strike', Traits:'Explosive • Anti-Tank • Orbital', RPM:'', 'Atk Type':'projectile', 'Atk Name':'380mm HE CANNON ROUND_P', DMG:3500, DUR:3500, AP:8, DF:50, ST:50, PF:20 },
+    { Type:'Stratagem', Subtype:'Orbital', Code:'-', Name:'Orbital Precision Strike', Traits:'Explosive • Anti-Tank • Orbital', RPM:'', 'Atk Type':'explosion', 'Atk Name':'380mm HE CANNON ROUND_P_IE', DMG:1000, DUR:1000, AP:6, DF:50, ST:70, PF:60 }
   ];
   ingestMatrix([headers, ...rows.map(r => headers.map(h => r[h]))]);
   weaponsState.patchVersion = 'TEST DATA';

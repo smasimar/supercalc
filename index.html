@@ -32,15 +32,23 @@
       </div>
 
       <div class="filters">
-        <div class="row"><span class="label">Type:</span><div class="chiprow" id="typeFilters"></div></div>
-        <div class="row"><span class="label">Subtype:</span><div class="chiprow" id="subFilters"></div></div>
-        <div class="row">
-          <span class="label">Traits:</span>
+        <div class="row collapsible" data-collapse-key="type"><button type="button" class="label filter-toggle" aria-expanded="true">Type:<span class="filter-count"></span></button><div class="chiprow" id="typeFilters"></div></div>
+        <div class="row collapsible" data-collapse-key="subtype"><button type="button" class="label filter-toggle" aria-expanded="true">Subtype:<span class="filter-count"></span></button><div class="chiprow" id="subFilters"></div></div>
+        <div class="row collapsible" data-collapse-key="traits">
+          <button type="button" class="label filter-toggle" aria-expanded="true">Traits:<span class="filter-count"></span></button>
           <div class="chiprow trait-mode" id="traitMode" title="Show weapons with all selected traits, or with any of them">
             <button type="button" class="chip active" data-val="all">All</button>
             <button type="button" class="chip" data-val="any">Any</button>
           </div>
           <div class="chiprow" id="traitFilters"></div>
+        </div>
+        <div class="row">
+          <span class="label">AP:</span>
+          <div class="ap-range" id="apRange" title="Show weapons with an attack whose AP is in this range">
+            <input type="range" id="apMin" min="0" max="10" step="1" value="0" aria-label="Minimum AP" />
+            <input type="range" id="apMax" min="0" max="10" step="1" value="10" aria-label="Maximum AP" />
+          </div>
+          <span class="ap-range-value" id="apRangeValue">0 – 10</span>
         </div>
         <div class="row">
           <input class="input wide" id="search" placeholder="Search weapons… (use | for OR, & for AND)" />

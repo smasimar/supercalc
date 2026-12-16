@@ -44,7 +44,7 @@ CSV columns:
 |--------|---------|
 | Type, Subtype | Primary, Secondary, Throwable or Stratagem, and the wiki group (Assault Rifle, Orbital, ...) |
 | Code, Name | In-game code and display name |
-| Traits | Wiki equipment traits, separated by ` • ` |
+| Traits | Wiki equipment traits, separated by ` • `, without the armor penetration traits (see AP) |
 | RPM | Rounds per minute (the script updates it only on rows that have a value) |
 | Atk Type, Atk Name | Attack type (projectile, explosion, beam, ...) and the wiki attack name |
 | DMG, DUR | Standard damage and durable damage |

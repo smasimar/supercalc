@@ -94,3 +94,28 @@ test('loadCSV reads the in-repo CSV and takes the patch from the meta file', asy
   assert.equal(state.groups.length, 1);
   assert.equal(state.groups[0].rows[0]['Atk Name'], 'AR-23_P');
 });
+
+test('groupHasApInRange matches a weapon when any attack AP is in the range', async () => {
+  const { groupHasApInRange } = await import('../weapons/table.js');
+  ingestMatrix([
+    ['Type', 'Subtype', 'Code', 'Name', 'Traits', 'Atk Type', 'DMG', 'DUR', 'AP'],
+    ['Primary', 'Explosive', 'R-36', 'Eruptor', 'Explosive', 'projectile', '230', '115', '4'],
+    ['Primary', 'Explosive', 'R-36', 'Eruptor', 'Explosive', 'explosion', '225', '225', '3']
+  ]);
+  const [eruptor] = state.groups;
+  assert.equal(groupHasApInRange(eruptor, 4, 10), true);
+  assert.equal(groupHasApInRange(eruptor, 0, 3), true);
+  assert.equal(groupHasApInRange(eruptor, 5, 10), false);
+});
+
+test('displayColumns merges the label columns into one Weapon column', async () => {
+  const { displayColumns, WEAPON_COLUMN, atkTypeShort } = await import('../weapons/table.js');
+  ingestMatrix([
+    ['Type', 'Subtype', 'Code', 'Name', 'Traits', 'RPM', 'Atk Type', 'Atk Name', 'DMG', 'DUR', 'AP'],
+    ['Primary', 'Explosive', 'R-36', 'Eruptor', 'Explosive', '32', 'projectile', 'R-36_P', '230', '115', '4']
+  ]);
+  assert.deepEqual(displayColumns(), [WEAPON_COLUMN, 'RPM', 'Atk Type', 'DMG', 'DUR', 'AP']);
+  assert.equal(atkTypeShort('projectile'), 'PRJ');
+  assert.equal(atkTypeShort('explosion'), 'EXP');
+  assert.equal(atkTypeShort('custom'), 'CUSTOM');
+});
