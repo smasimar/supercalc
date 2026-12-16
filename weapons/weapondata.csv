@@ -222,11 +222,11 @@ Stratagem,Utility,MS-11,Solo Silo,Explosive • Anti-Tank • Expendable • Uti
 Stratagem,Utility,MS-11,Solo Silo,Explosive • Anti-Tank • Expendable • Utility Item • Laser Guidance,,explosion,SOLO SILO_E,2500,2500,7,40,100,40,
 Stratagem,Support Weapons,DI-2,Shield Piercer,Support Weapon • Guided • Anti-Tank • Anti-Shield,100,projectile,DI-2_P,1000,1000,6,30,40,25,
 Stratagem,Support Weapons,DI-2,Shield Piercer,Support Weapon • Guided • Anti-Tank • Anti-Shield,100,explosion,DI-2_P_IE,150,150,3,30,40,40,
-Stratagem,Backpack,AX/LAS-5,Rover,Hellpod • Backpack • Backpack Function • Beam,1,beam,AX/LAS-5 ROVER_B,200,40,2,10,0,0,Fire
-Stratagem,Backpack,AX/ARC-3,K-9,Anti-Tank • Hellpod • Backpack • Backpack Function • Arc,12,arc,AX/ARC-3 K-9_A,250,45,7,10,30,25,Stun Small
+Stratagem,Backpack,AX/LAS-5,"Guard Dog ""Rover""",Hellpod • Backpack • Backpack Function • Beam,1,beam,AX/LAS-5 ROVER_B,200,40,2,10,0,0,Fire
+Stratagem,Backpack,AX/ARC-3,"Guard Dog ""K-9""",Anti-Tank • Hellpod • Backpack • Backpack Function • Arc,12,arc,AX/ARC-3 K-9_A,250,45,7,10,30,25,Stun Small
 Stratagem,Vehicle,EXO-51,Lumberer Exosuit (AT Cannon),Explosive • Anti-Tank • Incendiary • Vehicle,30,projectile,P8,1300,1300,6,30,50,25,
 Stratagem,Vehicle,EXO-51,Lumberer Exosuit (AT Cannon),Explosive • Anti-Tank • Incendiary • Vehicle,30,explosion,P8_IE,150,150,3,30,60,40,
-Stratagem,Backpack,AX/TX-13,Dog Breath,Hellpod • Backpack • Caustic • Backpack Function,60,spray,AX/TX-13 DOG BREATH_S,1,1,5,5,10,5,Gas_Var2 • Gas_Confusion_Var2
+Stratagem,Backpack,AX/TX-13,"Guard Dog ""Dog Breath""",Hellpod • Backpack • Caustic • Backpack Function,60,spray,AX/TX-13 DOG BREATH_S,1,1,5,5,10,5,Gas_Var2 • Gas_Confusion_Var2
 Stratagem,Emplacement,E/AT-12,Anti-Tank Emplacement,Anti-Tank • Hellpod,60,projectile,ET_Cannon_75mm_APHE,1300,1300,6,30,50,25,
 Stratagem,Emplacement,E/AT-12,Anti-Tank Emplacement,Anti-Tank • Hellpod,60,explosion,ET_APHE_75mm,150,150,3,30,60,40,
 Stratagem,Vehicle,EXO-51,Lumberer Exosuit (Flamethrower),Explosive • Anti-Tank • Incendiary • Vehicle,60,spray,LUMBERER FLAMETHROWER_S,8,8,4,10,5,5,Fire
@@ -285,7 +285,7 @@ Stratagem,Orbital,-,Orbital Smoke Strike,Explosive • Orbital,,projectile,S_P24
 Stratagem,Orbital,-,Orbital Smoke Strike,Explosive • Orbital,,explosion,S_P5_IE,,,0,,,,
 Stratagem,Orbital,-,Orbital Airburst Strike,Explosive • Orbital,,projectile,P14 x12,300,150,3,10,10,20,
 Stratagem,Orbital,-,Orbital Airburst Strike,Explosive • Orbital,,explosion,P14_IE x12,350,350,3,30,50,40,
-Stratagem,Backpack,AX/FLAM-75,Hot Dog,Hellpod • Backpack • Incendiary • Backpack Function,,spray,AX/FLAM-75 HOT DOG_S,2,2,4,10,5,5,Fire
+Stratagem,Backpack,AX/FLAM-75,"Guard Dog ""Hot Dog""",Hellpod • Backpack • Incendiary • Backpack Function,,spray,AX/FLAM-75 HOT DOG_S,2,2,4,10,5,5,Fire
 Stratagem,Backpack,LIFT-182,Warp Pack,Hellpod • Backpack,,explosion,LIFT-182 WARP PACK_E,1000,1000,4,20,25,20,
 Stratagem,Backpack,B-100,Portable Hellbomb,Explosive • Anti-Tank • Hellpod • Backpack • Backpack Function,,explosion,Hellbomb,10000,10000,10,60,50,100,
 Stratagem,Eagle,-,Eagle Strafing Run,Anti-Tank • Eagle,4000,projectile,P5,350,200,5,30,35,3,
