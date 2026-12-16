@@ -1,17 +1,40 @@
 // enemies/filters.js — enemy search and filter controls
-import { enemyState } from './data.js';
-import { renderEnemyTable } from './table.js';
+import { enemyState, SIZE_ORDER } from './data.js';
+import { updateFilterCounts } from '../filter-collapse.js';
+import { decorateTag } from './tags.js';
+import { renderEnemyTable, toggleAllUnits } from './table.js';
 import { debounce } from '../utils.js';
 
+// Faction/Subfaction picker: a faction with active subfaction chips keeps only the units of
+// those subfactions; a faction with only its faction chip active keeps all its units.
+// Units of the selected factions are added together.
+export function selectedFactionUnits() {
+  const container = document.getElementById('enemyFactionFilters');
+  if (!container) return null;
+  const units = new Set();
+  let any = false;
+  for (const block of container.querySelectorAll('.faction-block')) {
+    const faction = block.dataset.faction;
+    const subs = Array.from(block.querySelectorAll('.chip.subfaction-chip.active')).map(b => b.dataset.val);
+    const factionActive = !!block.querySelector('.chip.faction-chip.active');
+    if (subs.length) {
+      any = true;
+      subs.forEach(sub => (enemyState.subfactionIndex.get(sub) || [])
+        .filter(u => u.faction === faction).forEach(u => units.add(u)));
+    } else if (factionActive) {
+      any = true;
+      (enemyState.factionIndex.get(faction) || []).forEach(u => units.add(u));
+    }
+  }
+  return any ? units : null;
+}
+
 export function applyEnemyFilters() {
-  const factionContainer = document.getElementById('enemyFactionFilters');
-  const activeFactions = factionContainer ? 
-    Array.from(factionContainer.querySelectorAll('.chip.active')).map(b => b.dataset.val) : [];
-  
-  const factionFilterActive = !!(factionContainer && activeFactions.length);
+  const factionUnits = selectedFactionUnits();
+  const activeSizes = activeChipValues('enemySizeFilters');
   const hasSearch = enemyState.searchQuery.length > 0;
   
-  if (!factionFilterActive && !hasSearch) {
+  if (!factionUnits && !activeSizes.length && !hasSearch) {
     enemyState.filterActive = false;
     enemyState.filteredUnits = [];
     renderEnemyTable();
@@ -21,20 +44,11 @@ export function applyEnemyFilters() {
   const q = enemyState.searchQuery;
   let filteredUnits = enemyState.units;
   
-  // Apply faction filter using index
-  if (factionFilterActive) {
-    const factionUnits = new Set();
-    for (const faction of activeFactions) {
-      const units = enemyState.factionIndex.get(faction);
-      if (units) {
-        for (const unit of units) {
-          factionUnits.add(unit);
-        }
-      }
-    }
-    filteredUnits = filteredUnits.filter(u => factionUnits.has(u));
-  }
-  
+  if (factionUnits) filteredUnits = filteredUnits.filter(u => factionUnits.has(u));
+
+  // Size filter: the unit has any of the selected sizes
+  if (activeSizes.length) filteredUnits = filteredUnits.filter(u => activeSizes.includes(u.size));
+
   // Apply search filter using pre-built search index
   if (hasSearch) {
     filteredUnits = filteredUnits.filter(u => {
@@ -52,25 +66,54 @@ export function applyEnemyFilters() {
   renderEnemyTable();
 }
 
+function activeChipValues(id) {
+  const el = document.getElementById(id);
+  return el ? Array.from(el.querySelectorAll('.chip.active')).map(b => b.dataset.val) : [];
+}
+
+function createChip(value, className = 'chip') {
+  const chip = document.createElement('button');
+  chip.type = 'button';
+  chip.className = className;
+  chip.textContent = value;
+  chip.dataset.val = value;
+  chip.addEventListener('click', () => {
+    chip.classList.toggle('active');
+    applyEnemyFilters();
+  });
+  return chip;
+}
+
+// Subfactions of a faction, sorted by name
+export function factionSubfactions(faction) {
+  return [...enemyState.subfactionIndex.entries()]
+    .filter(([, units]) => units.some(u => u.faction === faction))
+    .map(([sub]) => sub)
+    .sort((a, b) => a.localeCompare(b));
+}
+
 export function buildEnemyFactionFilters() {
   const el = document.getElementById('enemyFactionFilters');
-  if (!el) return;
-  
-  el.innerHTML = '';
-  
-  for (const faction of enemyState.factions) {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'chip';
-    chip.textContent = faction;
-    chip.dataset.val = faction;
-    chip.addEventListener('click', () => {
-      chip.classList.toggle('active');
-      applyEnemyFilters();
-    });
-    el.appendChild(chip);
+  if (el) {
+    el.innerHTML = '';
+    for (const faction of enemyState.factions) {
+      const block = document.createElement('div');
+      block.className = 'faction-block';
+      block.dataset.faction = faction;
+      block.appendChild(decorateTag(createChip(faction, 'chip faction-chip'), faction, faction));
+      for (const sub of factionSubfactions(faction)) {
+        block.appendChild(decorateTag(createChip(sub, 'chip subfaction-chip'), sub, faction, sub));
+      }
+      el.appendChild(block);
+    }
   }
-  
+
+  const sizes = document.getElementById('enemySizeFilters');
+  if (sizes) {
+    sizes.innerHTML = '';
+    SIZE_ORDER.filter(s => enemyState.sizeIndex.has(s)).forEach(s => sizes.appendChild(createChip(s)));
+  }
+
   applyEnemyFilters();
 }
 
@@ -87,6 +130,10 @@ if (enemySearchEl) {
   });
 }
 
+// Expand or collapse the zone rows of every listed unit
+const enemyToggleAllEl = document.getElementById('enemyToggleAll');
+if (enemyToggleAllEl) enemyToggleAllEl.addEventListener('click', toggleAllUnits);
+
 // Setup reset button
 const enemyResetEl = document.getElementById('enemyResetSort');
 if (enemyResetEl) {
@@ -99,8 +146,9 @@ if (enemyResetEl) {
     }
     
     // Uncheck all faction filters
-    const factionChips = document.querySelectorAll('#enemyFactionFilters .chip');
+    const factionChips = document.querySelectorAll('#enemyFactionFilters .chip, #enemySizeFilters .chip');
     factionChips.forEach(chip => chip.classList.remove('active'));
+    updateFilterCounts();
     
     // Clear sort state
     enemyState.sortKey = null;

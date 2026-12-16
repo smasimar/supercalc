@@ -1,0 +1,744 @@
+{
+  "Automaton": {
+    "AA Emplacement": {
+      "page": "Anti-Air Emplacement"
+    },
+    "Agitator": {
+      "page": "Agitator",
+      "size": "Medium",
+      "subfactions": [
+        "Cyborg Legion"
+      ]
+    },
+    "Agitator (Female)": {
+      "page": "Agitator",
+      "size": "Medium",
+      "subfactions": [
+        "Cyborg Legion"
+      ]
+    },
+    "Annihilator Tank (Heavycannon)": {
+      "page": "Annihilator Tank",
+      "size": "Large"
+    },
+    "Assault Raider (Jump Melee)": {
+      "page": "Assault Raider",
+      "size": "Small",
+      "subfactions": [
+        "Jet Brigade"
+      ]
+    },
+    "Automaton Fabricator": {
+      "page": "Automaton Fabricator"
+    },
+    "Automaton Mortar Emplacement": {
+      "page": "Mortar Emplacement"
+    },
+    "Autonomous Strafer": {
+      "page": "Autonomous Strafer",
+      "size": "Large",
+      "subfactions": [
+        "Botnet Squadron"
+      ]
+    },
+    "Barrager Tank (Rocketlauncher)": {
+      "page": "Barrager Tank",
+      "size": "Large"
+    },
+    "Berserker": {
+      "page": "Berserker",
+      "size": "Medium"
+    },
+    "Berserker (Iron Fleet)": {
+      "page": "Berserker",
+      "size": "Medium"
+    },
+    "Berserker (Ivory Legion)": {
+      "page": "Berserker",
+      "size": "Medium"
+    },
+    "Berserker (Jumppack)": {
+      "page": "Berserker",
+      "size": "Medium"
+    },
+    "Brawler (Melee)": {
+      "page": "Brawler",
+      "size": "Small"
+    },
+    "Bulk Fabricator": {
+      "page": "Bulk Fabricator"
+    },
+    "Bunker Turret": {
+      "page": "Bunker Turret"
+    },
+    "Bunker Turret (Small Autocannon)": {
+      "page": "Bunker Turret"
+    },
+    "Cannon Turret": {
+      "page": "Cannon Turret"
+    },
+    "Cannon Turret (Big Walker Turret Cannon)": {
+      "page": "Cannon Turret"
+    },
+    "Cannon Turret (Heavycannon)": {
+      "page": "Cannon Turret"
+    },
+    "Command Bunker": {
+      "page": "Destroy Command Bunkers"
+    },
+    "Commissar": {
+      "page": "Commissar",
+      "size": "Small"
+    },
+    "Commissar (Ivory Legion Commander)": {
+      "page": "Commissar",
+      "size": "Small"
+    },
+    "Commissar (Jump)": {
+      "page": "Jet Brigade Commissar",
+      "size": "Small",
+      "subfactions": [
+        "Jet Brigade"
+      ]
+    },
+    "Conflagration Devastator (Shotgun Ivory Legion)": {
+      "page": "Conflagration Devastator",
+      "size": "Medium",
+      "subfactions": [
+        "Incineration Corps"
+      ]
+    },
+    "Cyborg Hound": {
+      "page": "Cyborg Hound",
+      "size": "Small",
+      "subfactions": [
+        "Cyborg Legion"
+      ]
+    },
+    "Devastator": {
+      "page": "Devastator",
+      "size": "Medium"
+    },
+    "Devastator (Iron Fleet)": {
+      "page": "Devastator",
+      "size": "Medium"
+    },
+    "Devastator (Ivory Legion)": {
+      "page": "Devastator",
+      "size": "Medium"
+    },
+    "Devastator (Jetpack Standard)": {
+      "page": "Jet Brigade Devastator",
+      "size": "Medium",
+      "subfactions": [
+        "Jet Brigade"
+      ]
+    },
+    "Devastator (Jumppack)": {
+      "page": "Jet Brigade Devastator",
+      "size": "Medium",
+      "subfactions": [
+        "Jet Brigade"
+      ]
+    },
+    "Devastator (Riotgunner)": {
+      "page": "Devastator",
+      "size": "Medium"
+    },
+    "Dropship": {
+      "page": "Dropship",
+      "size": "Massive"
+    },
+    "Dropship (Harvester Transport)": {
+      "page": "Dropship",
+      "size": "Massive"
+    },
+    "Factory Strider": {
+      "page": "Factory Strider",
+      "size": "Massive"
+    },
+    "Factory Strider (Jammer)": {
+      "page": "Factory Strider",
+      "size": "Massive"
+    },
+    "Gunship": {
+      "page": "Gunship",
+      "size": "Large"
+    },
+    "Heavy Devastator (Mg Assassinate)": {
+      "page": "Heavy Devastator",
+      "size": "Medium"
+    },
+    "Heavy Devastator (Mg)": {
+      "page": "Heavy Devastator",
+      "size": "Medium"
+    },
+    "Hulk Bruiser (Suppressor Jumppack)": {
+      "page": "Jet Brigade Hulk Bruiser",
+      "size": "Large",
+      "subfactions": [
+        "Jet Brigade"
+      ]
+    },
+    "Hulk Bruiser (Suppressor)": {
+      "page": "Hulk Bruiser",
+      "size": "Large"
+    },
+    "Hulk Firebomber (Ivory Legion)": {
+      "page": "Hulk Firebomber",
+      "size": "Large",
+      "subfactions": [
+        "Incineration Corps"
+      ]
+    },
+    "Hulk Obliterator (Artillery)": {
+      "page": "Hulk Obliterator",
+      "size": "Large"
+    },
+    "Hulk Scorcher (Assault Jumppack)": {
+      "page": "Jet Brigade Hulk Scorcher",
+      "size": "Large",
+      "subfactions": [
+        "Jet Brigade"
+      ]
+    },
+    "Hulk Scorcher (Assault)": {
+      "page": "Hulk Scorcher",
+      "size": "Large"
+    },
+    "Hulk Scorcher (Ivory Legion Assault)": {
+      "page": "Hulk Scorcher",
+      "size": "Large"
+    },
+    "Incendiary MG Devastator (Mg Ivory Legion)": {
+      "page": "Incendiary MG Devastator",
+      "size": "Medium",
+      "subfactions": [
+        "Incineration Corps"
+      ]
+    },
+    "MG Raider (Ivory Legion Machinegunner)": {
+      "page": "MG Raider",
+      "size": "Small"
+    },
+    "MG Raider (Machinegunner Jump)": {
+      "page": "Jet Brigade MG Raider",
+      "size": "Small",
+      "subfactions": [
+        "Jet Brigade"
+      ]
+    },
+    "MG Raider (Machinegunner)": {
+      "page": "MG Raider",
+      "size": "Small"
+    },
+    "Marauder (Tier 3)": {
+      "page": "Marauder",
+      "size": "Small"
+    },
+    "Pyro Trooper (Flamer)": {
+      "page": "Pyro Trooper",
+      "size": "Small",
+      "subfactions": [
+        "Incineration Corps"
+      ]
+    },
+    "Radical (Rusher Female)": {
+      "page": "Radical",
+      "size": "Medium",
+      "subfactions": [
+        "Cyborg Legion"
+      ]
+    },
+    "Radical (Rusher)": {
+      "page": "Radical",
+      "size": "Medium",
+      "subfactions": [
+        "Cyborg Legion"
+      ]
+    },
+    "Reinforced Scout Strider (Tier2)": {
+      "page": "Reinforced Scout Strider",
+      "size": "Large"
+    },
+    "Rocket Devastator (Rpg Assassinate)": {
+      "page": "Rocket Devastator",
+      "size": "Medium"
+    },
+    "Rocket Devastator (Rpg Ivory Legion)": {
+      "page": "Rocket Devastator",
+      "size": "Medium"
+    },
+    "Rocket Devastator (Rpg)": {
+      "page": "Rocket Devastator",
+      "size": "Medium"
+    },
+    "Rocket Raider (Rocketeer)": {
+      "page": "Rocket Raider",
+      "size": "Small"
+    },
+    "Scout Strider": {
+      "page": "Scout Strider",
+      "size": "Large"
+    },
+    "Shredder Tank (Autocannons)": {
+      "page": "Shredder Tank",
+      "size": "Large"
+    },
+    "Trooper (Base)": {
+      "page": "Trooper",
+      "size": "Small"
+    },
+    "Trooper (Cannoneer)": {
+      "page": "Trooper",
+      "size": "Small"
+    },
+    "Trooper (Elite Machinegunner)": {
+      "page": "Trooper",
+      "size": "Small"
+    },
+    "Trooper (Elite)": {
+      "page": "Trooper",
+      "size": "Small"
+    },
+    "Trooper (Ivory Legion Cannoneer)": {
+      "page": "Trooper",
+      "size": "Small"
+    },
+    "Trooper (Ivory Legion)": {
+      "page": "Trooper",
+      "size": "Small"
+    },
+    "Trooper (Jetpack Standard)": {
+      "page": "Jet Brigade Trooper",
+      "size": "Small",
+      "subfactions": [
+        "Jet Brigade"
+      ]
+    },
+    "Trooper (Jump)": {
+      "page": "Jet Brigade Trooper",
+      "size": "Small",
+      "subfactions": [
+        "Jet Brigade"
+      ]
+    },
+    "Trooper (Scout Walker Rider)": {
+      "page": "Trooper",
+      "size": "Small"
+    },
+    "Trooper (Shotgun)": {
+      "page": "Trooper",
+      "size": "Small"
+    },
+    "Trooper (Tier 1)": {
+      "page": "Trooper",
+      "size": "Small"
+    },
+    "Vox Engine": {
+      "page": "Vox Engine",
+      "size": "Massive",
+      "subfactions": [
+        "Cyborg Legion"
+      ]
+    },
+    "Vox Engine (Front Left)": {
+      "page": "Vox Engine",
+      "size": "Massive",
+      "subfactions": [
+        "Cyborg Legion"
+      ]
+    },
+    "Vox Engine (Front Right)": {
+      "page": "Vox Engine",
+      "size": "Massive",
+      "subfactions": [
+        "Cyborg Legion"
+      ]
+    },
+    "Vox Engine (Turret)": {
+      "page": "Vox Engine",
+      "size": "Massive",
+      "subfactions": [
+        "Cyborg Legion"
+      ]
+    },
+    "War Strider": {
+      "page": "War Strider",
+      "size": "Large"
+    }
+  },
+  "Illuminate": {
+    "Cannon Turret": {
+      "page": "Cannon Turret"
+    },
+    "Cannon Turret (Turret Base)": {
+      "page": "Cannon Turret"
+    },
+    "Crescent Overseer": {
+      "page": "Crescent Overseer",
+      "size": "Medium"
+    },
+    "Crusher": {
+      "page": "Crusher",
+      "size": "Large",
+      "subfactions": [
+        "Vote Snatchers"
+      ]
+    },
+    "Elevated Overseer": {
+      "page": "Elevated Overseer",
+      "size": "Medium"
+    },
+    "Fleshmob": {
+      "page": "Fleshmob",
+      "size": "Large",
+      "subfactions": [
+        "Mindless Masses"
+      ]
+    },
+    "Gatekeeper": {
+      "page": "Gatekeeper",
+      "subfactions": [
+        "Appropriators"
+      ]
+    },
+    "Gazer": {
+      "page": "Gazer"
+    },
+    "Gazer Spire": {
+      "page": "Gazer Spire"
+    },
+    "Grounded Warp Ship": {
+      "page": "Grounded Warp Ship"
+    },
+    "Harvester": {
+      "page": "Harvester",
+      "size": "Large"
+    },
+    "Harvester (Tier 2)": {
+      "page": "Harvester",
+      "size": "Large"
+    },
+    "Illuminate Overship": {
+      "page": "Illuminate Overship",
+      "size": "Massive"
+    },
+    "Leviathan": {
+      "page": "Leviathan",
+      "size": "Massive"
+    },
+    "Lightning Spire": {
+      "page": "Lightning Spire"
+    },
+    "Obtruder": {
+      "page": "Obtruder",
+      "subfactions": [
+        "Appropriators"
+      ]
+    },
+    "Overseer": {
+      "page": "Overseer",
+      "size": "Medium"
+    },
+    "Overseer (Fake)": {
+      "page": "Overseer",
+      "size": "Medium"
+    },
+    "Stingray": {
+      "page": "Stingray",
+      "size": "Large"
+    },
+    "Veracitor": {
+      "page": "Veracitor",
+      "subfactions": [
+        "Appropriators"
+      ]
+    },
+    "Voteless": {
+      "page": "Voteless",
+      "size": "Small",
+      "subfactions": [
+        "Mindless Masses"
+      ]
+    },
+    "Voteless (V2)": {
+      "page": "Voteless",
+      "size": "Small",
+      "subfactions": [
+        "Mindless Masses"
+      ]
+    },
+    "Voteless (V3)": {
+      "page": "Voteless",
+      "size": "Small",
+      "subfactions": [
+        "Mindless Masses"
+      ]
+    },
+    "Warp Gateway": {
+      "page": "Warp Gateway"
+    },
+    "Warp Ship": {
+      "page": "Warp Ship",
+      "size": "Massive"
+    },
+    "Watcher": {
+      "page": "Watcher",
+      "size": "Medium"
+    },
+    "Wretch": {
+      "page": "Wretch",
+      "size": "Medium",
+      "subfactions": [
+        "Vote Snatchers"
+      ]
+    }
+  },
+  "Terminid": {
+    "Alpha Commander (Tier2)": {
+      "page": "Alpha Commander",
+      "size": "Large"
+    },
+    "Bile Titan": {
+      "page": "Bile Titan",
+      "size": "Massive"
+    },
+    "Brood Commander": {
+      "page": "Brood Commander",
+      "size": "Large"
+    },
+    "Caustic Charger": {
+      "page": "Caustic Charger",
+      "size": "Large",
+      "subfactions": [
+        "Caustic Strain"
+      ]
+    },
+    "Caustic Spewer": {
+      "page": "Caustic Spewer",
+      "size": "Medium",
+      "subfactions": [
+        "Caustic Strain"
+      ]
+    },
+    "Caustic Spewer (Tier 2)": {
+      "page": "Caustic Spewer",
+      "size": "Medium",
+      "subfactions": [
+        "Caustic Strain"
+      ]
+    },
+    "Caustic Spitter": {
+      "page": "Caustic Spitter",
+      "size": "Small",
+      "subfactions": [
+        "Caustic Strain"
+      ]
+    },
+    "Caustic Warrior": {
+      "page": "Caustic Warrior",
+      "size": "Medium",
+      "subfactions": [
+        "Caustic Strain"
+      ]
+    },
+    "Charger": {
+      "page": "Charger",
+      "size": "Large"
+    },
+    "Charger Behemoth": {
+      "page": "Charger Behemoth",
+      "size": "Large"
+    },
+    "Charger Behemoth (Mission)": {
+      "page": "Charger Behemoth",
+      "size": "Large"
+    },
+    "Charger Behemoth (Tier2)": {
+      "page": "Charger Behemoth",
+      "size": "Large"
+    },
+    "Dragonroach": {
+      "page": "Dragonroach",
+      "size": "Massive"
+    },
+    "Hive Guard": {
+      "page": "Hive Guard",
+      "size": "Medium"
+    },
+    "Hive Lord": {
+      "page": "Hive Lord",
+      "size": "Massive"
+    },
+    "Hunter (Base)": {
+      "page": "Hunter",
+      "size": "Small"
+    },
+    "Hunter (Tier 1)": {
+      "page": "Hunter",
+      "size": "Small"
+    },
+    "Hunter (Tier 2)": {
+      "page": "Hunter",
+      "size": "Small"
+    },
+    "Impaler": {
+      "page": "Impaler",
+      "size": "Large"
+    },
+    "Impaler (Tentacle)": {
+      "page": "Impaler",
+      "size": "Large"
+    },
+    "Noxious Scavenger": {
+      "page": "Noxious Scavenger",
+      "size": "Small",
+      "subfactions": [
+        "Noxious Strain"
+      ]
+    },
+    "Noxious Spewer": {
+      "page": "Noxious Spewer",
+      "size": "Medium",
+      "subfactions": [
+        "Noxious Strain"
+      ]
+    },
+    "Nursing Spewer": {
+      "page": "Nursing Spewer",
+      "size": "Medium"
+    },
+    "Nursing Spewer (Mission)": {
+      "page": "Nursing Spewer",
+      "size": "Medium"
+    },
+    "Pouncer": {
+      "page": "Pouncer",
+      "size": "Small"
+    },
+    "Predator Hunter (Tier 3)": {
+      "page": "Predator Hunter",
+      "size": "Small",
+      "subfactions": [
+        "Predator Strain"
+      ]
+    },
+    "Predator Stalker": {
+      "page": "Predator Stalker",
+      "size": "Large",
+      "subfactions": [
+        "Predator Strain"
+      ]
+    },
+    "Rupture Charger": {
+      "page": "Rupture Charger",
+      "size": "Large",
+      "subfactions": [
+        "Rupture Strain"
+      ]
+    },
+    "Rupture Spewer": {
+      "page": "Rupture Spewer",
+      "size": "Medium",
+      "subfactions": [
+        "Rupture Strain"
+      ]
+    },
+    "Rupture Warrior": {
+      "page": "Rupture Warrior",
+      "size": "Medium",
+      "subfactions": [
+        "Rupture Strain"
+      ]
+    },
+    "Scavenger (Base)": {
+      "page": "Scavenger",
+      "size": "Small"
+    },
+    "Scavenger (Tier 1 Captive)": {
+      "page": "Scavenger",
+      "size": "Small"
+    },
+    "Scavenger (Tier 1)": {
+      "page": "Scavenger",
+      "size": "Small"
+    },
+    "Scavenger (Tier 2)": {
+      "page": "Scavenger",
+      "size": "Small"
+    },
+    "Shrieker": {
+      "page": "Shrieker",
+      "size": "Small"
+    },
+    "Shrieker (Gloom)": {
+      "page": "Shrieker",
+      "size": "Small"
+    },
+    "Shrieker Nest": {
+      "page": "Shrieker Nest"
+    },
+    "Spore Burst Bile Titan": {
+      "page": "Spore Burst Bile Titan",
+      "size": "Massive",
+      "subfactions": [
+        "Spore Burst Strain"
+      ]
+    },
+    "Spore Burst Hunter": {
+      "page": "Spore Burst Hunter",
+      "size": "Small",
+      "subfactions": [
+        "Spore Burst Strain"
+      ]
+    },
+    "Spore Burst Scavenger": {
+      "page": "Spore Burst Scavenger",
+      "size": "Small",
+      "subfactions": [
+        "Spore Burst Strain"
+      ]
+    },
+    "Spore Burst Warrior": {
+      "page": "Spore Burst Warrior",
+      "size": "Medium",
+      "subfactions": [
+        "Spore Burst Strain"
+      ]
+    },
+    "Spore Lung": {
+      "page": "Destroy Spore Lung"
+    },
+    "Spore Spewer": {
+      "page": "Spore Spewer"
+    },
+    "Stalker": {
+      "page": "Stalker",
+      "size": "Large"
+    },
+    "Warrior (Base)": {
+      "page": "Warrior",
+      "size": "Medium"
+    },
+    "Warrior (Tier 1 Captive)": {
+      "page": "Warrior",
+      "size": "Medium"
+    },
+    "Warrior (Tier 1)": {
+      "page": "Warrior",
+      "size": "Medium"
+    },
+    "Warrior (Tier 2 Guard)": {
+      "page": "Warrior",
+      "size": "Medium"
+    },
+    "Warrior (Tier 2)": {
+      "page": "Warrior",
+      "size": "Medium"
+    }
+  },
+  "_meta": {
+    "source": "helldivers.wiki.gg Category:Enemies, Category:Subfactions"
+  }
+}

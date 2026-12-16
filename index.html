@@ -75,10 +75,12 @@
       </div>
 
       <div class="filters">
-        <div class="row"><span class="label">Faction:</span><div class="chiprow" id="enemyFactionFilters"></div></div>
+        <div class="row collapsible" data-collapse-key="enemy-faction" title="A subfaction chip shows only that subfaction of its faction; a faction chip alone shows the whole faction. Subfactions are from the wiki (Category:Subfactions)."><button type="button" class="label filter-toggle" aria-expanded="true">Faction / Subfaction:<span class="filter-count"></span></button><div class="chiprow faction-picker" id="enemyFactionFilters"></div></div>
+        <div class="row" title="Size class from the wiki infobox"><span class="label">Size:</span><div class="chiprow" id="enemySizeFilters"></div></div>
         <div class="row">
           <input class="input wide" id="enemySearch" placeholder="Search enemies… (matches any field)" />
           <button class="button" id="enemyResetSort">Reset sort</button>
+          <button class="button" id="enemyToggleAll">Expand all</button>
           <span id="enemyStatusMsg" class="status"></span>
         </div>
       </div>
@@ -88,16 +90,14 @@
           <thead>
             <tr>
               <th>Unit</th>
-              <th class="sortable" data-sort="zone_name">Zone Name</th>
+              <th class="sortable" data-sort="zone_name">Zone</th>
+              <th class="sortable" data-sort="IsFatal">Fatal</th>
               <th class="sortable" data-sort="health">Health</th>
-              <th class="sortable" data-sort="Con">Con</th>
-              <th class="sortable" data-sort="Dur%">Dur%</th>
               <th class="sortable" data-sort="AV">AV</th>
-              <th class="sortable" data-sort="IsFatal">IsFatal</th>
-              <th class="sortable" data-sort="ExTarget">ExTarget</th>
-              <th class="sortable" data-sort="ExMult">ExMult</th>
-              <th class="sortable" data-sort="ToMain%">ToMain%</th>
-              <th class="sortable" data-sort="MainCap">MainCap</th>
+              <th class="sortable" data-sort="Dur%">Dur%</th>
+              <th class="sortable" data-sort="Con">Con</th>
+              <th class="sortable" data-sort="ExMult" title="Explosion damage multiplier, and where explosion damage goes">Explosion</th>
+              <th class="sortable" data-sort="ToMain%" title="Share of zone damage that also goes to main health; cap: limited by the zone's health">To Main</th>
             </tr>
           </thead>
           <tbody id="enemyTableBody"></tbody>

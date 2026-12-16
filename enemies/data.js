@@ -12,25 +12,57 @@ export const enemyState = {
   // Pre-indexed data for faster filtering
   factionIndex: new Map(),
   searchIndex: new Map(),
+  // Wiki tags (enemies/enemytags.json): subfaction and size indexes
+  subfactionIndex: new Map(),
+  sizeIndex: new Map(),
+  // Units whose zone rows are shown (keys from unitKey)
+  expandedUnits: new Set(),
 };
+
+export function unitKey(unit) {
+  return `${unit.faction}/${unit.name}`;
+}
 
 export async function loadEnemyData() {
   try {
     // Revalidate with the server (ETag) so unchanged data comes from the browser cache
-    const response = await fetch('./enemies/enemydata.json', { cache: 'no-cache' });
+    const [response, tags] = await Promise.all([
+      fetch('./enemies/enemydata.json', { cache: 'no-cache' }),
+      loadEnemyTags()
+    ]);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    processEnemyData(data);
+    processEnemyData(data, tags);
   } catch (error) {
     console.error('Failed to load enemy data:', error);
     throw error;
   }
 }
 
-export function processEnemyData(data) {
+// Wiki page, subfactions and size of each unit (tools/enemy_tags_from_wiki.py). Optional: the tab works without it.
+async function loadEnemyTags() {
+  try {
+    const response = await fetch('./enemies/enemytags.json', { cache: 'no-cache' });
+    return response.ok ? await response.json() : {};
+  } catch (error) {
+    console.warn('Failed to load enemy tags:', error);
+    return {};
+  }
+}
+
+export const SIZE_ORDER = ['Small', 'Medium', 'Large', 'Massive'];
+
+function addToIndex(index, key, unit) {
+  if (!index.has(key)) index.set(key, []);
+  index.get(key).push(unit);
+}
+
+export function processEnemyData(data, tags = {}) {
   enemyState.factions = [];
   enemyState.units = [];
   enemyState.factionIndex.clear();
+  enemyState.subfactionIndex.clear();
+  enemyState.sizeIndex.clear();
   enemyState.searchIndex.clear();
   enemyState.patchVersion = data?._meta?.patch ?? null;
 
@@ -47,10 +79,15 @@ export function processEnemyData(data) {
         name: unitName,
         health: unitData.health,
         zones: unitData.damageable_zones || [],
-        zoneCount: (unitData.damageable_zones || []).length
+        zoneCount: (unitData.damageable_zones || []).length,
+        wikiPage: tags?.[factionName]?.[unitName]?.page || null,
+        subfactions: tags?.[factionName]?.[unitName]?.subfactions || [],
+        size: tags?.[factionName]?.[unitName]?.size || null
       };
       
       enemyState.units.push(unit);
+      unit.subfactions.forEach(sub => addToIndex(enemyState.subfactionIndex, sub, unit));
+      if (unit.size) addToIndex(enemyState.sizeIndex, unit.size, unit);
       
       // Add to faction index
       if (!enemyState.factionIndex.has(factionName)) {
@@ -62,6 +99,8 @@ export function processEnemyData(data) {
       const searchText = [
         factionName,
         unitName,
+        ...unit.subfactions,
+        unit.size || '',
         ...unit.zones.map(zone => zone.zone_name || ''),
         ...unit.zones.map(zone => Object.values(zone).map(v => String(v || '')))
       ].flat().map(v => String(v || '').toLowerCase()).join(' ');

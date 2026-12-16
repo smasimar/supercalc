@@ -2,6 +2,7 @@
 import { state, savePinnedWeapons } from './data.js';
 import { applyFilters, sortAndRenderBody, renderTable, updateApRangeLabel } from './table.js';
 import { debounce } from '../utils.js';
+import { initCollapsibleRows, updateFilterCounts } from '../filter-collapse.js';
 
 const searchEl = document.getElementById('search');
 if (searchEl) {
@@ -41,7 +42,7 @@ if (resetEl) {
     const apMin = document.getElementById('apMin');
     const apMax = document.getElementById('apMax');
     if (apMin && apMax) { apMin.value = apMin.min; apMax.value = apMax.max; updateApRangeLabel(); }
-    document.querySelectorAll('.filters .row.collapsible').forEach(updateFilterCount);
+    updateFilterCounts();
     
     // Clear sort state
     state.sortKey = null;
@@ -70,41 +71,4 @@ if (clearPinsEl) {
   });
 }
 
-// Collapsible filter rows. The open/closed state is kept in localStorage.
-// A closed row shows how many of its chips are active.
-const COLLAPSE_STORAGE_KEY = 'weaponFilterCollapsed';
-
-function loadCollapsed() {
-  try { return new Set(JSON.parse(localStorage.getItem(COLLAPSE_STORAGE_KEY) || '[]')); } catch { return new Set(); }
-}
-
-function saveCollapsed(keys) {
-  try { localStorage.setItem(COLLAPSE_STORAGE_KEY, JSON.stringify([...keys])); } catch { /* ignore */ }
-}
-
-function updateFilterCount(row) {
-  const count = row.querySelector('.filter-count');
-  if (!count) return;
-  const active = row.querySelectorAll('.chiprow:not(.trait-mode) .chip.active').length;
-  count.textContent = row.classList.contains('collapsed') && active ? `(${active})` : '';
-}
-
-const collapsed = loadCollapsed();
-document.querySelectorAll('.filters .row.collapsible').forEach(row => {
-  const key = row.dataset.collapseKey;
-  const toggle = row.querySelector('.filter-toggle');
-  const setCollapsed = (value) => {
-    row.classList.toggle('collapsed', value);
-    toggle?.setAttribute('aria-expanded', String(!value));
-    updateFilterCount(row);
-  };
-  setCollapsed(collapsed.has(key));
-  toggle?.addEventListener('click', () => {
-    const value = !row.classList.contains('collapsed');
-    if (value) collapsed.add(key); else collapsed.delete(key);
-    saveCollapsed(collapsed);
-    setCollapsed(value);
-  });
-  // Chips are built later and change on click: keep the count current.
-  row.addEventListener('click', () => updateFilterCount(row));
-});
+initCollapsibleRows();

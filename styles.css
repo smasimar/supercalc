@@ -244,6 +244,136 @@ tbody tr:hover {
   border-color: var(--accent);
 }
 
+/* Enemy table: one Unit cell per unit; zone rows show on "Show zones" */
+td.unit-cell {
+  vertical-align: top;
+  min-width: 140px;
+  max-width: 220px;
+}
+
+.unit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 3px;
+}
+
+/* Faction and group tags: icon + text in the faction color (enemies/tags.js) */
+.unit-tags .faction-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  line-height: 1.3;
+  padding: 0 4px;
+  border: 1px solid color-mix(in srgb, var(--tag-color, var(--muted)) 45%, transparent);
+  background: color-mix(in srgb, var(--tag-color, var(--muted)) 10%, transparent);
+  color: var(--tag-color, var(--muted));
+  white-space: nowrap;
+}
+
+.tag-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* Faction/Subfaction picker: one line per faction, its subfactions after it */
+.chiprow.faction-picker {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.faction-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.faction-block .faction-chip {
+  min-width: 120px;
+  margin-right: 6px;
+}
+
+.chip.faction-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chip.faction-tag .tag-icon {
+  color: var(--tag-color, currentColor);
+}
+
+.chip.faction-tag.active {
+  color: var(--tag-color, var(--text));
+  border-color: var(--tag-color, var(--accent));
+}
+
+.unit-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.unit-toggle {
+  margin-top: 4px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.unit-toggle:hover,
+tr.unit-row-toggle:hover .unit-toggle,
+td.unit-cell-toggle:hover .unit-toggle {
+  text-decoration: underline;
+}
+
+tr.unit-row-toggle,
+td.unit-cell-toggle {
+  cursor: pointer;
+}
+
+td.zone-name {
+  font-size: 12px;
+}
+
+.cell-muted {
+  color: var(--muted);
+  opacity: .6;
+}
+
+.cell-sub {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.zone-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+}
+
+.zone-tag.tag-fatal { color: var(--red); border-color: var(--red); }
+.zone-tag.tag-pair { color: var(--orange); border-color: var(--orange); }
+/* Fatal and Pair rows: light tint of the tag color on the zone cells (not on the Unit cell) */
+tr.row-fatal > td:not(.unit-cell) { background-color: color-mix(in srgb, var(--red) 9%, transparent); }
+tr.row-pair > td:not(.unit-cell) { background-color: color-mix(in srgb, var(--orange) 9%, transparent); }
+.zone-tag.tag-immune { color: var(--muted); }
+.zone-tag.tag-cap { margin-left: 4px; color: var(--muted); }
+
 /* Weapon table: one Weapon cell per weapon, spanning its attack rows */
 td.pin-cell {
   width: 30px;

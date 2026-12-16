@@ -74,6 +74,16 @@ python tools/wiki_anatomy_check.py
 
 It fetches every page that uses `{{Anatomy Row}}`, matches each table to a unit (by name, or by stats when a table has 4 or more rows and all of them match one unit), and lists fields that differ, wiki parts with no zone and zones not on the wiki. The wiki uses display names and has errors, so treat the report as a list of things to check. `--save-pages FILE` saves the fetched pages, `--pages-json FILE` reads them back instead of fetching, and `--json FILE` also writes the report as JSON.
 
+The subfaction chips and the Size filter on the Enemy Data tab and the wiki link of each unit come from `enemies/enemytags.json`. To make it again from the wiki:
+
+```sh
+python tools/enemy_tags_from_wiki.py
+```
+
+It reads the pages in the wiki enemy categories and finds the page of each unit by name (jump and jetpack variants use the "Jet Brigade" page, other variants the page of the base name, and objectives such as the Spore Lung their mission page). The subfactions are those in the wiki Category:Subfactions that the page infobox or categories name. The size is the infobox `size` (Small, Medium, Large, Massive). It lists the units that have no wiki page; these have no tags. `--dry-run` writes nothing, and `--save-pages FILE` / `--pages-json FILE` save or reuse the fetched pages.
+
+The faction and subfaction icons in `assets/icons/` come from the wiki Factions page. The tag colors in `enemies/tags.js` are the colors of the faction icons; a subfaction tag uses the color of its faction.
+
 Enemy zone fields:
 
 | Field | Meaning |

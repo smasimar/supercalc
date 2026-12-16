@@ -77,3 +77,12 @@ export function armorValueColor(avValue){
   if (armorValue >= 6) return '#ff4b41';
   return 'var(--text)';
 }
+
+// Color for a damage multiplier (Explosion ExMult, To Main ToMain%), same scale as Dur%:
+// 100% white; less damage gets warmer (yellow, orange, red); more than 100% green.
+export function damageMultiplierColor(value){
+  const n = Number(value);
+  if (!isFinite(n) || n === 1) return 'var(--text)';
+  if (n > 1) return '#4caf50';
+  return durPercentageColor(Math.min(1, Math.max(0, 1 - n)));
+}
