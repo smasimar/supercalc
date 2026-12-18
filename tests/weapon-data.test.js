@@ -108,13 +108,13 @@ test('groupHasApInRange matches a weapon when any attack AP is in the range', as
   assert.equal(groupHasApInRange(eruptor, 5, 10), false);
 });
 
-test('displayColumns merges the label columns into one Weapon column', async () => {
+test('displayColumns merges the label columns into one Weapon column and puts RPM before DMG', async () => {
   const { displayColumns, WEAPON_COLUMN, atkTypeShort } = await import('../weapons/table.js');
   ingestMatrix([
     ['Type', 'Subtype', 'Code', 'Name', 'Traits', 'RPM', 'Atk Type', 'Atk Name', 'DMG', 'DUR', 'AP'],
     ['Primary', 'Explosive', 'R-36', 'Eruptor', 'Explosive', '32', 'projectile', 'R-36_P', '230', '115', '4']
   ]);
-  assert.deepEqual(displayColumns(), [WEAPON_COLUMN, 'RPM', 'Atk Type', 'DMG', 'DUR', 'AP']);
+  assert.deepEqual(displayColumns(), [WEAPON_COLUMN, 'Atk Type', 'RPM', 'DMG', 'DUR', 'AP']);
   assert.equal(atkTypeShort('projectile'), 'PRJ');
   assert.equal(atkTypeShort('explosion'), 'EXP');
   assert.equal(atkTypeShort('custom'), 'CUSTOM');

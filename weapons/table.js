@@ -21,7 +21,14 @@ export function displayColumns(){
   // Atk Name is shown under the attack type tag in the Atk Type column.
   // Pellets is shown as "×N" next to the attack type tag.
   const merged = new Set([k.typeKey, k.subKey, k.codeKey, k.nameKey, k.traitsKey, k.atkNameKey, k.pelletsKey].filter(Boolean));
-  return [WEAPON_COLUMN, ...state.headers.filter(h => !merged.has(h))];
+  const columns = [WEAPON_COLUMN, ...state.headers.filter(h => !merged.has(h))];
+  // RPM goes right before DMG (after the Attack column)
+  const rpm = columns.find(h => String(h).toLowerCase() === 'rpm');
+  if (rpm && k.dmgKey && columns.includes(k.dmgKey)) {
+    columns.splice(columns.indexOf(rpm), 1);
+    columns.splice(columns.indexOf(k.dmgKey), 0, rpm);
+  }
+  return columns;
 }
 
 // Short labels for the attack types; the full name is the tooltip.
