@@ -130,6 +130,11 @@
         
         <!-- Enemy Section -->
         <div class="calculator-section">
+          <div class="filters calculator-enemy-filters">
+            <div class="row collapsible" data-collapse-key="calc-enemy-faction" title="Filters the enemy search. A subfaction chip keeps only that subfaction of its faction; a faction chip alone keeps the whole faction."><button type="button" class="label filter-toggle" aria-expanded="true">Faction / Subfaction:<span class="filter-count"></span></button><div class="chiprow faction-picker" id="calculator-enemy-faction-filters"></div></div>
+            <div class="row collapsible" data-collapse-key="calc-enemy-size" title="Filters the enemy search by size class (from the wiki infobox)"><button type="button" class="label filter-toggle" aria-expanded="true">Size:<span class="filter-count"></span></button><div class="chiprow" id="calculator-enemy-size-filters"></div></div>
+          </div>
+
           <div class="row">
             <span class="label">Enemy:</span>
             <div class="calculator-selector">

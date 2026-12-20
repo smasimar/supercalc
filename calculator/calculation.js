@@ -4,7 +4,7 @@ import {
   getAttackPellets,
   calculatorState,
   getAttackHitCounts,
-  getEnemyOptions,
+  getOverviewUnits,
   getSelectedAttacks,
   getSelectedZone,
   getSlotInputs,
@@ -516,11 +516,7 @@ function renderOverviewCalculation(container) {
     return;
   }
 
-  const rows = buildOverviewRows({
-    units: getEnemyOptions(),
-    scope: calculatorState.overviewScope,
-    slots
-  });
+  const rows = buildOverviewRows({ units: getOverviewUnits(), slots });
 
   const hallOfFame = buildHallOfFameEntries(rows, { slotIds, limit: 5 });
 

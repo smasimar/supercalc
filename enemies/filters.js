@@ -8,8 +8,8 @@ import { debounce } from '../utils.js';
 // Faction/Subfaction picker: a faction with active subfaction chips keeps only the units of
 // those subfactions; a faction with only its faction chip active keeps all its units.
 // Units of the selected factions are added together.
-export function selectedFactionUnits() {
-  const container = document.getElementById('enemyFactionFilters');
+// The Enemy Data tab and the calculator each have their own picker (container).
+export function selectedFactionUnits(container = document.getElementById('enemyFactionFilters')) {
   if (!container) return null;
   const units = new Set();
   let any = false;
@@ -60,11 +60,22 @@ export function applyEnemyFilters() {
 }
 
 function activeChipValues(id) {
-  const el = document.getElementById(id);
+  return activeChipValuesIn(document.getElementById(id));
+}
+
+function activeChipValuesIn(el) {
   return el ? Array.from(el.querySelectorAll('.chip.active')).map(b => b.dataset.val) : [];
 }
 
-function createChip(value, className = 'chip') {
+// Filter of a faction picker and a size picker: a function unit -> true/false, or null when no chip is active
+export function chipFilter(factionContainer, sizeContainer) {
+  const factionUnits = selectedFactionUnits(factionContainer);
+  const sizes = activeChipValuesIn(sizeContainer);
+  if (!factionUnits && !sizes.length) return null;
+  return (unit) => (!factionUnits || factionUnits.has(unit)) && (!sizes.length || sizes.includes(unit.size));
+}
+
+function createChip(value, className, onChange) {
   const chip = document.createElement('button');
   chip.type = 'button';
   chip.className = className;
@@ -72,7 +83,7 @@ function createChip(value, className = 'chip') {
   chip.dataset.val = value;
   chip.addEventListener('click', () => {
     chip.classList.toggle('active');
-    applyEnemyFilters();
+    onChange();
   });
   return chip;
 }
@@ -85,32 +96,35 @@ export function factionSubfactions(faction) {
     .sort((a, b) => a.localeCompare(b));
 }
 
-export function buildEnemyFactionFilters() {
-  const el = document.getElementById('enemyFactionFilters');
-  if (el) {
-    el.innerHTML = '';
-    for (const faction of enemyState.factions) {
-      const block = document.createElement('div');
-      block.className = 'faction-block';
-      block.dataset.faction = faction;
-      block.appendChild(decorateTag(createChip(faction, 'chip faction-chip'), faction, faction));
-      for (const sub of factionSubfactions(faction)) {
-        block.appendChild(decorateTag(createChip(sub, 'chip subfaction-chip'), sub, faction, sub));
-      }
-      el.appendChild(block);
+// Faction/Subfaction chips (one block per faction) and Size chips; onChange runs after a click
+export function buildFactionChips(el, onChange) {
+  if (!el) return;
+  el.innerHTML = '';
+  for (const faction of enemyState.factions) {
+    const block = document.createElement('div');
+    block.className = 'faction-block';
+    block.dataset.faction = faction;
+    block.appendChild(decorateTag(createChip(faction, 'chip faction-chip', onChange), faction, faction));
+    for (const sub of factionSubfactions(faction)) {
+      block.appendChild(decorateTag(createChip(sub, 'chip subfaction-chip', onChange), sub, faction, sub));
     }
+    el.appendChild(block);
   }
+}
 
-  const sizes = document.getElementById('enemySizeFilters');
-  if (sizes) {
-    sizes.innerHTML = '';
-    SIZE_ORDER.filter(s => enemyState.sizeIndex.has(s)).forEach(s => {
-      const chip = createChip(s, 'chip size-chip');
-      chip.prepend(createIcon(sizeIconSrc(s)));
-      sizes.appendChild(chip);
-    });
-  }
+export function buildSizeChips(el, onChange) {
+  if (!el) return;
+  el.innerHTML = '';
+  SIZE_ORDER.filter(s => enemyState.sizeIndex.has(s)).forEach(s => {
+    const chip = createChip(s, 'chip size-chip', onChange);
+    chip.prepend(createIcon(sizeIconSrc(s)));
+    el.appendChild(chip);
+  });
+}
 
+export function buildEnemyFactionFilters() {
+  buildFactionChips(document.getElementById('enemyFactionFilters'), applyEnemyFilters);
+  buildSizeChips(document.getElementById('enemySizeFilters'), applyEnemyFilters);
   applyEnemyFilters();
 }
 

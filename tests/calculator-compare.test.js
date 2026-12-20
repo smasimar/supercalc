@@ -167,23 +167,19 @@ test('buildZoneMetrics marks the only weapon that damages a zone', () => {
   assert.equal(metrics.advantageBySlot.w2.kind, 'only');
 });
 
-test('buildOverviewRows flattens units and filters by faction scope', () => {
+test('buildOverviewRows flattens the zones of the given units', () => {
   const units = [
     { faction: 'Terminids', name: 'Stalker', health: 800, zones: [makeZone('Main'), makeZone('head', { isFatal: true })] },
     { faction: 'Automatons', name: 'Devastator', health: 900, zones: [makeZone('Main')] }
   ];
   const slots = [slot('w1', 100), slot('w2', 100)];
 
-  const allRows = buildOverviewRows({ units, scope: 'All', slots });
-  assert.equal(allRows.length, 3);
-  assert.equal(allRows[0].enemyName, 'Stalker');
-  assert.equal(allRows[0].unit, units[0]);
-
-  const automatonRows = buildOverviewRows({ units, scope: 'Automatons', slots });
+  const rows = buildOverviewRows({ units, slots });
   assert.deepEqual(
-    automatonRows.map((row) => `${row.faction}:${row.enemyName}:${row.zone.zone_name}`),
-    ['Automatons:Devastator:Main']
+    rows.map((row) => `${row.faction}:${row.enemyName}:${row.zone.zone_name}`),
+    ['Terminids:Stalker:Main', 'Terminids:Stalker:head', 'Automatons:Devastator:Main']
   );
+  assert.equal(rows[0].unit, units[0]);
 });
 
 test('sortEnemyZoneRows sorts a weapon Shots column and keeps rows without a result last', () => {
@@ -258,4 +254,23 @@ test('buildHallOfFameEntries takes one zone per enemy and outcome before repeats
     hallOfFame.w2.map((entry) => `${entry.row.enemyName}:${entry.outcomeKind}:${entry.row.zone.zone_name}`),
     ['Gatekeeper:main:Main', 'Gatekeeper:limb:Left Hip', 'Raider:limb:Arm']
   );
+});
+
+test('groupOverviewRowsByUnit keeps each unit with its zones, Main first', async () => {
+  const { groupOverviewRowsByUnit } = await import('../calculator/compare-utils.js');
+  const units = [
+    { faction: 'Terminids', name: 'Stalker', health: 800, zones: [makeZone('Main', { health: 800 }), makeZone('head', { isFatal: true, health: 300 })] },
+    { faction: 'Automatons', name: 'Devastator', health: 900, zones: [makeZone('Main', { health: 900 }), makeZone('arm', { health: 50 })] }
+  ];
+  const slots = [slot('w1', 100), slot('w2', 50)];
+  const rows = buildOverviewRows({ units, slots });
+
+  const byRoster = groupOverviewRowsByUnit(rows, { slotIds: ['w1', 'w2'] });
+  assert.deepEqual(byRoster.map((g) => g.unit.name), ['Stalker', 'Devastator']);
+  assert.deepEqual(byRoster[0].rows.map((r) => r.zone.zone_name), ['Main', 'head']);
+
+  // Sorted by shots: the unit with the zone that needs the fewest shots comes first; Main stays first in a unit
+  const byShots = groupOverviewRowsByUnit(rows, { slotIds: ['w1', 'w2'], sortKey: 'shots:w1', sortDir: 'asc' });
+  assert.deepEqual(byShots.map((g) => g.unit.name), ['Devastator', 'Stalker']);
+  assert.equal(byShots[0].rows[0].zone.zone_name, 'Main');
 });

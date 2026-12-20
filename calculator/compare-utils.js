@@ -193,13 +193,12 @@ export function buildZoneMetrics({
   return { bySlot, bestSlots, advantageBySlot };
 }
 
+// Rows of every zone of the given units (the caller filters the units)
 export function buildOverviewRows({
   units = [],
-  scope = 'All',
   slots = []
 }) {
   return units
-    .filter((unit) => scope === 'All' || unit?.faction === scope)
     .flatMap((unit) => {
       const enemyMainHealth = toFiniteNumber(unit?.health) ?? 0;
       const mainZone = getMainZone(unit?.zones);
@@ -384,5 +383,34 @@ export function sortEnemyZoneRows(rows, {
     ...row,
     groupStart: Boolean(groupingSlot) && index > 0
       && getOutcomeGroupValue(sortedRows[index - 1], groupingSlot) !== getOutcomeGroupValue(row, groupingSlot)
+  }));
+}
+
+// Overview rows grouped by unit: [{ unit, rows }]. The zones of a unit are sorted like the zones of
+// one enemy (Main first). Units keep the roster order for the Zone sort; for any other sort a unit
+// comes as high as its best zone.
+export function groupOverviewRowsByUnit(rows, {
+  slotIds = [],
+  sortKey = 'zone_name',
+  sortDir = 'asc',
+  groupMode = 'none'
+} = {}) {
+  const byUnit = new Map();
+  rows.forEach((row) => {
+    if (!byUnit.has(row.unit)) byUnit.set(row.unit, []);
+    byUnit.get(row.unit).push(row);
+  });
+
+  let units = [...byUnit.keys()];
+  if (sortKey && sortKey !== 'zone_name') {
+    const rank = new Map();
+    sortEnemyZoneRows(rows, { slotIds, sortKey, sortDir, groupMode: 'none', pinMain: false })
+      .forEach((row, index) => { if (!rank.has(row.unit)) rank.set(row.unit, index); });
+    units = units.sort((left, right) => rank.get(left) - rank.get(right));
+  }
+
+  return units.map((unit) => ({
+    unit,
+    rows: sortEnemyZoneRows(byUnit.get(unit), { slotIds, sortKey, sortDir, groupMode, pinMain: true })
   }));
 }

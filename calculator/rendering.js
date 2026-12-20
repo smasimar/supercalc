@@ -3,14 +3,15 @@ import { renderWeaponCell, renderWeaponValueCell, displayColumns, WEAPON_COLUMN 
 import { renderUnitCell, renderZoneCell, hideZonePreview, ZONE_COLUMNS } from '../enemies/table.js';
 import {
   calculatorState,
-  getEnemyOptions,
-  getOverviewScopeOptions,
+  getOverviewUnits,
+  overviewUnitKey,
+  toggleAllOverviewUnits,
+  toggleOverviewUnit,
   getSelectedAttackKeys,
   getSlotInputs,
   getWeaponSlotIds,
   removeWeapon,
   setEnemyGroupMode,
-  setOverviewScope,
   setSelectedAttack,
   setSelectedZoneIndex,
   slotColorIndex,
@@ -22,6 +23,7 @@ import {
   buildZoneMetrics,
   getAttackRowKey,
   getOutcomeGroupingSlot,
+  groupOverviewRowsByUnit,
   shotsSortKey,
   sortEnemyZoneRows
 } from './compare-utils.js';
@@ -218,16 +220,6 @@ function getShotsColumns() {
   }));
 }
 
-function getOverviewColumns() {
-  return [
-    ...(calculatorState.overviewScope === 'All'
-      ? [{ key: 'faction', label: 'Faction' }]
-      : []),
-    { key: 'enemy', label: 'Enemy' },
-    ...ZONE_COLUMNS
-  ];
-}
-
 function appendSortableHeader(headerRow, column, rerender) {
   const th = document.createElement('th');
   if (column.slotId && multipleWeapons()) {
@@ -304,24 +296,11 @@ function renderEnemyControls(enemy) {
     }
   );
 
-  if (overviewActive) {
-    appendToolbarButtonGroup(
-      toolbar,
-      'Scope:',
-      getOverviewScopeOptions().map((scope) => ({ value: scope, label: scope })),
-      (value) => calculatorState.overviewScope === value,
-      (value) => {
-        setOverviewScope(value);
-        refreshResults();
-      }
-    );
-  }
-
   const note = document.createElement('span');
   note.className = 'status calculator-toolbar-note';
   const parts = [];
   if (overviewActive) {
-    parts.push('Overview is selected in the enemy dropdown. Pick an enemy there to return to one enemy.');
+    parts.push('Overview is selected in the enemy dropdown: it lists the enemies that the Faction / Subfaction and Size chips keep. Pick an enemy there to return to one enemy.');
   }
   if (multipleWeapons()) {
     const groupingSlot = getOutcomeGroupingSlot(calculatorState.enemySort.key, getWeaponSlotIds());
@@ -393,6 +372,37 @@ function appendEnemyRadioCell(tr, enemyName, zoneIndex) {
 function renderOverviewDetails(container) {
   const slots = getSlotInputs();
   const slotIds = slots.map((slot) => slot.id);
+  const units = getOverviewUnits();
+  const overviewRows = buildOverviewRows({ units, slots });
+
+  if (overviewRows.length === 0) {
+    createPlaceholder(container, 'No enemies match the Faction / Subfaction and Size chips');
+    return;
+  }
+
+  const groups = groupOverviewRowsByUnit(overviewRows, {
+    slotIds,
+    sortKey: calculatorState.enemySort.key,
+    sortDir: calculatorState.enemySort.dir,
+    groupMode: calculatorState.enemySort.groupMode
+  });
+
+  // Expand all / Collapse all, as on the Enemy Data tab
+  const bar = document.createElement('div');
+  bar.className = 'calculator-overview-bar';
+  const toggleAll = document.createElement('button');
+  toggleAll.type = 'button';
+  toggleAll.className = 'button';
+  const groupUnits = groups.map((group) => group.unit);
+  const allOpen = groupUnits.every((unit) => calculatorState.overviewExpanded.has(overviewUnitKey(unit)));
+  toggleAll.textContent = allOpen ? 'Collapse all' : 'Expand all';
+  toggleAll.addEventListener('click', () => {
+    toggleAllOverviewUnits(groupUnits);
+    renderEnemyDetails();
+  });
+  bar.appendChild(toggleAll);
+  container.appendChild(bar);
+
   const table = document.createElement('table');
   table.style.width = '100%';
   table.style.borderCollapse = 'collapse';
@@ -400,49 +410,45 @@ function renderOverviewDetails(container) {
 
   const thead = document.createElement('thead');
   const headerRow = document.createElement('tr');
-  const columns = getOverviewColumns();
-  [...columns, ...getShotsColumns()].forEach((column) => appendSortableHeader(headerRow, column, () => renderEnemyDetails()));
+  const unitTh = document.createElement('th');
+  unitTh.textContent = 'Unit';
+  unitTh.style.width = '1%';
+  headerRow.appendChild(unitTh);
+  [...ZONE_COLUMNS, ...getShotsColumns()].forEach((column) => appendSortableHeader(headerRow, column, () => renderEnemyDetails()));
   thead.appendChild(headerRow);
   table.appendChild(thead);
 
-  const overviewRows = buildOverviewRows({
-    units: getEnemyOptions(),
-    scope: calculatorState.overviewScope,
-    slots
-  });
-
-  if (overviewRows.length === 0) {
-    createPlaceholder(container, 'No overview rows are available for the current scope');
-    return;
-  }
-
-  const sortedRows = sortEnemyZoneRows(overviewRows, {
-    slotIds,
-    sortKey: calculatorState.enemySort.key,
-    sortDir: calculatorState.enemySort.dir,
-    groupMode: calculatorState.enemySort.groupMode,
-    pinMain: false
-  });
-
   const tbody = document.createElement('tbody');
-  sortedRows.forEach((row) => {
-    const tr = document.createElement('tr');
-    if (row.groupStart) {
-      tr.classList.add('group-start');
-    }
+  const toggle = (unit) => {
+    toggleOverviewUnit(unit);
+    renderEnemyDetails();
+  };
+  groups.forEach(({ unit, rows }) => {
+    const canToggle = rows.length > 1;
+    const expanded = canToggle && calculatorState.overviewExpanded.has(overviewUnitKey(unit));
+    const shown = expanded ? rows : rows.slice(0, 1);
 
-    columns.forEach((column) => {
-      if (column.key === 'faction' || column.key === 'enemy') {
-        const td = document.createElement('td');
-        td.textContent = (column.key === 'faction' ? row.faction : row.enemyName) || '';
-        tr.appendChild(td);
-        return;
+    shown.forEach((row, rowIndex) => {
+      const tr = document.createElement('tr');
+      if (rowIndex > 0 && row.groupStart) tr.classList.add('group-start');
+      // A closed unit opens on a click anywhere in its row; an open unit closes on a click in its Unit cell
+      if (canToggle && !expanded) {
+        tr.classList.add('unit-row-toggle');
+        tr.addEventListener('click', () => toggle(unit));
       }
-      tr.appendChild(renderZoneCell(column.key, row.zone, row.unit || { name: row.enemyName }, tr));
+      if (rowIndex === 0) {
+        tr.classList.add('group-start');
+        const unitCell = renderUnitCell(unit, shown.length, expanded, { toggle: canToggle });
+        if (expanded) {
+          unitCell.classList.add('unit-cell-toggle');
+          unitCell.addEventListener('click', () => toggle(unit));
+        }
+        tr.appendChild(unitCell);
+      }
+      ZONE_COLUMNS.forEach((column) => tr.appendChild(renderZoneCell(column.key, row.zone, unit, tr)));
+      slotIds.forEach((slotId) => tr.appendChild(buildShotsCell(slotId, row.metrics)));
+      tbody.appendChild(tr);
     });
-    slotIds.forEach((slotId) => tr.appendChild(buildShotsCell(slotId, row.metrics)));
-
-    tbody.appendChild(tr);
   });
 
   table.appendChild(tbody);

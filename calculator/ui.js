@@ -7,12 +7,15 @@ import {
   getEnemyOptions,
   getWeaponOptions,
   removeWeapon,
+  setOverviewFilter,
   setEnemyView,
   setSelectedEnemy
 } from './data.js';
 import { getEnemyDropdownQueryState } from './selector-utils.js';
 import { state as weaponsState, weaponMatchesQuery } from '../weapons/data.js';
 import { unitMatchesQuery } from '../enemies/data.js';
+import { buildFactionChips, buildSizeChips, chipFilter } from '../enemies/filters.js';
+import { updateFilterCounts } from '../filter-collapse.js';
 import { renderWeaponDetails, renderEnemyDetails } from './rendering.js';
 import { renderCalculation } from './calculation.js';
 
@@ -266,8 +269,25 @@ function setupEnemySelector() {
 
   let isOpen = false;
 
+  // Faction/Subfaction and Size chips above the enemy search: they filter the dropdown
+  const factionChips = document.getElementById('calculator-enemy-faction-filters');
+  const sizeChips = document.getElementById('calculator-enemy-size-filters');
+  // They also choose the enemies of the Overview
+  const onChipChange = () => {
+    updateFilterCounts();
+    setOverviewFilter(chipFilter(factionChips, sizeChips));
+    if (calculatorState.enemyView === 'overview') renderAll();
+    if (isOpen) populateDropdown(enemyInput.value);
+  };
+  function buildChips() {
+    if (factionChips && !factionChips.children.length) buildFactionChips(factionChips, onChipChange);
+    if (sizeChips && !sizeChips.children.length) buildSizeChips(sizeChips, onChipChange);
+  }
+  buildChips();
+
   function populateDropdown(query = '') {
-    const options = getEnemyOptions();
+    const passesChips = chipFilter(factionChips, sizeChips);
+    const options = getEnemyOptions().filter((enemy) => !passesChips || passesChips(enemy));
     const {
       effectiveQuery,
       showOverviewOption
@@ -275,7 +295,7 @@ function setupEnemySelector() {
       enemyView: calculatorState.enemyView
     });
 
-    if (!options || options.length === 0) {
+    if (getEnemyOptions().length === 0) {
       enemyDropdown.innerHTML = '';
       const noResults = document.createElement('div');
       noResults.className = 'dropdown-item';
@@ -294,7 +314,7 @@ function setupEnemySelector() {
     if (showOverviewOption) {
       const overviewItem = document.createElement('div');
       overviewItem.className = 'dropdown-item';
-      appendDropdownLabel(overviewItem, 'Overview', '(all matching enemies)');
+      appendDropdownLabel(overviewItem, 'Overview', '(every enemy the chips keep)');
       overviewItem.addEventListener('click', () => {
         setEnemyView('overview');
         closeDropdown();
@@ -350,7 +370,9 @@ function setupEnemySelector() {
   });
 
   document.addEventListener('click', (event) => {
-    if (!enemyInput.contains(event.target) && !enemyDropdown.contains(event.target)) {
+    // A click on the filter chips keeps the dropdown open (it updates)
+    const onChips = factionChips?.contains(event.target) || sizeChips?.contains(event.target);
+    if (!onChips && !enemyInput.contains(event.target) && !enemyDropdown.contains(event.target)) {
       closeDropdown();
     }
   });
@@ -358,6 +380,7 @@ function setupEnemySelector() {
   populateDropdown();
 
   dataRefreshHandlers.push(() => {
+    buildChips();
     if (isOpen) {
       populateDropdown(enemyInput.value);
     }

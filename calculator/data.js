@@ -60,9 +60,12 @@ export function getAttackPellets(slotId, attackKey) {
 }
 
 export const calculatorState = {
-  // focused: one enemy; overview: every zone of every enemy in the scope
+  // focused: one enemy; overview: every zone of every enemy that the enemy filter chips keep
   enemyView: 'focused',
-  overviewScope: 'All',
+  // unit -> true/false from the Faction / Subfaction and Size chips; null keeps every enemy
+  overviewFilter: null,
+  // Overview units that show all their zones (faction::name)
+  overviewExpanded: new Set(),
   // [{ id, weapon, selectedAttackKeys: [], attackHitCounts: { [attackKey]: hits } }]
   weapons: [],
   selectedEnemy: null,
@@ -94,8 +97,10 @@ export function getEnemyOptions() {
   return enemyState.units || [];
 }
 
-export function getOverviewScopeOptions() {
-  return ['All', ...(enemyState.factions || [])];
+// Enemies of the Overview: the ones that the enemy filter chips keep
+export function getOverviewUnits() {
+  const filter = calculatorState.overviewFilter;
+  return getEnemyOptions().filter((unit) => !filter || filter(unit));
 }
 
 export function getWeaponForSlot(slotId) {
@@ -142,8 +147,27 @@ export function setEnemyView(view) {
   calculatorState.enemyView = view === 'overview' ? 'overview' : 'focused';
 }
 
-export function setOverviewScope(scope) {
-  calculatorState.overviewScope = scope || 'All';
+export function overviewUnitKey(unit) {
+  return `${unit?.faction}::${unit?.name}`;
+}
+
+export function toggleOverviewUnit(unit) {
+  const key = overviewUnitKey(unit);
+  if (calculatorState.overviewExpanded.has(key)) calculatorState.overviewExpanded.delete(key);
+  else calculatorState.overviewExpanded.add(key);
+}
+
+// Expand every listed unit, or collapse them all when all are open
+export function toggleAllOverviewUnits(units) {
+  const allOpen = units.length > 0 && units.every((unit) => calculatorState.overviewExpanded.has(overviewUnitKey(unit)));
+  units.forEach((unit) => {
+    if (allOpen) calculatorState.overviewExpanded.delete(overviewUnitKey(unit));
+    else calculatorState.overviewExpanded.add(overviewUnitKey(unit));
+  });
+}
+
+export function setOverviewFilter(filter) {
+  calculatorState.overviewFilter = typeof filter === 'function' ? filter : null;
 }
 
 export function getSelectedAttackKeys(slotId) {
